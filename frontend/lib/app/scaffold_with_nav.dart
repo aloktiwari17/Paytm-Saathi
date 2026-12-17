@@ -19,9 +19,18 @@ class ScaffoldWithNavBar extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.border, width: 1)),
+          border: const Border(
+            top: BorderSide(color: AppColors.border, width: 1),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primaryNavy.withValues(alpha: 0.05),
+              blurRadius: 12,
+              offset: const Offset(0, -3),
+            ),
+          ],
         ),
         child: SafeArea(
           top: false,
@@ -43,24 +52,30 @@ class ScaffoldWithNavBar extends StatelessWidget {
                 ),
                 // Central Speak action (opens modal voice/text sheet, not a tab)
                 Expanded(
-                  child: InkWell(
-                    onTap: () => showSaathiVoiceSheet(context),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 46,
-                          height: 46,
+                  child: Semantics(
+                    button: true,
+                    label: l10n.navSpeak,
+                    child: InkWell(
+                      onTap: () => showSaathiVoiceSheet(context),
+                      borderRadius: BorderRadius.circular(28),
+                      child: Center(
+                        child: Container(
+                          width: 48,
+                          height: 48,
                           decoration: BoxDecoration(
-                            color: AppColors.tealAccent,
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFF0F766E), AppColors.tealAccent],
+                            ),
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
                                 color: AppColors.tealAccent.withValues(
-                                  alpha: 0.3,
+                                  alpha: 0.34,
                                 ),
-                                blurRadius: 8,
-                                offset: const Offset(0, 2),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
                               ),
                             ],
                           ),
@@ -70,7 +85,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
                             size: 22,
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -117,15 +132,25 @@ class _NavTabItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: color, size: 21),
-            const SizedBox(height: 4),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                color: selected
+                    ? AppColors.primaryBlue.withValues(alpha: 0.10)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(icon, color: color, size: 20),
+            ),
+            const SizedBox(height: 2),
             Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 11,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: color,
               ),
             ),

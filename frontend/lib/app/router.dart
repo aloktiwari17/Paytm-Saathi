@@ -9,6 +9,7 @@ import 'package:saathi/features/home/home_screen.dart';
 import 'package:saathi/features/onboarding/onboarding_screen.dart';
 import 'package:saathi/features/onboarding/splash_screen.dart';
 import 'package:saathi/features/profile/profile_shell_screen.dart';
+import 'package:saathi/features/profile/settings_screen.dart';
 import 'package:saathi/shared/widgets/placeholder_feature_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -135,13 +136,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PlaceholderFeatureScreen(
-          title: 'Settings',
-          ownerLabel: 'Developer 3 (Alok)',
-          plannedPhase: 'Phase 2',
-          icon: LucideIcons.settings,
-          description: 'Notification preferences, offline cache management, and simulation disclosures.',
-        ),
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
   );

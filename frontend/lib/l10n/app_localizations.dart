@@ -312,6 +312,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'App Language'**
   String get languageSetting;
+
+  /// No description provided for @simulationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation'**
+  String get simulationLabel;
+
+  /// No description provided for @fraudHelpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraud Help · 1930'**
+  String get fraudHelpLabel;
+
+  /// No description provided for @supportingGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything about loans, claims, or scams'**
+  String get supportingGreeting;
+
+  /// No description provided for @speakOrType.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak or type'**
+  String get speakOrType;
+
+  /// No description provided for @loanTileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Understand\nLoan'**
+  String get loanTileTitle;
+
+  /// No description provided for @claimTileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accident\nClaim'**
+  String get claimTileTitle;
+
+  /// No description provided for @scamTileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a\nScam'**
+  String get scamTileTitle;
+
+  /// No description provided for @weeklyEarningsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly earnings'**
+  String get weeklyEarningsShort;
+
+  /// No description provided for @nextEmiShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Next EMI'**
+  String get nextEmiShort;
+
+  /// No description provided for @availableCashShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Available cash'**
+  String get availableCashShort;
+
+  /// No description provided for @simulatedDataTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated data'**
+  String get simulatedDataTag;
+
+  /// No description provided for @voiceStateIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap mic to speak or type'**
+  String get voiceStateIdle;
+
+  /// No description provided for @voiceStateListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening...'**
+  String get voiceStateListening;
+
+  /// No description provided for @voiceStateProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding...'**
+  String get voiceStateProcessing;
 }
 
 class _AppLocalizationsDelegate

@@ -44,18 +44,19 @@ class CasesShellScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         StatusBadge(
                           label: item.moduleType.toUpperCase(),
                           tone: StatusTone.info,
                         ),
-                        const SizedBox(width: AppSpacing.sm),
                         StatusBadge(
                           label: item.status,
                           tone: StatusTone.warning,
                         ),
-                        const Spacer(),
                         Text(
                           item.ticketRef,
                           style: Theme.of(context).textTheme.labelSmall,
@@ -81,11 +82,14 @@ class CasesShellScreen extends ConsumerWidget {
                           color: AppColors.textSecondary,
                         ),
                         SizedBox(width: 4),
-                        Text(
-                          'Simulated record • Tap for Case Details placeholder',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textSecondary,
+                        Expanded(
+                          child: Text(
+                            'Simulated record • Tap for Case Details',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
                       ],

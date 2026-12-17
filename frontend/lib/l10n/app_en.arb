@@ -35,5 +35,19 @@
   "backendOffline": "Offline Shell Mode (Local Cache Active)",
   "placeholderBadge": "Phase 1 Shell",
   "resetDemoButton": "Reset Demo Data",
-  "languageSetting": "App Language"
+  "languageSetting": "App Language",
+  "simulationLabel": "Simulation",
+  "fraudHelpLabel": "Fraud Help · 1930",
+  "supportingGreeting": "Ask anything about loans, claims, or scams",
+  "speakOrType": "Speak or type",
+  "loanTileTitle": "Understand\nLoan",
+  "claimTileTitle": "Accident\nClaim",
+  "scamTileTitle": "Check a\nScam",
+  "weeklyEarningsShort": "Weekly earnings",
+  "nextEmiShort": "Next EMI",
+  "availableCashShort": "Available cash",
+  "simulatedDataTag": "Simulated data",
+  "voiceStateIdle": "Tap mic to speak or type",
+  "voiceStateListening": "Listening...",
+  "voiceStateProcessing": "Understanding..."
 }

@@ -121,4 +121,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSetting => 'App Language';
+
+  @override
+  String get simulationLabel => 'Simulation';
+
+  @override
+  String get fraudHelpLabel => 'Fraud Help · 1930';
+
+  @override
+  String get supportingGreeting => 'Ask anything about loans, claims, or scams';
+
+  @override
+  String get speakOrType => 'Speak or type';
+
+  @override
+  String get loanTileTitle => 'Understand\nLoan';
+
+  @override
+  String get claimTileTitle => 'Accident\nClaim';
+
+  @override
+  String get scamTileTitle => 'Check a\nScam';
+
+  @override
+  String get weeklyEarningsShort => 'Weekly earnings';
+
+  @override
+  String get nextEmiShort => 'Next EMI';
+
+  @override
+  String get availableCashShort => 'Available cash';
+
+  @override
+  String get simulatedDataTag => 'Simulated data';
+
+  @override
+  String get voiceStateIdle => 'Tap mic to speak or type';
+
+  @override
+  String get voiceStateListening => 'Listening...';
+
+  @override
+  String get voiceStateProcessing => 'Understanding...';
 }

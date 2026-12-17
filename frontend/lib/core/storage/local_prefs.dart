@@ -41,6 +41,13 @@ enum SaathiLanguage {
   final String nativeLabel;
   final Locale locale;
 
+  String get shortCode => switch (this) {
+    SaathiLanguage.hinglish => 'HG',
+    SaathiLanguage.hindi => 'HI',
+    SaathiLanguage.marathi => 'MR',
+    SaathiLanguage.english => 'EN',
+  };
+
   static SaathiLanguage fromCode(String? code) {
     return SaathiLanguage.values.firstWhere(
       (lang) => lang.code == code,

@@ -5,6 +5,7 @@ import 'package:saathi/app/router.dart';
 import 'package:saathi/core/storage/local_prefs.dart';
 import 'package:saathi/core/theme/app_theme.dart';
 import 'package:saathi/l10n/app_localizations.dart';
+import 'package:saathi/shared/widgets/responsive_mobile_frame.dart';
 
 class SaathiApp extends ConsumerWidget {
   const SaathiApp({super.key});
@@ -27,6 +28,10 @@ class SaathiApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
+      builder: (context, child) {
+        if (child == null) return const SizedBox.shrink();
+        return ResponsiveMobileFrame(child: child);
+      },
     );
   }
 }

@@ -35,5 +35,19 @@
   "backendOffline": "ऑफलाइन शेल मोड (स्थानिक कॅश सक्रिय)",
   "placeholderBadge": "फेज 1 शेल",
   "resetDemoButton": "डेमो डेटा रीसेट करा",
-  "languageSetting": "ॲपची भाषा"
+  "languageSetting": "ॲपची भाषा",
+  "simulationLabel": "सिमुलेशन",
+  "fraudHelpLabel": "फसवणूक मदत · 1930",
+  "supportingGreeting": "कर्ज, क्लेम किंवा फसवणुकीबद्दल विचारा",
+  "speakOrType": "बोला किंवा टाइप करा",
+  "loanTileTitle": "कर्ज\nसमजून घ्या",
+  "claimTileTitle": "अपघात\nक्लेम",
+  "scamTileTitle": "स्कॅम\nतपासा",
+  "weeklyEarningsShort": "आठवड्याची कमाई",
+  "nextEmiShort": "पुढील EMI",
+  "availableCashShort": "उपलब्ध रक्कम",
+  "simulatedDataTag": "सिम्युलेटेड डेटा",
+  "voiceStateIdle": "बोलण्यासाठी किंवा टाइप करण्यासाठी टॅप करा",
+  "voiceStateListening": "ऐकत आहे...",
+  "voiceStateProcessing": "समजून घेत आहे..."
 }

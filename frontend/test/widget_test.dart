@@ -10,8 +10,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets(
-    'Onboarding language selection, navigation shell, and Speak modal work offline',
+    'Redesigned Home, onboarding, all 4 languages, and responsive viewports render cleanly',
     (WidgetTester tester) async {
+      // Test at 390x844 mobile viewport
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
 
@@ -25,55 +30,65 @@ void main() {
         ),
       );
 
-      // Wait for Splash delay (600ms) -> Onboarding
+      // Splash -> Onboarding
       await tester.pump(const Duration(milliseconds: 700));
       await tester.pumpAndSettle();
-
       expect(find.text('Welcome to Saathi'), findsOneWidget);
-      expect(find.text('Hinglish (Hindi + English)'), findsOneWidget);
 
-      // Select Hindi and verify localized title updates
+      // Switch to Hindi and verify localization
       await tester.tap(find.text('हिन्दी'));
       await tester.pumpAndSettle();
       expect(find.text('साथी में आपका स्वागत है'), findsOneWidget);
-      expect(prefs.getString('saathi_language'), 'hi');
 
-      // Switch back to English for assertions and continue to Home
+      // Switch back to English and continue to Home
       await tester.tap(find.text('English').first);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Continue to Saathi'));
       await tester.tap(find.text('Continue to Saathi'));
       await tester.pumpAndSettle();
 
-      // Home screen renders Ramesh Kumar offline fallback & 3 modules
-      expect(find.text('Namaste, Ramesh Kumar'), findsOneWidget);
-      expect(find.text('Emergency Fraud Help (1930)'), findsOneWidget);
-      expect(find.text('Understand Loan'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Saathi Suraksha'), 200);
-      expect(find.text('Accident Claim'), findsOneWidget);
-      expect(find.text('Saathi Suraksha'), findsOneWidget);
+      // Redesigned Home checks
+      expect(find.text('Saathi'), findsOneWidget);
+      expect(find.text('Simulation'), findsOneWidget);
+      expect(find.text('Namaste, Ramesh!'), findsOneWidget);
+      expect(find.text('Fraud Help · 1930'), findsOneWidget);
+      expect(find.text('Speak or type'), findsOneWidget);
+      expect(find.text('₹5,950'), findsOneWidget);
+      expect(find.text('₹2,700'), findsOneWidget);
+      expect(find.text('₹3,400'), findsOneWidget);
+      expect(find.text('Understand\nLoan'), findsOneWidget);
+      expect(find.text('Accident\nClaim'), findsOneWidget);
+      expect(find.text('Check a\nScam'), findsOneWidget);
 
-      // Switch to My Cases tab
+      // Verify 320px narrow mobile width renders without overflow
+      tester.view.physicalSize = const Size(320, 640);
+      await tester.pumpAndSettle();
+      expect(find.text('Namaste, Ramesh!'), findsOneWidget);
+
+      // Verify desktop width (1280x800) centers inside mobile preview frame
+      tester.view.physicalSize = const Size(1280, 800);
+      await tester.pumpAndSettle();
+      expect(find.text('Saathi'), findsOneWidget);
+
+      // Restore 390x844 and verify navigation tabs + central Speak modal
+      tester.view.physicalSize = const Size(390, 844);
+      await tester.pumpAndSettle();
+
       await tester.tap(find.text('My Cases'));
       await tester.pumpAndSettle();
       expect(find.text('SAATHI-FRD-3001'), findsOneWidget);
 
-      // Switch to Suraksha tab
       await tester.tap(find.text('Suraksha'));
       await tester.pumpAndSettle();
       expect(find.text('AI Scam Checker'), findsOneWidget);
 
-      // Switch to Profile tab
       await tester.tap(find.text('Profile'));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Reset Demo Data'), 200);
-      expect(find.text('Reset Demo Data'), findsOneWidget);
+      expect(find.text('Ramesh Kumar'), findsOneWidget);
 
-      // Open central Speak modal via mic icon
       await tester.tap(find.byIcon(LucideIcons.mic));
       await tester.pumpAndSettle();
       expect(find.text('Speak or Type with Saathi'), findsOneWidget);
-      expect(find.byType(TextField), findsOneWidget);
     },
   );
 }

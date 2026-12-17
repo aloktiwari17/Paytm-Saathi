@@ -120,4 +120,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageSetting => 'ऐप की भाषा';
+
+  @override
+  String get simulationLabel => 'सिमुलेशन';
+
+  @override
+  String get fraudHelpLabel => 'फ्रॉड मदद · 1930';
+
+  @override
+  String get supportingGreeting => 'लोन, क्लेम या स्कैम के बारे में पूछें';
+
+  @override
+  String get speakOrType => 'बोलें या लिखें';
+
+  @override
+  String get loanTileTitle => 'लोन\nसमझें';
+
+  @override
+  String get claimTileTitle => 'दुर्घटना\nक्लेम';
+
+  @override
+  String get scamTileTitle => 'स्कैम\nजांचें';
+
+  @override
+  String get weeklyEarningsShort => 'साप्ताहिक कमाई';
+
+  @override
+  String get nextEmiShort => 'अगली EMI';
+
+  @override
+  String get availableCashShort => 'उपलब्ध नकद';
+
+  @override
+  String get simulatedDataTag => 'सिमुलेटेड डेटा';
+
+  @override
+  String get voiceStateIdle => 'बोलने या लिखने के लिए टैप करें';
+
+  @override
+  String get voiceStateListening => 'सुन रहा है...';
+
+  @override
+  String get voiceStateProcessing => 'समझ रहा है...';
 }

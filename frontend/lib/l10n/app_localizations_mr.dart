@@ -121,4 +121,46 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get languageSetting => 'ॲपची भाषा';
+
+  @override
+  String get simulationLabel => 'सिमुलेशन';
+
+  @override
+  String get fraudHelpLabel => 'फसवणूक मदत · 1930';
+
+  @override
+  String get supportingGreeting => 'कर्ज, क्लेम किंवा फसवणुकीबद्दल विचारा';
+
+  @override
+  String get speakOrType => 'बोला किंवा टाइप करा';
+
+  @override
+  String get loanTileTitle => 'कर्ज\nसमजून घ्या';
+
+  @override
+  String get claimTileTitle => 'अपघात\nक्लेम';
+
+  @override
+  String get scamTileTitle => 'स्कॅम\nतपासा';
+
+  @override
+  String get weeklyEarningsShort => 'आठवड्याची कमाई';
+
+  @override
+  String get nextEmiShort => 'पुढील EMI';
+
+  @override
+  String get availableCashShort => 'उपलब्ध रक्कम';
+
+  @override
+  String get simulatedDataTag => 'सिम्युलेटेड डेटा';
+
+  @override
+  String get voiceStateIdle => 'बोलण्यासाठी किंवा टाइप करण्यासाठी टॅप करा';
+
+  @override
+  String get voiceStateListening => 'ऐकत आहे...';
+
+  @override
+  String get voiceStateProcessing => 'समजून घेत आहे...';
 }
