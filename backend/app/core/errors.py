@@ -2,9 +2,27 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.services.ai.base import AIProviderUnavailableError
+
 
 def register_exception_handlers(app: FastAPI) -> None:
     """Register unified JSON error handlers without leaking stack traces."""
+
+    @app.exception_handler(AIProviderUnavailableError)
+    async def ai_provider_unavailable_handler(
+        request: Request, exc: AIProviderUnavailableError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "error": {
+                    "code": "AI_PROVIDER_UNAVAILABLE",
+                    "message": exc.message,
+                    "details": exc.details or None,
+                    "retryable": exc.retryable,
+                }
+            },
+        )
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(

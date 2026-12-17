@@ -1,0 +1,37 @@
+{
+  "task": "teachback",
+  "split": "dev",
+  "n_samples": 66,
+  "candidates": {
+    "T1": {
+      "status": "RUN",
+      "n_evaluated": 66,
+      "headline_metric": 0.9394,
+      "headline_name": "grading_accuracy",
+      "ci_95": [
+        0.8788,
+        0.9848
+      ],
+      "grading_accuracy": 0.9394,
+      "false_correct_rate": 0.0,
+      "latency_p50_ms": 0.06,
+      "latency_p95_ms": 0.11,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 0.7333,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0
+      }
+    },
+    "T2": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "T3": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

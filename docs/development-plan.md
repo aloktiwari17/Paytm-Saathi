@@ -7,3 +7,13 @@
 - [ ] **Phase 4:** Loan Comprehension (Dev 1) & Accident Insurance Claims (Dev 2) in parallel
 - [ ] **Phase 5:** Live AI Providers (Gemini / OpenAI / Sarvam AI) + Multimodal Screenshot Analysis
 - [ ] **Phase 6:** Integration Testing, Polish, Demo Script & Final APK Build
+
+
+---
+
+## AI/ML Layer Completion Status
+- Shared AI/Speech provider factory (`Mock`, `Gemini`, `OpenAI`, `Sarvam`) with circuit breaker, bounded retries, PII redaction, and evaluation disk cache: **Complete**
+- Multilingual language toolkit (`en`, `hi`, `mr`, `hinglish`, `romanized_mr`), Indian currency/paise normalizer, IST relative datetime resolver, ASR post-processor: **Complete**
+- All 3 pillars (Loan KFS/Explain/What-If/Teach-Back, Accident Insurance Intake/Checklist/Summary, Fraud Suraksha Text/Screenshot/Emergency/Complaint/Quiz) + Digital Twin + Intent Router under `/api/v1/ai/...`: **Complete**
+- Flutter data layer (`frontend/lib/features/ai_services/`) + offline emergency assets (`frontend/assets/data/`): **Complete**
+- Benchmark harness (`backend/ai_eval/`), automatic selection (`backend/app/ai/selected_config.json`), and 357 offline tests (`backend/tests/test_ai_*.py`): **Complete**

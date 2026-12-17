@@ -60,3 +60,25 @@ flutter run -d android --dart-define=API_BASE_URL=http://<YOUR_MAC_LAN_IP>:8000/
 - [API & Database Contracts](docs/api-contracts.md)
 - [Team Integration Guide](docs/team-integration.md)
 - [Development Plan](docs/development-plan.md)
+
+
+## AI/ML Layer Quickstart
+- **Run backend (offline mock mode):**
+  ```bash
+  cd backend
+  AI_PROVIDER_MODE=mock SPEECH_PROVIDER_MODE=mock uvicorn app.main:app --reload --port 8000
+  ```
+- **Run all tests (357 tests, 100% offline):**
+  ```bash
+  cd backend
+  AI_PROVIDER_MODE=mock SPEECH_PROVIDER_MODE=mock python3 -m pytest -v
+  ```
+- **Run benchmarks & automatic approach selection:**
+  ```bash
+  cd backend
+  python3 -m ai_eval.datasets.generate
+  python3 -m ai_eval.run --split test --providers offline --seed 42   # or --providers auto with API keys
+  python3 -m ai_eval.select
+  python3 -m ai_eval.report
+  ```
+- See `docs/ai-integration.md` and `docs/ai-benchmark-report.md` for full architecture, safety guarantees, and benchmark tables.

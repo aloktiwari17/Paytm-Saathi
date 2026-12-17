@@ -1,0 +1,16 @@
+# Optional / benchmark-only ML and document rendering dependencies.
+# The runtime FastAPI server starts cleanly with only requirements.txt.
+
+# Benchmark synthetic PDF/image generation
+reportlab>=4.2.0,<5.0.0
+pypdfium2>=4.30.0,<6.0.0
+
+# Linting (dev/CI)
+ruff>=0.8.0,<1.0.0
+
+# Optional dense multilingual embeddings for F3/intent-embedding benchmarking.
+# Note: On Python 3.14, torch/sentence-transformers wheels may lag; install in
+# a Python 3.11-3.12 benchmark virtualenv if needed. Runtime falls back cleanly
+# to character/word TF-IDF or hashed multilingual embeddings when absent.
+# sentence-transformers>=3.0.0,<4.0.0
+# torch>=2.4.0,<3.0.0

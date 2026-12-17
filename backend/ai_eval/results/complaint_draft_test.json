@@ -1,0 +1,38 @@
+{
+  "task": "complaint_draft",
+  "split": "test",
+  "n_samples": 62,
+  "candidates": {
+    "D1": {
+      "status": "RUN",
+      "n_evaluated": 62,
+      "headline_metric": 1.0,
+      "headline_name": "faithfulness",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "faithfulness": 1.0,
+      "latency_p50_ms": 0.29,
+      "latency_p95_ms": 0.43,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "D2": {
+      "status": "RUN",
+      "n_evaluated": 10,
+      "headline_metric": 1.0,
+      "headline_name": "faithfulness",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "faithfulness": 1.0,
+      "template_fallback_rate": 0.1,
+      "latency_p50_ms": 1001.95,
+      "latency_p95_ms": 3378.97,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "policy_id": "SAATHI-GIG-ACCIDENT-SIM-V1",
+  "policy_name": "Saathi Gig Partner Accident Protection (Simulated Policy)",
+  "is_simulated": true,
+  "required_fields": [
+    "incident_date",
+    "incident_time",
+    "location",
+    "incident_description",
+    "injury_occurred",
+    "vehicle_damage"
+  ],
+  "optional_fields": [
+    "injury_body_part",
+    "injury_severity_user_reported",
+    "vehicle_type",
+    "third_party_involved",
+    "police_fir_mentioned",
+    "hospital_treatment_mentioned",
+    "witnesses"
+  ],
+  "documents": [
+    {
+      "doc_code": "VEHICLE_RC_DL",
+      "always_required": true,
+      "condition": null,
+      "title": {
+        "en": "Vehicle RC & Driving Licence",
+        "hinglish": "Vehicle RC aur Driving Licence",
+        "hi": "वाहन की आरसी और ड्राइविंग लाइसेंस",
+        "mr": "वाहनाची आरसी आणि ड्रायव्हिंग लायसन्स"
+      },
+      "reason": {
+        "en": "Required for every two-wheeler or delivery vehicle claim to verify ownership and licence validity.",
+        "hinglish": "Har vehicle claim mein gadi aur licence verify karne ke liye zaroori hai.",
+        "hi": "हर वाहन क्लेम में गाड़ी और लाइसेंस की पुष्टि के लिए ज़रूरी है।",
+        "mr": "प्रत्येक वाहन क्लेमसाठी गाडी आणि लायसन्सची पडताळणी करण्यासाठी आवश्यक आहे."
+      }
+    },
+    {
+      "doc_code": "INCIDENT_PHOTOS",
+      "always_required": true,
+      "condition": null,
+      "title": {
+        "en": "Photos of Damage & Incident Spot",
+        "hinglish": "Gadi ke nuksaan aur spot ki photos",
+        "hi": "नुकसान और घटना स्थल की तस्वीरें",
+        "mr": "नुकसानीचे आणि घटनास्थळाचे फोटो"
+      },
+      "reason": {
+        "en": "Always needed to document visible vehicle damage and the accident location.",
+        "hinglish": "Gadi ke nuksaan aur jagah ka saboot dikhane ke liye hamesha zaroori hai.",
+        "hi": "वाहन के नुकसान और घटना स्थल के प्रमाण के लिए हमेशा ज़रूरी है।",
+        "mr": "वाहनाचे नुकसान आणि ठिकाणाचा पुरावा म्हणून नेहमी आवश्यक असते."
+      }
+    },
+    {
+      "doc_code": "DELIVERY_SHIFT_PROOF",
+      "always_required": true,
+      "condition": null,
+      "title": {
+        "en": "Active Delivery Shift Screenshot",
+        "hinglish": "Delivery shift active hone ka screenshot",
+        "hi": "डिलीवरी शिफ्ट एक्टिव होने का स्क्रीनशॉट",
+        "mr": "डिलिव्हरी शिफ्ट सुरू असल्याचा स्क्रीनशॉट"
+      },
+      "reason": {
+        "en": "Confirms the incident occurred while logged in on a delivery shift.",
+        "hinglish": "Isse confirm hota hai ki accident delivery shift ke dauran hua tha.",
+        "hi": "इससे पुष्टि होती है कि दुर्घटना डिलीवरी शिफ्ट के दौरान हुई थी।",
+        "mr": "अपघात डिलिव्हरी शिफ्टदरम्यान झाला याची खात्री होते."
+      }
+    },
+    {
+      "doc_code": "HOSPITAL_BILLS_PRESCRIPTION",
+      "always_required": false,
+      "condition": "injury_occurred",
+      "title": {
+        "en": "Hospital Bills, Prescription & Discharge Summary",
+        "hinglish": "Hospital bill, doctor prescription aur report",
+        "hi": "अस्पताल के बिल, डॉक्टर का पर्चा और रिपोर्ट",
+        "mr": "हॉस्पिटलची बिले, डॉक्टरांचे प्रिस्क्रिप्शन आणि रिपोर्ट"
+      },
+      "reason": {
+        "en": "Required because you reported an injury or medical treatment.",
+        "hinglish": "Kyunki aapko chot lagi hai ya hospital treatment hua hai, isliye medical bills chahiye.",
+        "hi": "चूंकि आपको चोट लगी है या इलाज हुआ है, इसलिए मेडिकल बिल ज़रूरी हैं।",
+        "mr": "तुम्हाला दुखापत झाली आहे किंवा उपचार घेतले आहेत म्हणून वैद्यकीय बिले आवश्यक आहेत."
+      }
+    },
+    {
+      "doc_code": "POLICE_FIR_GD",
+      "always_required": false,
+      "condition": "third_party_or_major_damage",
+      "title": {
+        "en": "Police FIR / General Diary (GD) Copy",
+        "hinglish": "Police FIR ya General Diary (GD) ki copy",
+        "hi": "पुलिस एफआईआर या जनरल डायरी की कॉपी",
+        "mr": "पोलीस एफआयआर किंवा जनरल डायरीची प्रत"
+      },
+      "reason": {
+        "en": "Required when a third party is involved or when vehicle damage is major.",
+        "hinglish": "Jab koi third party shamil ho ya bada nuksaan ho, tab FIR/GD copy zaroori hoti hai.",
+        "hi": "जब कोई तीसरा पक्ष शामिल हो या बड़ा नुकसान हो, तब एफआईआर/जीडी कॉपी ज़रूरी होती है।",
+        "mr": "तिसरा पक्ष सामील असल्यास किंवा मोठे नुकसान असल्यास एफआयआर/जीडी प्रत आवश्यक असते."
+      }
+    },
+    {
+      "doc_code": "REPAIR_ESTIMATE",
+      "always_required": false,
+      "condition": "vehicle_damage",
+      "title": {
+        "en": "Garage Repair Estimate / Bill",
+        "hinglish": "Garage repair estimate ya bill",
+        "hi": "गैरेज मरम्मत का अनुमान या बिल",
+        "mr": "गॅरेज दुरुस्तीचे अंदाजपत्रक किंवा बिल"
+      },
+      "reason": {
+        "en": "Needed because you reported damage to your vehicle.",
+        "hinglish": "Kyunki aapki gadi ko nuksaan hua hai, repair bill claim assessment mein madad karega.",
+        "hi": "चूंकि आपके वाहन को नुकसान हुआ है, मरम्मत बिल क्लेम के आकलन में मदद करेगा।",
+        "mr": "तुमच्या वाहनाचे नुकसान झाले असल्याने दुरुस्तीचे बिल क्लेमसाठी आवश्यक आहे."
+      }
+    }
+  ]
+}

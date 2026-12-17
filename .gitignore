@@ -9,6 +9,18 @@ backend/.pytest_cache/
 *.sqlite
 *.sqlite3
 
+# AI Evaluation Caches, Weights & Generated Binaries
+backend/ai_eval/cache/
+ai_eval/cache/
+backend/ai_eval/datasets/screenshots/*.png
+backend/ai_eval/datasets/kfs_docs/*.pdf
+backend/ai_eval/datasets/kfs_docs/*.png
+*.joblib
+*.onnx
+*.safetensors
+*.pt
+*.bin
+
 # Environment & Credentials (preserve .env.example)
 .env
 **/.env

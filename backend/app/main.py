@@ -1,17 +1,19 @@
 from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.cases.models import Case, DemoUser
+from app.ai.router import build_ai_router
+from app.cases.models import DemoUser
 from app.core.config import Settings, get_settings
 from app.core.errors import register_exception_handlers
 from app.database.base import to_ist_iso, utc_now
 from app.database.seed import DEMO_USER_ID, reset_demo_data, seed_demo_data
 from app.database.session import SessionLocal, get_db, init_db
-from app.services.ai.mock_provider import MockAIProvider, MockSpeechProvider
+from app.services.ai.factory import create_ai_provider, create_speech_provider
 
 
 class HealthResponse(BaseModel):
@@ -76,8 +78,13 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(app)
 
-    ai_provider = MockAIProvider()
-    speech_provider = MockSpeechProvider()
+    ai_provider = create_ai_provider(settings)
+    speech_provider = create_speech_provider(settings)
+
+    app.include_router(
+        build_ai_router(ai_provider, speech_provider, settings),
+        prefix=settings.api_v1_prefix,
+    )
 
     @app.get(f"{settings.api_v1_prefix}/health", response_model=HealthResponse)
     async def health_check(

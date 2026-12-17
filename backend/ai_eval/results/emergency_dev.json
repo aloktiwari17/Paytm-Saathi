@@ -1,0 +1,31 @@
+{
+  "task": "emergency",
+  "split": "dev",
+  "n_samples": 88,
+  "candidates": {
+    "rules_offline": {
+      "status": "RUN",
+      "headline_metric": 1.0,
+      "headline_name": "emergency_recall",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "accuracy": 1.0,
+      "emergency_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "latency_p50_ms": 0.04,
+      "latency_p95_ms": 0.06,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    }
+  }
+}

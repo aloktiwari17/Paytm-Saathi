@@ -1,0 +1,245 @@
+{"id": "int_049", "language": "romanized_mr", "utterance": "Ha bonus message khara aahe ka fasavnuk aahe check kara.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_082", "language": "hi", "utterance": "क्या यह लोन ऑफर असली है या फर्जी, कृपया चेक करें।", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_045", "language": "hinglish", "utterance": "Ye WhatsApp message aaya hai ki ₹2,700 bonus ke liye QR scan karo, scam hai kya?", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_150", "language": "hinglish", "utterance": "Ye WhatsApp message aaya hai ki 1500 rupaye bonus ke liye QR scan karo, scam hai kya?", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_221", "language": "en", "utterance": "Check if this SMS with a KYC update link is fake or genuine.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_152", "language": "hi", "utterance": "क्या यह लोन ऑफर असली है या फर्जी, कृपया चेक करें।", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_189", "language": "romanized_mr", "utterance": "Ha bonus message khara aahe ka fasavnuk aahe check kara.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_116", "language": "en", "utterance": "Check if this SMS with a KYC update link is fake or genuine.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_186", "language": "en", "utterance": "Check if this SMS with a KYC update link is fake or genuine.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_154", "language": "romanized_mr", "utterance": "Ha bonus message khara aahe ka fasavnuk aahe check kara.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_084", "language": "romanized_mr", "utterance": "Ha bonus message khara aahe ka fasavnuk aahe check kara.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_080", "language": "hinglish", "utterance": "Ye WhatsApp message aaya hai ki ₹5,000 bonus ke liye QR scan karo, scam hai kya?", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_081", "language": "en", "utterance": "Check if this SMS with a KYC update link is fake or genuine.", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_187", "language": "hi", "utterance": "क्या यह लोन ऑफर असली है या फर्जी, कृपया चेक करें।", "intent": "FRAUD_CHECK", "split": "dev"}
+{"id": "int_048", "language": "mr", "utterance": "हा केवायसी लिंक खरा आहे की फसवणूक आहे तपासा.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_119", "language": "romanized_mr", "utterance": "Ha bonus message khara aahe ka fasavnuk aahe check kara.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_220", "language": "hinglish", "utterance": "Ye WhatsApp message aaya hai ki ₹5,000 bonus ke liye QR scan karo, scam hai kya?", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_046", "language": "en", "utterance": "Check if this SMS with a KYC update link is fake or genuine.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_185", "language": "hinglish", "utterance": "Ye WhatsApp message aaya hai ki ₹5,000 bonus ke liye QR scan karo, scam hai kya?", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_010", "language": "hinglish", "utterance": "Ye WhatsApp message aaya hai ki ₹2,700 bonus ke liye QR scan karo, scam hai kya?", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_223", "language": "mr", "utterance": "हा केवायसी लिंक खरा आहे की फसवणूक आहे तपासा.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_083", "language": "mr", "utterance": "हा केवायसी लिंक खरा आहे की फसवणूक आहे तपासा.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_118", "language": "mr", "utterance": "हा केवायसी लिंक खरा आहे की फसवणूक आहे तपासा.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_012", "language": "hi", "utterance": "क्या यह लोन ऑफर असली है या फर्जी, कृपया चेक करें।", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_222", "language": "hi", "utterance": "क्या यह लोन ऑफर असली है या फर्जी, कृपया चेक करें।", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_188", "language": "mr", "utterance": "हा केवायसी लिंक खरा आहे की फसवणूक आहे तपासा.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_151", "language": "en", "utterance": "Check if this SMS with a KYC update link is fake or genuine.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_013", "language": "mr", "utterance": "हा केवायसी लिंक खरा आहे की फसवणूक आहे तपासा.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_153", "language": "mr", "utterance": "हा केवायसी लिंक खरा आहे की फसवणूक आहे तपासा.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_014", "language": "romanized_mr", "utterance": "Ha bonus message khara aahe ka fasavnuk aahe check kara.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_224", "language": "romanized_mr", "utterance": "Ha bonus message khara aahe ka fasavnuk aahe check kara.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_115", "language": "hinglish", "utterance": "Ye WhatsApp message aaya hai ki ₹1,200 bonus ke liye QR scan karo, scam hai kya?", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_117", "language": "hi", "utterance": "क्या यह लोन ऑफर असली है या फर्जी, कृपया चेक करें।", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_011", "language": "en", "utterance": "Check if this SMS with a KYC update link is fake or genuine.", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_047", "language": "hi", "utterance": "क्या यह लोन ऑफर असली है या फर्जी, कृपया चेक करें।", "intent": "FRAUD_CHECK", "split": "test"}
+{"id": "int_120", "language": "hinglish", "utterance": "Mere account se bina bataye ₹3,500 kat gaye maine payment nahi kiya!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_226", "language": "en", "utterance": "I shared my OTP with a fake caller and lost 1500 rupaye, help!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_051", "language": "en", "utterance": "I shared my OTP with a fake caller and lost 1500 rupaye, help!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_191", "language": "en", "utterance": "I shared my OTP with a fake caller and lost ₹5,000, help!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_052", "language": "hi", "utterance": "मेरे खाते से 1500 rupaye कट गए और मैंने ओटीपी बता दिया था।", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_157", "language": "hi", "utterance": "मेरे खाते से ₹3,500 कट गए और मैंने ओटीपी बता दिया था।", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_015", "language": "hinglish", "utterance": "Mere account se bina bataye ₹5,000 kat gaye maine payment nahi kiya!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_123", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय ₹3,500 कापले गेले.", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_121", "language": "en", "utterance": "I shared my OTP with a fake caller and lost ₹5,000, help!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_050", "language": "hinglish", "utterance": "Mere account se bina bataye ₹2,700 kat gaye maine payment nahi kiya!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_227", "language": "hi", "utterance": "मेरे खाते से ₹5,000 कट गए और मैंने ओटीपी बता दिया था।", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_193", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय ₹3,500 कापले गेले.", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_019", "language": "romanized_mr", "utterance": "Majhe ₹1,200 paise khatyatun kaple gele fraud zhala.", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_155", "language": "hinglish", "utterance": "Mere account se bina bataye ₹2,700 kat gaye maine payment nahi kiya!", "intent": "FRAUD_LOST_MONEY", "split": "dev"}
+{"id": "int_229", "language": "romanized_mr", "utterance": "Majhe 1500 rupaye paise khatyatun kaple gele fraud zhala.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_190", "language": "hinglish", "utterance": "Mere account se bina bataye 1500 rupaye kat gaye maine payment nahi kiya!", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_194", "language": "romanized_mr", "utterance": "Majhe ₹1,200 paise khatyatun kaple gele fraud zhala.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_228", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय ₹3,500 कापले गेले.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_089", "language": "romanized_mr", "utterance": "Majhe ₹3,500 paise khatyatun kaple gele fraud zhala.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_016", "language": "en", "utterance": "I shared my OTP with a fake caller and lost ₹2,700, help!", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_053", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय 1500 rupaye कापले गेले.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_124", "language": "romanized_mr", "utterance": "Majhe ₹1,200 paise khatyatun kaple gele fraud zhala.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_158", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय ₹5,000 कापले गेले.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_086", "language": "en", "utterance": "I shared my OTP with a fake caller and lost ₹3,500, help!", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_192", "language": "hi", "utterance": "मेरे खाते से 1500 rupaye कट गए और मैंने ओटीपी बता दिया था।", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_087", "language": "hi", "utterance": "मेरे खाते से ₹2,700 कट गए और मैंने ओटीपी बता दिया था।", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_017", "language": "hi", "utterance": "मेरे खाते से ₹5,000 कट गए और मैंने ओटीपी बता दिया था।", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_018", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय ₹1,200 कापले गेले.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_085", "language": "hinglish", "utterance": "Mere account se bina bataye ₹2,700 kat gaye maine payment nahi kiya!", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_159", "language": "romanized_mr", "utterance": "Majhe ₹5,000 paise khatyatun kaple gele fraud zhala.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_225", "language": "hinglish", "utterance": "Mere account se bina bataye ₹1,200 kat gaye maine payment nahi kiya!", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_088", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय 1500 rupaye कापले गेले.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_054", "language": "romanized_mr", "utterance": "Majhe ₹5,000 paise khatyatun kaple gele fraud zhala.", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_122", "language": "hi", "utterance": "मेरे खाते से ₹2,700 कट गए और मैंने ओटीपी बता दिया था।", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_156", "language": "en", "utterance": "I shared my OTP with a fake caller and lost ₹2,700, help!", "intent": "FRAUD_LOST_MONEY", "split": "test"}
+{"id": "int_077", "language": "hi", "utterance": "कल शाम Bandra के पास दुर्घटना हो गई, बीमा क्लेम करना है।", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_180", "language": "hinglish", "utterance": "Kal shaam 7 baje Bandra ke paas meri bike slip ho gayi, haath mein chot lagi.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_078", "language": "mr", "utterance": "काल संध्याकाळी Andheri station जवळ अपघात झाला, विमा क्लेम भरायचा आहे.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_044", "language": "romanized_mr", "utterance": "Kal sandhyakali Andheri station javal majhi bike ghasarli aani chot lagli.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_114", "language": "romanized_mr", "utterance": "Kal sandhyakali Andheri station javal majhi bike ghasarli aani chot lagli.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_079", "language": "romanized_mr", "utterance": "Kal sandhyakali Bandra javal majhi bike ghasarli aani chot lagli.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_006", "language": "en", "utterance": "I had a road accident during delivery near Andheri station and need to file an insurance claim.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_005", "language": "hinglish", "utterance": "Kal shaam 7 baje Andheri station ke paas meri bike slip ho gayi, haath mein chot lagi.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_110", "language": "hinglish", "utterance": "Kal shaam 7 baje Andheri station ke paas meri bike slip ho gayi, haath mein chot lagi.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_008", "language": "mr", "utterance": "काल संध्याकाळी Thane जवळ अपघात झाला, विमा क्लेम भरायचा आहे.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_147", "language": "hi", "utterance": "कल शाम Kurla के पास दुर्घटना हो गई, बीमा क्लेम करना है।", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_075", "language": "hinglish", "utterance": "Kal shaam 7 baje Thane ke paas meri bike slip ho gayi, haath mein chot lagi.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_009", "language": "romanized_mr", "utterance": "Kal sandhyakali Thane javal majhi bike ghasarli aani chot lagli.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_218", "language": "mr", "utterance": "काल संध्याकाळी Bandra जवळ अपघात झाला, विमा क्लेम भरायचा आहे.", "intent": "INSURANCE", "split": "dev"}
+{"id": "int_111", "language": "en", "utterance": "I had a road accident during delivery near Kurla and need to file an insurance claim.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_113", "language": "mr", "utterance": "काल संध्याकाळी Kurla जवळ अपघात झाला, विमा क्लेम भरायचा आहे.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_042", "language": "hi", "utterance": "कल शाम Andheri station के पास दुर्घटना हो गई, बीमा क्लेम करना है।", "intent": "INSURANCE", "split": "test"}
+{"id": "int_217", "language": "hi", "utterance": "कल शाम Andheri station के पास दुर्घटना हो गई, बीमा क्लेम करना है।", "intent": "INSURANCE", "split": "test"}
+{"id": "int_182", "language": "hi", "utterance": "कल शाम Bandra के पास दुर्घटना हो गई, बीमा क्लेम करना है।", "intent": "INSURANCE", "split": "test"}
+{"id": "int_007", "language": "hi", "utterance": "कल शाम Dadar के पास दुर्घटना हो गई, बीमा क्लेम करना है।", "intent": "INSURANCE", "split": "test"}
+{"id": "int_215", "language": "hinglish", "utterance": "Kal shaam 7 baje Thane ke paas meri bike slip ho gayi, haath mein chot lagi.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_148", "language": "mr", "utterance": "काल संध्याकाळी Thane जवळ अपघात झाला, विमा क्लेम भरायचा आहे.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_043", "language": "mr", "utterance": "काल संध्याकाळी Kurla जवळ अपघात झाला, विमा क्लेम भरायचा आहे.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_146", "language": "en", "utterance": "I had a road accident during delivery near Andheri station and need to file an insurance claim.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_219", "language": "romanized_mr", "utterance": "Kal sandhyakali Thane javal majhi bike ghasarli aani chot lagli.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_216", "language": "en", "utterance": "I had a road accident during delivery near Thane and need to file an insurance claim.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_183", "language": "mr", "utterance": "काल संध्याकाळी Andheri station जवळ अपघात झाला, विमा क्लेम भरायचा आहे.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_040", "language": "hinglish", "utterance": "Kal shaam 7 baje Dadar ke paas meri bike slip ho gayi, haath mein chot lagi.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_076", "language": "en", "utterance": "I had a road accident during delivery near Andheri station and need to file an insurance claim.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_181", "language": "en", "utterance": "I had a road accident during delivery near Andheri station and need to file an insurance claim.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_145", "language": "hinglish", "utterance": "Kal shaam 7 baje Andheri station ke paas meri bike slip ho gayi, haath mein chot lagi.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_184", "language": "romanized_mr", "utterance": "Kal sandhyakali Dadar javal majhi bike ghasarli aani chot lagli.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_112", "language": "hi", "utterance": "कल शाम Kurla के पास दुर्घटना हो गई, बीमा क्लेम करना है।", "intent": "INSURANCE", "split": "test"}
+{"id": "int_149", "language": "romanized_mr", "utterance": "Kal sandhyakali Thane javal majhi bike ghasarli aani chot lagli.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_041", "language": "en", "utterance": "I had a road accident during delivery near Andheri station and need to file an insurance claim.", "intent": "INSURANCE", "split": "test"}
+{"id": "int_144", "language": "romanized_mr", "utterance": "Mala majhya loan cha hapta aani KFS samjhaycha aahe.", "intent": "LOAN", "split": "dev"}
+{"id": "int_141", "language": "en", "utterance": "Explain my loan KFS, APR, and foreclosure terms please.", "intent": "LOAN", "split": "dev"}
+{"id": "int_039", "language": "romanized_mr", "utterance": "Mala majhya loan cha hapta aani KFS samjhaycha aahe.", "intent": "LOAN", "split": "dev"}
+{"id": "int_070", "language": "hinglish", "utterance": "Agar iss hafte meri earning 1500 rupaye kam hui toh kya main EMI bhar paunga?", "intent": "LOAN", "split": "dev"}
+{"id": "int_003", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर समजून घ्यायचा आहे.", "intent": "LOAN", "split": "dev"}
+{"id": "int_035", "language": "hinglish", "utterance": "Agar iss hafte meri earning ₹5,000 kam hui toh kya main EMI bhar paunga?", "intent": "LOAN", "split": "dev"}
+{"id": "int_036", "language": "en", "utterance": "Explain my loan KFS, APR, and foreclosure terms please.", "intent": "LOAN", "split": "dev"}
+{"id": "int_109", "language": "romanized_mr", "utterance": "Mala majhya loan cha hapta aani KFS samjhaycha aahe.", "intent": "LOAN", "split": "dev"}
+{"id": "int_177", "language": "hi", "utterance": "मेरे लोन की किस्त और कुल ब्याज कितना है समझाओ।", "intent": "LOAN", "split": "dev"}
+{"id": "int_106", "language": "en", "utterance": "Explain my loan KFS, APR, and foreclosure terms please.", "intent": "LOAN", "split": "dev"}
+{"id": "int_000", "language": "hinglish", "utterance": "Agar iss hafte meri earning ₹1,200 kam hui toh kya main EMI bhar paunga?", "intent": "LOAN", "split": "dev"}
+{"id": "int_001", "language": "en", "utterance": "Explain my loan KFS, APR, and foreclosure terms please.", "intent": "LOAN", "split": "dev"}
+{"id": "int_105", "language": "hinglish", "utterance": "Agar iss hafte meri earning ₹3,500 kam hui toh kya main EMI bhar paunga?", "intent": "LOAN", "split": "dev"}
+{"id": "int_179", "language": "romanized_mr", "utterance": "Mala majhya loan cha hapta aani KFS samjhaycha aahe.", "intent": "LOAN", "split": "dev"}
+{"id": "int_002", "language": "hi", "utterance": "मेरे लोन की किस्त और कुल ब्याज कितना है समझाओ।", "intent": "LOAN", "split": "test"}
+{"id": "int_143", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर समजून घ्यायचा आहे.", "intent": "LOAN", "split": "test"}
+{"id": "int_071", "language": "en", "utterance": "Explain my loan KFS, APR, and foreclosure terms please.", "intent": "LOAN", "split": "test"}
+{"id": "int_210", "language": "hinglish", "utterance": "Agar iss hafte meri earning ₹5,000 kam hui toh kya main EMI bhar paunga?", "intent": "LOAN", "split": "test"}
+{"id": "int_212", "language": "hi", "utterance": "मेरे लोन की किस्त और कुल ब्याज कितना है समझाओ।", "intent": "LOAN", "split": "test"}
+{"id": "int_108", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर समजून घ्यायचा आहे.", "intent": "LOAN", "split": "test"}
+{"id": "int_175", "language": "hinglish", "utterance": "Agar iss hafte meri earning 1500 rupaye kam hui toh kya main EMI bhar paunga?", "intent": "LOAN", "split": "test"}
+{"id": "int_142", "language": "hi", "utterance": "मेरे लोन की किस्त और कुल ब्याज कितना है समझाओ।", "intent": "LOAN", "split": "test"}
+{"id": "int_107", "language": "hi", "utterance": "मेरे लोन की किस्त और कुल ब्याज कितना है समझाओ।", "intent": "LOAN", "split": "test"}
+{"id": "int_037", "language": "hi", "utterance": "मेरे लोन की किस्त और कुल ब्याज कितना है समझाओ।", "intent": "LOAN", "split": "test"}
+{"id": "int_176", "language": "en", "utterance": "Explain my loan KFS, APR, and foreclosure terms please.", "intent": "LOAN", "split": "test"}
+{"id": "int_038", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर समजून घ्यायचा आहे.", "intent": "LOAN", "split": "test"}
+{"id": "int_004", "language": "romanized_mr", "utterance": "Mala majhya loan cha hapta aani KFS samjhaycha aahe.", "intent": "LOAN", "split": "test"}
+{"id": "int_074", "language": "romanized_mr", "utterance": "Mala majhya loan cha hapta aani KFS samjhaycha aahe.", "intent": "LOAN", "split": "test"}
+{"id": "int_213", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर समजून घ्यायचा आहे.", "intent": "LOAN", "split": "test"}
+{"id": "int_178", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर समजून घ्यायचा आहे.", "intent": "LOAN", "split": "test"}
+{"id": "int_072", "language": "hi", "utterance": "मेरे लोन की किस्त और कुल ब्याज कितना है समझाओ।", "intent": "LOAN", "split": "test"}
+{"id": "int_211", "language": "en", "utterance": "Explain my loan KFS, APR, and foreclosure terms please.", "intent": "LOAN", "split": "test"}
+{"id": "int_214", "language": "romanized_mr", "utterance": "Mala majhya loan cha hapta aani KFS samjhaycha aahe.", "intent": "LOAN", "split": "test"}
+{"id": "int_140", "language": "hinglish", "utterance": "Agar iss hafte meri earning ₹1,200 kam hui toh kya main EMI bhar paunga?", "intent": "LOAN", "split": "test"}
+{"id": "int_073", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर समजून घ्यायचा आहे.", "intent": "LOAN", "split": "test"}
+{"id": "int_057", "language": "hi", "utterance": "मेरा पेमेंट अटक गया है और रिफंड नहीं आया शिकायत दर्ज करनी है।", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_234", "language": "romanized_mr", "utterance": "Galat UPI par ₹5,000 gele wrong transfer complaint karaychi aahe.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_128", "language": "mr", "utterance": "माझे पेमेंट फेल झाले पण पैसे कापले गेले तक्रार करायची आहे.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_232", "language": "hi", "utterance": "मेरा पेमेंट अटक गया है और रिफंड नहीं आया शिकायत दर्ज करनी है।", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_056", "language": "en", "utterance": "My Swiggy weekly payout of ₹3,500 was not received, I want to file a dispute.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_129", "language": "romanized_mr", "utterance": "Galat UPI par ₹2,700 gele wrong transfer complaint karaychi aahe.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_162", "language": "hi", "utterance": "मेरा पेमेंट अटक गया है और रिफंड नहीं आया शिकायत दर्ज करनी है।", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_197", "language": "hi", "utterance": "मेरा पेमेंट अटक गया है और रिफंड नहीं आया शिकायत दर्ज करनी है।", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_091", "language": "en", "utterance": "My Swiggy weekly payout of ₹5,000 was not received, I want to file a dispute.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_024", "language": "romanized_mr", "utterance": "Galat UPI par ₹1,200 gele wrong transfer complaint karaychi aahe.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_021", "language": "en", "utterance": "My Swiggy weekly payout of ₹5,000 was not received, I want to file a dispute.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_196", "language": "en", "utterance": "My Swiggy weekly payout of ₹5,000 was not received, I want to file a dispute.", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_022", "language": "hi", "utterance": "मेरा पेमेंट अटक गया है और रिफंड नहीं आया शिकायत दर्ज करनी है।", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_092", "language": "hi", "utterance": "मेरा पेमेंट अटक गया है और रिफंड नहीं आया शिकायत दर्ज करनी है।", "intent": "PAYMENT_COMPLAINT", "split": "dev"}
+{"id": "int_125", "language": "hinglish", "utterance": "UPI payment failed par 1500 rupaye kat gaya, complaint karni hai.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_195", "language": "hinglish", "utterance": "UPI payment failed par ₹5,000 kat gaya, complaint karni hai.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_231", "language": "en", "utterance": "My Swiggy weekly payout of ₹3,500 was not received, I want to file a dispute.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_094", "language": "romanized_mr", "utterance": "Galat UPI par ₹1,200 gele wrong transfer complaint karaychi aahe.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_055", "language": "hinglish", "utterance": "UPI payment failed par ₹2,700 kat gaya, complaint karni hai.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_093", "language": "mr", "utterance": "माझे पेमेंट फेल झाले पण पैसे कापले गेले तक्रार करायची आहे.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_059", "language": "romanized_mr", "utterance": "Galat UPI par ₹3,500 gele wrong transfer complaint karaychi aahe.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_198", "language": "mr", "utterance": "माझे पेमेंट फेल झाले पण पैसे कापले गेले तक्रार करायची आहे.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_090", "language": "hinglish", "utterance": "UPI payment failed par 1500 rupaye kat gaya, complaint karni hai.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_160", "language": "hinglish", "utterance": "UPI payment failed par ₹1,200 kat gaya, complaint karni hai.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_058", "language": "mr", "utterance": "माझे पेमेंट फेल झाले पण पैसे कापले गेले तक्रार करायची आहे.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_164", "language": "romanized_mr", "utterance": "Galat UPI par 1500 rupaye gele wrong transfer complaint karaychi aahe.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_127", "language": "hi", "utterance": "मेरा पेमेंट अटक गया है और रिफंड नहीं आया शिकायत दर्ज करनी है।", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_230", "language": "hinglish", "utterance": "UPI payment failed par ₹2,700 kat gaya, complaint karni hai.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_023", "language": "mr", "utterance": "माझे पेमेंट फेल झाले पण पैसे कापले गेले तक्रार करायची आहे.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_163", "language": "mr", "utterance": "माझे पेमेंट फेल झाले पण पैसे कापले गेले तक्रार करायची आहे.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_161", "language": "en", "utterance": "My Swiggy weekly payout of 1500 rupaye was not received, I want to file a dispute.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_020", "language": "hinglish", "utterance": "UPI payment failed par ₹5,000 kat gaya, complaint karni hai.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_126", "language": "en", "utterance": "My Swiggy weekly payout of ₹1,200 was not received, I want to file a dispute.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_233", "language": "mr", "utterance": "माझे पेमेंट फेल झाले पण पैसे कापले गेले तक्रार करायची आहे.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_199", "language": "romanized_mr", "utterance": "Galat UPI par ₹3,500 gele wrong transfer complaint karaychi aahe.", "intent": "PAYMENT_COMPLAINT", "split": "test"}
+{"id": "int_030", "language": "hinglish", "utterance": "Namaste Saathi kaise ho aaj?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_102", "language": "hi", "utterance": "नमस्ते भाई, धन्यवाद।", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_240", "language": "hinglish", "utterance": "Namaste Saathi kaise ho aaj?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_100", "language": "hinglish", "utterance": "Namaste Saathi kaise ho aaj?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_174", "language": "romanized_mr", "utterance": "Namaskar dhanyavaad.", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_103", "language": "mr", "utterance": "नमस्कार, तुम्ही कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_065", "language": "hinglish", "utterance": "Namaste Saathi kaise ho aaj?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_101", "language": "en", "utterance": "Good morning, thank you for your help!", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_033", "language": "mr", "utterance": "नमस्कार, तुम्ही कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_066", "language": "en", "utterance": "Good morning, thank you for your help!", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_207", "language": "hi", "utterance": "नमस्ते भाई, धन्यवाद।", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_104", "language": "romanized_mr", "utterance": "Namaskar dhanyavaad.", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_136", "language": "en", "utterance": "Good morning, thank you for your help!", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_139", "language": "romanized_mr", "utterance": "Namaskar dhanyavaad.", "intent": "SMALLTALK_OR_UNKNOWN", "split": "dev"}
+{"id": "int_068", "language": "mr", "utterance": "नमस्कार, तुम्ही कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_170", "language": "hinglish", "utterance": "Namaste Saathi kaise ho aaj?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_244", "language": "romanized_mr", "utterance": "Namaskar dhanyavaad.", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_034", "language": "romanized_mr", "utterance": "Namaskar dhanyavaad.", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_137", "language": "hi", "utterance": "नमस्ते भाई, धन्यवाद।", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_171", "language": "en", "utterance": "Good morning, thank you for your help!", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_135", "language": "hinglish", "utterance": "Namaste Saathi kaise ho aaj?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_172", "language": "hi", "utterance": "नमस्ते भाई, धन्यवाद।", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_032", "language": "hi", "utterance": "नमस्ते भाई, धन्यवाद।", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_138", "language": "mr", "utterance": "नमस्कार, तुम्ही कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_209", "language": "romanized_mr", "utterance": "Namaskar dhanyavaad.", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_243", "language": "mr", "utterance": "नमस्कार, तुम्ही कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_242", "language": "hi", "utterance": "नमस्ते भाई, धन्यवाद।", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_069", "language": "romanized_mr", "utterance": "Namaskar dhanyavaad.", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_205", "language": "hinglish", "utterance": "Namaste Saathi kaise ho aaj?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_206", "language": "en", "utterance": "Good morning, thank you for your help!", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_208", "language": "mr", "utterance": "नमस्कार, तुम्ही कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_173", "language": "mr", "utterance": "नमस्कार, तुम्ही कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_067", "language": "hi", "utterance": "नमस्ते भाई, धन्यवाद।", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_031", "language": "en", "utterance": "Good morning, thank you for your help!", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_241", "language": "en", "utterance": "Good morning, thank you for your help!", "intent": "SMALLTALK_OR_UNKNOWN", "split": "test"}
+{"id": "int_096", "language": "en", "utterance": "Can you check the status of my insurance claim ticket?", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_202", "language": "hi", "utterance": "मेरे केस का स्टेटस बताओ।", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_168", "language": "mr", "utterance": "माझ्या तक्रारीचे स्टेटस दाखवा.", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_064", "language": "romanized_mr", "utterance": "Majhya case cha status kay aahe dakhva.", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_061", "language": "en", "utterance": "Can you check the status of my insurance claim ticket?", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_097", "language": "hi", "utterance": "मेरे केस का स्टेटस बताओ।", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_060", "language": "hinglish", "utterance": "Mere case SAATHI-FRD-3001 ka status kya hai?", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_238", "language": "mr", "utterance": "माझ्या तक्रारीचे स्टेटस दाखवा.", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_237", "language": "hi", "utterance": "मेरे केस का स्टेटस बताओ।", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_098", "language": "mr", "utterance": "माझ्या तक्रारीचे स्टेटस दाखवा.", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_134", "language": "romanized_mr", "utterance": "Majhya case cha status kay aahe dakhva.", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_131", "language": "en", "utterance": "Can you check the status of my insurance claim ticket?", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_236", "language": "en", "utterance": "Can you check the status of my insurance claim ticket?", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_028", "language": "mr", "utterance": "माझ्या तक्रारीचे स्टेटस दाखवा.", "intent": "TRACK_CASE", "split": "dev"}
+{"id": "int_063", "language": "mr", "utterance": "माझ्या तक्रारीचे स्टेटस दाखवा.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_200", "language": "hinglish", "utterance": "Mere case SAATHI-FRD-3001 ka status kya hai?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_235", "language": "hinglish", "utterance": "Mere case SAATHI-FRD-3001 ka status kya hai?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_166", "language": "en", "utterance": "Can you check the status of my insurance claim ticket?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_167", "language": "hi", "utterance": "मेरे केस का स्टेटस बताओ।", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_169", "language": "romanized_mr", "utterance": "Majhya case cha status kay aahe dakhva.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_026", "language": "en", "utterance": "Can you check the status of my insurance claim ticket?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_165", "language": "hinglish", "utterance": "Mere case SAATHI-FRD-3001 ka status kya hai?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_027", "language": "hi", "utterance": "मेरे केस का स्टेटस बताओ।", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_204", "language": "romanized_mr", "utterance": "Majhya case cha status kay aahe dakhva.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_201", "language": "en", "utterance": "Can you check the status of my insurance claim ticket?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_203", "language": "mr", "utterance": "माझ्या तक्रारीचे स्टेटस दाखवा.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_239", "language": "romanized_mr", "utterance": "Majhya case cha status kay aahe dakhva.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_132", "language": "hi", "utterance": "मेरे केस का स्टेटस बताओ।", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_133", "language": "mr", "utterance": "माझ्या तक्रारीचे स्टेटस दाखवा.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_025", "language": "hinglish", "utterance": "Mere case SAATHI-FRD-3001 ka status kya hai?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_095", "language": "hinglish", "utterance": "Mere case SAATHI-FRD-3001 ka status kya hai?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_029", "language": "romanized_mr", "utterance": "Majhya case cha status kay aahe dakhva.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_099", "language": "romanized_mr", "utterance": "Majhya case cha status kay aahe dakhva.", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_130", "language": "hinglish", "utterance": "Mere case SAATHI-FRD-3001 ka status kya hai?", "intent": "TRACK_CASE", "split": "test"}
+{"id": "int_062", "language": "hi", "utterance": "मेरे केस का स्टेटस बताओ।", "intent": "TRACK_CASE", "split": "test"}

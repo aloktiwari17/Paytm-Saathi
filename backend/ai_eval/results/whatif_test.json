@@ -1,0 +1,67 @@
+{
+  "task": "whatif",
+  "split": "test",
+  "n_samples": 99,
+  "candidates": {
+    "W1": {
+      "status": "RUN",
+      "n_evaluated": 99,
+      "headline_metric": 1.0,
+      "headline_name": "exact_param_accuracy",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "exact_param_accuracy": 1.0,
+      "wrong_sign_rate": 0.0,
+      "latency_p50_ms": 0.05,
+      "latency_p95_ms": 0.09,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0
+      }
+    },
+    "W2": {
+      "status": "RUN",
+      "n_evaluated": 16,
+      "headline_metric": 1.0,
+      "headline_name": "exact_param_accuracy",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "exact_param_accuracy": 1.0,
+      "wrong_sign_rate": 0.0,
+      "latency_p50_ms": 349.55,
+      "latency_p95_ms": 1285.21,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0
+      }
+    },
+    "W3": {
+      "status": "RUN",
+      "n_evaluated": 16,
+      "headline_metric": 1.0,
+      "headline_name": "exact_param_accuracy",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "exact_param_accuracy": 1.0,
+      "wrong_sign_rate": 0.0,
+      "latency_p50_ms": 0.05,
+      "latency_p95_ms": 0.09,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0
+      }
+    }
+  }
+}

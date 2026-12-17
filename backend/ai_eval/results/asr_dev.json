@@ -1,0 +1,31 @@
+{
+  "task": "asr",
+  "split": "dev",
+  "n_samples": 6,
+  "candidates": {
+    "S4_on_device_noise_sim": {
+      "status": "RUN",
+      "n_evaluated": 6,
+      "headline_metric": 0.6293,
+      "headline_name": "1_minus_wer",
+      "avg_wer": 0.3707,
+      "avg_wer_after_postproc": 0.0,
+      "latency_p50_ms": 0.2,
+      "latency_p95_ms": 0.5,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "S1": {
+      "status": "NOT_RUN",
+      "reason": "No SARVAM_API_KEY configured"
+    },
+    "S2": {
+      "status": "NOT_RUN",
+      "reason": "No SARVAM_API_KEY configured"
+    },
+    "S3": {
+      "status": "NOT_RUN",
+      "reason": "Direct audio-to-LLM skipped when Sarvam ASR is active (or no audio key)"
+    }
+  }
+}

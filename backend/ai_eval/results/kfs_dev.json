@@ -1,0 +1,37 @@
+{
+  "task": "kfs",
+  "split": "dev",
+  "n_samples": 25,
+  "candidates": {
+    "K1": {
+      "status": "RUN",
+      "n_evaluated": 25,
+      "headline_metric": 0.9733,
+      "headline_name": "field_accuracy",
+      "ci_95": [
+        0.9556,
+        0.9911
+      ],
+      "field_accuracy": 0.9733,
+      "silent_wrong_monetary_fields": 6,
+      "inconsistency_detection_rate": 1.0,
+      "latency_p50_ms": 0.32,
+      "latency_p95_ms": 0.38,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 0.9556,
+        "hi": 1.0,
+        "mr": 1.0
+      }
+    },
+    "K2": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "K3": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "task": "explain",
+  "split": "dev",
+  "n_samples": 25,
+  "candidates": {
+    "E1": {
+      "status": "RUN",
+      "n_evaluated": 25,
+      "headline_metric": 1.0,
+      "headline_name": "numeric_faithfulness",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "numeric_faithfulness": 1.0,
+      "avg_sentence_len": 7.08,
+      "latency_p50_ms": 0.01,
+      "latency_p95_ms": 0.02,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "E2": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

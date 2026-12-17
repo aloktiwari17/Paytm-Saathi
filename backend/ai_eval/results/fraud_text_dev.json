@@ -1,0 +1,109 @@
+{
+  "task": "fraud_text",
+  "split": "dev",
+  "n_samples": 172,
+  "candidates": {
+    "F1": {
+      "status": "RUN",
+      "n_evaluated": 172,
+      "headline_metric": 0.9636,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        0.9709,
+        1.0
+      ],
+      "tier_macro_f1": 0.9636,
+      "category_macro_f1": 0.9516,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.9167,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 0.18,
+      "latency_p95_ms": 2.19,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 0.9649,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 2
+        }
+      ]
+    },
+    "F2": {
+      "status": "RUN",
+      "n_evaluated": 172,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 1.0,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.9167,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 2.31,
+      "latency_p95_ms": 2.48,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "F3": {
+      "status": "RUN",
+      "n_evaluated": 172,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 1.0,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.9167,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 1.81,
+      "latency_p95_ms": 1.95,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "F4": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "F5": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "F6": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

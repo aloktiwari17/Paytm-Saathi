@@ -1,0 +1,40 @@
+{
+  "task": "complaint_extract",
+  "split": "dev",
+  "n_samples": 42,
+  "candidates": {
+    "C1": {
+      "status": "RUN",
+      "n_evaluated": 42,
+      "headline_metric": 0.955,
+      "headline_name": "field_f1",
+      "ci_95": [
+        0.9392,
+        0.9735
+      ],
+      "field_f1": 0.955,
+      "hallucination_rate": 0.0,
+      "missing_field_recall": 1.0,
+      "avg_turns": 2.48,
+      "completion_within_3_turns": 0.5952,
+      "latency_p50_ms": 0.19,
+      "latency_p95_ms": 0.35,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 0.9192,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 0.9286
+      }
+    },
+    "C2": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "C3": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

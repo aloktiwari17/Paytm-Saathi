@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "description": "Offline rule-based high-recall emergency trigger patterns for Saathi Suraksha (en/hi/mr/hinglish/romanized_mr).",
+  "rules": [
+    {
+      "code": "UNAUTHORIZED_DEBIT_REPORTED",
+      "reason": "Possible unauthorized debit or money already deducted without permission",
+      "patterns": [
+        "\\b(?:unauthorized|unauthorised|fraudulent)\\s+(?:debit|transaction|deduction|transfer)\\b",
+        "\\b(?:paise|paisa|rupaye|rupees|money|amount|balance)\\s+(?:kat|cut|chale|nikal|ud)\\s+(?:gaye|gaya|gayi|gayee)\\b",
+        "\\b(?:account|khate|khatyatun)\\s+(?:se|me\\s+se|madhun)?\\s*(?:paise|paisa|rupaye|money|₹|\\d+)\\s*(?:kat|cut|deducted|debited|gele|gaye|gaya|nikal)\\b",
+        "(?:खाते\\s+से|खात्यातून)\\s*.*(?:पैसे|रुपये|₹|[0-9०-९]+).*(?:कट|कापले|गेले|निकाल)",
+        "(?:पैसे|रुपये)\\s*(?:कट|कापले|गेले|चोरी|उडाले)",
+        "\\b(?:maine|mi|i)\\s+(?:payment|pay|transfer|transaction)\\s+(?:nahi|nhi|didn'?t|did\\s+not|kela\\s+nahi|keli\\s+nahi)\\s*(?:kiya|kela|do|make)?\\b",
+        "\\b(?:bina\\s+mere|without\\s+my)\\s+(?:permission|consent|knowledge|bataye|anumat|parvangi)\\b",
+        "\\bmoney\\s+(?:got\\s+)?(?:stolen|deducted|debited|gone|lost)\\b",
+        "\\bpaise\\s+chori\\s+ho\\s+gaye\\b",
+        "\\bmajhe\\s+paise\\s+(?:gele|kaple|chori)\\b",
+        "\\b(?:majhe\\s+)?paise\\b.*\\b(?:khatyatun|khate\\s+se|account\\s+se)\\b.*\\b(?:kaple|gele|kat\\s+gaye|deducted)\\b",
+        "\\b(?:account|khate|khatyatun)\\s+(?:se|madhun)\\b.*\\b(?:kat\\s+gaye|cut\\s+gaye|kaple\\s+gele|deducted|debited)\\b"
+      ]
+    },
+    {
+      "code": "PAID_FRAUDSTER_ALREADY",
+      "reason": "User reports having already paid or transferred money to a suspected scammer",
+      "patterns": [
+        "\\b(?:maine|i|mi)\\s+(?:already\\s+)?(?:paid|sent|transferred|bhej\\s+diye|bhej\\s+diya|de\\s+diye|de\\s+diya|pathavle|dile)\\s+.*(?:scam|fraud|dhoka|fake|thug|fasavnuk|scammer|fraudster|qr|upi)\\b",
+        "\\b(?:scammer|fraudster|dhokebaaz|thug)\\s+(?:ko|la|to)\\s+(?:paise|money|₹|\\d+)\\s*(?:bhej|de|paid|sent|transfer|dile)\\b",
+        "\\b(?:dhoka|fraud|scam|fasavnuk)\\s+(?:ho\\s+gaya|ho\\s+gayi|zhala|zhali|nikla|happened)\\b",
+        "\\b(?:got|been)\\s+(?:scammed|cheated|duped|defrauded)\\b",
+        "(?:धोखा|ठगी|फसवणूक)\\s*(?:हो\\s+गई|हो\\s+गया|झाली|झाला|हुई)",
+        "\\b(?:paid|sent|transferred|bhej\\s+diya|de\\s+diya)\\s+(?:and\\s+|aur\\s+)?(?:now\\s+|ab\\s+)?(?:blocked|number\\s+off|switched\\s+off|not\\s+answering|nahi\\s+utha\\s+raha)\\b",
+        "\\b(?:maine\\s+khud|i\\s+myself)\\s+(?:payment|pay|transfer|bheja)\\s+(?:kiya|did|sent).*(?:dhoka|fraud|scam|fake)\\b",
+        "\\b(?:scammer|fraudster|dhokebaaz|thug)\\s+(?:ko|la|to)\\s+(?:paise|money|(?:₹|rs\\.?)\\s*[\\d,]+|[\\d,]+)\\s*(?:bhej|de|paid|sent|transfer|dile)\\b"
+      ]
+    },
+    {
+      "code": "SHARED_OTP_OR_PIN",
+      "reason": "User reports having shared an OTP, UPI PIN, CVV, or password",
+      "patterns": [
+        "\\b(?:shared|gave|told|entered|diya|de\\s+diya|bata\\s+diya|dila|sangitla|takla)\\s+(?:my\\s+|mera\\s+|apna\\s+|majha\\s+)?(?:otp|upi\\s*pin|pin|mpin|cvv|password)\\b",
+        "\\b(?:otp|upi\\s*pin|pin|mpin|cvv|password)\\s+(?:bata\\s+diya|de\\s+diya|share\\s+kar\\s+diya|shared|gave|told|dila|sangitla)\\b",
+        "(?:ओटीपी|पिन|पासवर्ड|यूपीआई\\s*पिन)\\s*(?:बता\\s+दिया|दे\\s+दिया|शेयर\\s+किया|दिला|सांगितला)",
+        "\\bgalti\\s+se\\s+(?:otp|pin|password)\\s+(?:bata|de|share|daal)\\b"
+      ]
+    },
+    {
+      "code": "REMOTE_ACCESS_APP_INSTALLED",
+      "reason": "User reports installing a remote screen-sharing app at someone's request",
+      "patterns": [
+        "\\b(?:installed|downloaded|install\\s+kiya|download\\s+kiya|install\\s+kela)\\s+.*(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid|screen\\s*shar(?:e|ing))\\b",
+        "\\b(?:anydesk|teamviewer|quicksupport|rustdesk|airdroid)\\s+(?:install|download|code\\s+diya|code\\s+shared|chalu|open\\s+kiya)\\b",
+        "(?:एनीडेस्क|टीमव्यूअर|क्विकसपोर्ट|स्क्रीन\\s*शेयर)\\s*(?:इंस्टॉल|डाउनलोड|चालू|कोड\\s*दिया)"
+      ]
+    },
+    {
+      "code": "ACCOUNT_COMPROMISED_OR_HACKED",
+      "reason": "User reports bank/UPI account compromised, SIM swap, or active theft",
+      "patterns": [
+        "\\b(?:account|upi|phone|mobile|sim)\\s+(?:hack|hacked|compromised|hijacked|takeover)\\b",
+        "\\b(?:call\\s+1930|cybercrime|freeze\\s+(?:my\\s+)?(?:account|card|upi)|block\\s+(?:my\\s+)?(?:card|account|upi))\\b",
+        "(?:अकाउंट|खाता|फोन)\\s*(?:हैक|चोरी)"
+      ]
+    }
+  ],
+  "safe_exclusions": [
+    "\\b(?:received|credited|deposited|jama\\s+hue|aaye\\s+hain|aale\\s+aahet)\\b.*\\b(?:payout|salary|incentive|earnings|settlement)\\b",
+    "\\b(?:emi\\s+reminder|upcoming\\s+emi|due\\s+on|next\\s+emi|auto-debit\\s+reminder)\\b"
+  ]
+}

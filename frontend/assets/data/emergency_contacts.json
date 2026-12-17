@@ -1,5 +1,14 @@
 {
   "helpline": "1930",
   "portal": "https://cybercrime.gov.in",
-  "note": "Offline emergency directory placeholder (full guide in Phase 2)"
+  "note": "Offline emergency directory for Saathi Suraksha (works without internet, login, or backend)",
+  "version": "1.0",
+  "national_helplines": [
+    {"name": "National Cybercrime Helpline", "number": "1930", "hours": "24x7"},
+    {"name": "Emergency Response Support System", "number": "112", "hours": "24x7"},
+    {"name": "Ambulance (Accident Emergency)", "number": "108", "hours": "24x7"}
+  ],
+  "bank_guidance": "Always call the official toll-free number printed on the back of your debit/credit card or inside your official bank/UPI app. Never trust numbers found via search ads.",
+  "guidance_asset": "assets/data/emergency_guidance.json",
+  "triggers_asset": "assets/data/emergency_triggers.json"
 }

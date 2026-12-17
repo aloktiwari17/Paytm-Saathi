@@ -1,0 +1,55 @@
+{
+  "task": "asr",
+  "split": "test",
+  "n_samples": 6,
+  "candidates": {
+    "S4_on_device_noise_sim": {
+      "status": "RUN",
+      "n_evaluated": 6,
+      "headline_metric": 0.6293,
+      "headline_name": "1_minus_wer",
+      "avg_wer": 0.3707,
+      "avg_wer_after_postproc": 0.0,
+      "latency_p50_ms": 0.2,
+      "latency_p95_ms": 0.5,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "S1": {
+      "status": "RUN",
+      "n_evaluated": 4,
+      "headline_metric": 0.8278,
+      "headline_name": "1_minus_wer",
+      "avg_wer": 0.1722,
+      "avg_cer": 0.0627,
+      "latency_p50_ms": 543.8,
+      "latency_p95_ms": 556.55,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "S2": {
+      "status": "RUN",
+      "n_evaluated": 4,
+      "headline_metric": 0.8278,
+      "headline_name": "1_minus_wer",
+      "avg_wer": 0.1722,
+      "avg_cer": 0.0627,
+      "latency_p50_ms": 543.8,
+      "latency_p95_ms": 556.55,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "S3": {
+      "status": "RUN",
+      "n_evaluated": 4,
+      "headline_metric": 0.0,
+      "headline_name": "1_minus_wer",
+      "avg_wer": 1.0,
+      "avg_cer": 0.9505,
+      "latency_p50_ms": 0.12,
+      "latency_p95_ms": 1246.09,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    }
+  }
+}

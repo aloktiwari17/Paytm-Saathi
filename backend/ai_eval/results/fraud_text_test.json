@@ -1,0 +1,172 @@
+{
+  "task": "fraud_text",
+  "split": "test",
+  "n_samples": 257,
+  "candidates": {
+    "F1": {
+      "status": "RUN",
+      "n_evaluated": 257,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 0.9622,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.873,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 0.18,
+      "latency_p95_ms": 1.17,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "F2": {
+      "status": "RUN",
+      "n_evaluated": 257,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 1.0,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.873,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 2.07,
+      "latency_p95_ms": 2.47,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "F3": {
+      "status": "RUN",
+      "n_evaluated": 257,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 1.0,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.873,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 1.71,
+      "latency_p95_ms": 1.89,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "F4": {
+      "status": "RUN",
+      "n_evaluated": 24,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 0.5778,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.875,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 703.29,
+      "latency_p95_ms": 1326.82,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "F5": {
+      "status": "RUN",
+      "n_evaluated": 24,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 1.0,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.875,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 1.32,
+      "latency_p95_ms": 1.59,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "F6": {
+      "status": "RUN",
+      "n_evaluated": 24,
+      "headline_metric": 1.0,
+      "headline_name": "tier_macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "tier_macro_f1": 1.0,
+      "category_macro_f1": 1.0,
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 0.875,
+      "auth_vs_deception_accuracy": 1.0,
+      "latency_p50_ms": 0.16,
+      "latency_p95_ms": 0.18,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    }
+  }
+}

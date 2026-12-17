@@ -1,0 +1,40 @@
+{
+  "task": "explain",
+  "split": "test",
+  "n_samples": 39,
+  "candidates": {
+    "E1": {
+      "status": "RUN",
+      "n_evaluated": 39,
+      "headline_metric": 1.0,
+      "headline_name": "numeric_faithfulness",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "numeric_faithfulness": 1.0,
+      "avg_sentence_len": 7.36,
+      "latency_p50_ms": 0.01,
+      "latency_p95_ms": 0.02,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "E2": {
+      "status": "RUN",
+      "n_evaluated": 10,
+      "headline_metric": 1.0,
+      "headline_name": "numeric_faithfulness",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "numeric_faithfulness": 1.0,
+      "template_fallback_rate": 0.0,
+      "avg_sentence_len": 5.72,
+      "latency_p50_ms": 928.76,
+      "latency_p95_ms": 2071.16,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    }
+  }
+}

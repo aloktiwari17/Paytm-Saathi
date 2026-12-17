@@ -1,0 +1,112 @@
+{
+  "task": "intent",
+  "split": "dev",
+  "n_samples": 98,
+  "candidates": {
+    "rules": {
+      "status": "RUN",
+      "headline_metric": 0.9074,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        0.8469,
+        0.9592
+      ],
+      "macro_f1": 0.9074,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 0.04,
+      "latency_p95_ms": 0.08,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 0.8333,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 0.6154,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "TRACK_CASE",
+          "count": 4
+        },
+        {
+          "gold": "TRACK_CASE",
+          "pred": "PAYMENT_COMPLAINT",
+          "count": 4
+        },
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 1
+        }
+      ]
+    },
+    "tfidf_lr": {
+      "status": "RUN",
+      "headline_metric": 0.9898,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        0.9592,
+        1.0
+      ],
+      "macro_f1": 0.9898,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 0.7,
+      "latency_p95_ms": 2.69,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 0.9231,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 1
+        }
+      ]
+    },
+    "embedding_lr": {
+      "status": "RUN",
+      "headline_metric": 0.9898,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        0.9592,
+        1.0
+      ],
+      "macro_f1": 0.9898,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 0.5,
+      "latency_p95_ms": 0.65,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 0.9231,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 1
+        }
+      ]
+    },
+    "llm": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "hybrid_rules_llm": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

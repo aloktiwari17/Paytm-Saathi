@@ -1,0 +1,53 @@
+{
+  "task": "insurance",
+  "split": "dev",
+  "n_samples": 63,
+  "candidates": {
+    "I1": {
+      "status": "RUN",
+      "n_evaluated": 63,
+      "headline_metric": 0.9656,
+      "headline_name": "field_f1",
+      "ci_95": [
+        0.9471,
+        0.9815
+      ],
+      "field_f1": 0.9656,
+      "hallucination_rate": 0.0,
+      "missing_field_recall": 1.0,
+      "avg_turns": 2.21,
+      "completion_within_3_turns": 0.7937,
+      "latency_p50_ms": 0.19,
+      "latency_p95_ms": 0.31,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 0.8333,
+        "romanized_mr": 1.0
+      },
+      "per_completeness": {
+        "complete": 0.943,
+        "incomplete": 1.0
+      }
+    },
+    "I2": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "I3": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "I4": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    },
+    "I5": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

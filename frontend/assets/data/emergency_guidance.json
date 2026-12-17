@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "helpline": "1930",
+  "portal": "https://cybercrime.gov.in",
+  "localized": {
+    "en": {
+      "title": "Act Immediately: Possible Fraud or Unauthorized Debit",
+      "urgent_steps": [
+        "Call the National Cybercrime Helpline 1930 right away to request a transaction freeze.",
+        "File a report at https://cybercrime.gov.in with the date, time, amount, and transaction reference.",
+        "Contact your bank or UPI app immediately using ONLY the official number on the back of your card or inside your official bank/UPI app to block your card/UPI.",
+        "If you installed any remote-access app (AnyDesk, QuickSupport, TeamViewer), uninstall it immediately and turn off internet until removed.",
+        "Preserve all evidence: screenshots of messages, call logs, UPI/bank SMS alerts, and transaction IDs."
+      ],
+      "safety_reminders": [
+        "Never share OTP, UPI PIN, CVV, Aadhaar, or passwords with anyone, including people claiming to be bank or helpline staff.",
+        "Do not search for bank customer care numbers on random websites; use only your official app or card back."
+      ]
+    },
+    "hinglish": {
+      "title": "Turant Kadam Uthayein: Fraud ya Bina Ijazat Paise Katne ka Khatra",
+      "urgent_steps": [
+        "Turant National Cybercrime Helpline 1930 par call karein taaki paise freeze karwaye ja sakein.",
+        "https://cybercrime.gov.in par tarikh, samay, rashi aur transaction reference ke saath complaint darj karein.",
+        "Apne bank ya UPI app ke sirf official number (jo card ke peeche ya official app ke andar diya ho) par call karke card/UPI block karwayein.",
+        "Agar AnyDesk, QuickSupport ya TeamViewer jaisa koi screen-sharing app install kiya hai, toh turant uninstall karein aur internet band karein.",
+        "Saare saboot sambhal kar rakhein: SMS, WhatsApp screenshots, call history aur transaction ID."
+      ],
+      "safety_reminders": [
+        "OTP, UPI PIN, CVV ya password kisi ko bhi mat batayein — chahe koi bank ya police ka naam kyun na le.",
+        "Google search se anjaan customer care number par call mat karein."
+      ]
+    },
+    "hi": {
+      "title": "तुरंत कार्रवाई करें: धोखाधड़ी या बिना अनुमति पैसे कटने का खतरा",
+      "urgent_steps": [
+        "तुरंत राष्ट्रीय साइबर क्राइम हेल्पलाइन 1930 पर कॉल करें ताकि पैसे फ्रीज़ कराए जा सकें।",
+        "https://cybercrime.gov.in पर तारीख, समय, राशि और ट्रांजैक्शन रेफरेंस के साथ शिकायत दर्ज करें।",
+        "अपने बैंक या यूपीआई ऐप के केवल आधिकारिक नंबर (कार्ड के पीछे या आधिकारिक ऐप में दिए गए) पर संपर्क करके कार्ड/यूपीआई ब्लॉक करवाएं।",
+        "यदि आपने AnyDesk, QuickSupport या TeamViewer जैसा कोई स्क्रीन-शेयरिंग ऐप इंस्टॉल किया है, तो उसे तुरंत हटाएं और इंटरनेट बंद करें।",
+        "सभी सबूत सुरक्षित रखें: मैसेज के स्क्रीनशॉट, कॉल लॉग, बैंक एसएमएस और ट्रांजैक्शन आईडी।"
+      ],
+      "safety_reminders": [
+        "ओटीपी, यूपीआई पिन, सीवीवी या पासवर्ड किसी के साथ साझा न करें।",
+        "इंटरनेट सर्च से मिले अनजान कस्टमर केयर नंबर पर कॉल न करें।"
+      ]
+    },
+    "mr": {
+      "title": "त्वरित कार्यवाही करा: फसवणूक किंवा परवानगीशिवाय पैसे कापले जाण्याचा धोका",
+      "urgent_steps": [
+        "पैसे गोठवण्यासाठी लगेच राष्ट्रीय सायबर क्राइम हेल्पलाइन 1930 वर कॉल करा.",
+        "https://cybercrime.gov.in वर तारीख, वेळ, रक्कम आणि ट्रान्झॅक्शन रेफरन्ससह तक्रार नोंदवा.",
+        "तुमच्या बँकेच्या किंवा यूपीआय अ‍ॅपच्या फक्त अधिकृत नंबरवर (कार्डच्या मागे किंवा अधिकृत अ‍ॅपमधील) संपर्क करून कार्ड/यूपीआय ब्लॉक करा.",
+        "AnyDesk, QuickSupport किंवा TeamViewer सारखे स्क्रीन-शेअरिंग अ‍ॅप इन्स्टॉल केले असल्यास लगेच अनइन्स्टॉल करा आणि इंटरनेट बंद करा.",
+        "सर्व पुरावे जपून ठेवा: मेसेजचे स्क्रीनशॉट, कॉल लॉग, बँक एसएमएस आणि ट्रान्झॅक्शन आयडी."
+      ],
+      "safety_reminders": [
+        "ओटीपी, यूपीआय पिन, सीव्हीव्ही किंवा पासवर्ड कोणाशीही शेअर करू नका.",
+        "ऑनलाइन सर्चमधील अनोळखी कस्टमर केअर नंबरवर कॉल करू नका."
+      ]
+    }
+  }
+}

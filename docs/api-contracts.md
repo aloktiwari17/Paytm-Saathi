@@ -38,3 +38,33 @@ Idempotently restores the fictional **Ramesh Kumar** demo persona and initial si
 - `fraud_complaints`: `id` (PK), `case_id` (FK), `risk_tier` (`HIGH_RISK` | `SUSPICIOUS` | `NO_OBVIOUS_INDICATORS` | `INSUFFICIENT_INFORMATION`), `incident_category`, `channel`, `amount_paise`, `complaint_text`, `state` (`DRAFT` | `SUBMITTED_SIMULATED` | `ESCALATED_SIMULATED`), `idempotency_key`, `revision`, `deadline_at`, `escalation_triggered`.
 - `evidence_metadata`: `id` (PK), `case_id` (FK), `evidence_type`, `label`, `is_synthetic`, `created_at`.
 - `escalation_events`: `id` (PK), `complaint_id` (FK -> `fraud_complaints.id`, unique constraint per escalation stage to prevent duplicate escalation), `triggered_at`, `reason`, `is_simulated`.
+
+
+---
+
+## AI/ML Service Endpoints (`/api/v1/ai/...`)
+
+All AI endpoints return a `meta` object (`provider`, `model`, `approach`, `degraded`, `is_mock`, `latency_ms`, `config_hash`, `redactions`) and set `is_simulated=true` on simulation outputs.
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/v1/ai/capabilities` | Active provider modes, models, supported languages, selected approaches, benchmark config hash |
+| `POST` | `/api/v1/ai/intent/route` | Multilingual intent classification + immediate offline emergency trigger check |
+| `POST` | `/api/v1/ai/speech/transcribe` | Multipart audio ASR (Sarvam Saaras / Mock) + domain post-processing + amount normalization |
+| `POST` | `/api/v1/ai/speech/synthesize` | Localized TTS synthesis (Sarvam Bulbul / Mock) returning base64 audio |
+| `POST` | `/api/v1/ai/loan/kfs/extract` | KFS structured extraction with evidence spans and reducing-balance arithmetic check |
+| `POST` | `/api/v1/ai/loan/explain` | Plain-language localized loan explanation with numeric post-verification + glossary |
+| `POST` | `/api/v1/ai/loan/whatif` | Deterministic income-drop EMI shortfall simulator (reads seeded persona if overrides omitted) |
+| `POST` | `/api/v1/ai/loan/teachback/question` | Generates localized comprehension check question from verified KFS facts |
+| `POST` | `/api/v1/ai/loan/teachback/grade` | Grades user teach-back response (`UNDERSTOOD` / `PARTIAL` / `MISCONCEPTION`) |
+| `POST` | `/api/v1/ai/verify/question` | Generic optional comprehension check across pillars (never blocks emergency flows) |
+| `POST` | `/api/v1/ai/insurance/intake` | Stateless multi-turn accident claim extractor (capped at 3 turns, `null` for unmentioned fields) |
+| `POST` | `/api/v1/ai/insurance/checklist` | Policy-grounded document checklist (`policy_sim.json`) |
+| `POST` | `/api/v1/ai/insurance/summary` | Plain-language claim summary with date/number verification |
+| `GET` | `/api/v1/ai/fraud/emergency-content` | Static offline-mirrored emergency guidance (1930, `cybercrime.gov.in`) |
+| `POST` | `/api/v1/ai/fraud/analyze` | Scam checker with red-flag spans, prompt-injection defense, and escalate-only tier floor |
+| `POST` | `/api/v1/ai/fraud/screenshot` | Multipart screenshot OCR (`eng+hin+mar`) / multimodal scam analysis |
+| `POST` | `/api/v1/ai/fraud/complaint/extract` | Incident timeline & complaint field extraction (never asks for OTP/PIN/CVV/password) |
+| `POST` | `/api/v1/ai/fraud/complaint/draft` | Localized + English complaint draft with dynamic evidence checklist |
+| `GET`/`POST` | `/api/v1/ai/fraud/quiz` | Localized scam-awareness micro-quiz |
+| `POST` | `/api/v1/ai/twin/impact` | Consented deterministic financial digital-twin impact calculator |

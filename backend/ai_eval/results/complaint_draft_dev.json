@@ -1,0 +1,26 @@
+{
+  "task": "complaint_draft",
+  "split": "dev",
+  "n_samples": 42,
+  "candidates": {
+    "D1": {
+      "status": "RUN",
+      "n_evaluated": 42,
+      "headline_metric": 1.0,
+      "headline_name": "faithfulness",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "faithfulness": 1.0,
+      "latency_p50_ms": 0.28,
+      "latency_p95_ms": 0.32,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0
+    },
+    "D2": {
+      "status": "NOT_RUN",
+      "reason": "No live LLM API key configured"
+    }
+  }
+}

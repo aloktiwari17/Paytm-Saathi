@@ -1,0 +1,168 @@
+{
+  "task": "intent",
+  "split": "test",
+  "n_samples": 147,
+  "candidates": {
+    "rules": {
+      "status": "RUN",
+      "headline_metric": 0.9033,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        0.8571,
+        0.9456
+      ],
+      "macro_f1": 0.9033,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 0.04,
+      "latency_p95_ms": 0.08,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 0.88,
+        "hi": 1.0,
+        "hinglish": 0.931,
+        "mr": 0.75,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 8
+        },
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "TRACK_CASE",
+          "count": 3
+        },
+        {
+          "gold": "TRACK_CASE",
+          "pred": "PAYMENT_COMPLAINT",
+          "count": 3
+        }
+      ]
+    },
+    "tfidf_lr": {
+      "status": "RUN",
+      "headline_metric": 0.8945,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        0.8435,
+        0.9388
+      ],
+      "macro_f1": 0.8945,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 0.61,
+      "latency_p95_ms": 2.59,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 0.931,
+        "mr": 0.6389,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 8
+        },
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "INSURANCE",
+          "count": 7
+        }
+      ]
+    },
+    "embedding_lr": {
+      "status": "RUN",
+      "headline_metric": 0.8945,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        0.8435,
+        0.9388
+      ],
+      "macro_f1": 0.8945,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 0.45,
+      "latency_p95_ms": 0.54,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 0.931,
+        "mr": 0.6389,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 8
+        },
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "SMALLTALK_OR_UNKNOWN",
+          "count": 7
+        }
+      ]
+    },
+    "llm": {
+      "status": "RUN",
+      "n_evaluated": 24,
+      "headline_metric": 1.0,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1": 1.0,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 1.25,
+      "latency_p95_ms": 1143.44,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": []
+    },
+    "hybrid_rules_llm": {
+      "status": "RUN",
+      "n_evaluated": 24,
+      "headline_metric": 0.641,
+      "headline_name": "macro_f1",
+      "ci_95": [
+        0.75,
+        1.0
+      ],
+      "macro_f1": 0.641,
+      "emergency_recall": 1.0,
+      "latency_p50_ms": 0.05,
+      "latency_p95_ms": 0.09,
+      "schema_validity": 1.0,
+      "failure_rate": 0.0,
+      "per_language": {
+        "en": 0.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_errors": [
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "TRACK_CASE",
+          "count": 3
+        }
+      ]
+    }
+  }
+}
