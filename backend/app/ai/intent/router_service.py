@@ -3,12 +3,14 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
+import joblib
 from pydantic import BaseModel
 from sklearn.feature_extraction.text import HashingVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 from app.ai.fraud.emergency import detect_emergency
+from app.ai.models import MODELS_DIR
 from app.ai.safety.injection import UNTRUSTED_DATA_SYSTEM_RULE, wrap_untrusted_text
 from app.ai.schemas.intent_speech import IntentLabel
 from app.services.ai.base import AIProvider
@@ -124,6 +126,9 @@ class _LLMIntentOutput(BaseModel):
 
 @lru_cache(maxsize=1)
 def _get_tfidf_model() -> Pipeline:
+    artifact = MODELS_DIR / "intent_tfidf_lr.joblib"
+    if artifact.exists():
+        return joblib.load(artifact)
     texts = [t for t, _ in _SEED_CORPUS]
     labels = [y for _, y in _SEED_CORPUS]
     pipe = Pipeline(
@@ -138,7 +143,10 @@ def _get_tfidf_model() -> Pipeline:
 
 @lru_cache(maxsize=1)
 def _get_embedding_model() -> Pipeline:
-    """Lightweight multilingual subword hashed embedding + LogisticRegression (no heavy torch wheel required)."""
+    """Persisted TruncatedSVD dense subword embedding + LogisticRegression (fallback to hashed embedding)."""
+    artifact = MODELS_DIR / "intent_svd_embedding_lr.joblib"
+    if artifact.exists():
+        return joblib.load(artifact)
     texts = [t for t, _ in _SEED_CORPUS]
     labels = [y for _, y in _SEED_CORPUS]
     pipe = Pipeline(

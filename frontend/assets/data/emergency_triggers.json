@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "description": "Offline rule-based high-recall emergency trigger patterns for Saathi Suraksha (en/hi/mr/hinglish/romanized_mr).",
   "rules": [
     {
@@ -24,13 +24,13 @@
       "code": "PAID_FRAUDSTER_ALREADY",
       "reason": "User reports having already paid or transferred money to a suspected scammer",
       "patterns": [
-        "\\b(?:maine|i|mi)\\s+(?:already\\s+)?(?:paid|sent|transferred|bhej\\s+diye|bhej\\s+diya|de\\s+diye|de\\s+diya|pathavle|dile)\\s+.*(?:scam|fraud|dhoka|fake|thug|fasavnuk|scammer|fraudster|qr|upi)\\b",
+        "\\b(?:maine|i|mi)\\s+(?:myself\\s+)?(?:already\\s+)?(?:paid|sent|transferred|bhej\\s+diye|bhej\\s+diya|de\\s+diye|de\\s+diya|pathavle|dile)\\s+.*(?:scam|fraud|dhoka|fake|thug|fasavnuk|scammer|fraudster|qr|upi|blocked\\s+me)\\b",
         "\\b(?:scammer|fraudster|dhokebaaz|thug)\\s+(?:ko|la|to)\\s+(?:paise|money|₹|\\d+)\\s*(?:bhej|de|paid|sent|transfer|dile)\\b",
         "\\b(?:dhoka|fraud|scam|fasavnuk)\\s+(?:ho\\s+gaya|ho\\s+gayi|zhala|zhali|nikla|happened)\\b",
         "\\b(?:got|been)\\s+(?:scammed|cheated|duped|defrauded)\\b",
         "(?:धोखा|ठगी|फसवणूक)\\s*(?:हो\\s+गई|हो\\s+गया|झाली|झाला|हुई)",
         "\\b(?:paid|sent|transferred|bhej\\s+diya|de\\s+diya)\\s+(?:and\\s+|aur\\s+)?(?:now\\s+|ab\\s+)?(?:blocked|number\\s+off|switched\\s+off|not\\s+answering|nahi\\s+utha\\s+raha)\\b",
-        "\\b(?:maine\\s+khud|i\\s+myself)\\s+(?:payment|pay|transfer|bheja)\\s+(?:kiya|did|sent).*(?:dhoka|fraud|scam|fake)\\b",
+        "\\b(?:maine\\s+khud|i\\s+myself)\\s+(?:paid|sent|transferred|payment|pay|transfer|bheja)\\b.*(?:dhoka|fraud|scam|fake|scammer|fraudster|blocked)\\b",
         "\\b(?:scammer|fraudster|dhokebaaz|thug)\\s+(?:ko|la|to)\\s+(?:paise|money|(?:₹|rs\\.?)\\s*[\\d,]+|[\\d,]+)\\s*(?:bhej|de|paid|sent|transfer|dile)\\b"
       ]
     },

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "benchmark_summary_hash": "304a191d1617dd26",
+  "benchmark_summary_hash": "3db1e77765cdc212",
   "tasks": {
     "asr": {
       "preferred_when_live": "S1",
@@ -13,39 +13,39 @@
       "selected_reason": "macro_f1=1.0 (all gates passed)"
     },
     "kfs": {
-      "preferred_when_live": "K1",
+      "preferred_when_live": "K3",
       "fallback": "K1",
       "selected_reason": "field_accuracy=1.0 (all gates passed)"
     },
     "explain": {
-      "preferred_when_live": "E1",
+      "preferred_when_live": "E2",
       "fallback": "E1",
       "selected_reason": "numeric_faithfulness=1.0 (all gates passed)"
     },
     "whatif": {
-      "preferred_when_live": "W1",
+      "preferred_when_live": "W3",
       "fallback": "W1",
       "selected_reason": "exact_param_accuracy=1.0 (all gates passed)"
     },
     "teachback": {
-      "preferred_when_live": "T1",
+      "preferred_when_live": "T3",
       "fallback": "T1",
       "selected_reason": "grading_accuracy=1.0 (all gates passed)"
     },
     "insurance": {
-      "preferred_when_live": "I1",
+      "preferred_when_live": "I4",
       "fallback": "I1",
-      "selected_reason": "field_f1=0.9677 (all gates passed)"
+      "selected_reason": "field_f1=0.9861 (all gates passed)"
     },
     "fraud_text": {
-      "preferred_when_live": "F1",
+      "preferred_when_live": "F6",
       "fallback": "F1",
-      "selected_reason": "tier_macro_f1=1.0 (gate note: emergency_recall < 0.98)"
+      "selected_reason": "tier_macro_f1=1.0 (all gates passed)"
     },
     "fraud_screenshot": {
-      "preferred_when_live": "X1",
+      "preferred_when_live": "X3",
       "fallback": "X1",
-      "selected_reason": "span_f1=0.8649 (all gates passed)"
+      "selected_reason": "span_f1=0.8214 (all gates passed)"
     },
     "complaint_extract": {
       "preferred_when_live": "C1",
@@ -53,7 +53,7 @@
       "selected_reason": "field_f1=0.9677 (all gates passed)"
     },
     "complaint_draft": {
-      "preferred_when_live": "D1",
+      "preferred_when_live": "D2",
       "fallback": "D1",
       "selected_reason": "faithfulness=1.0 (all gates passed)"
     },

@@ -92,6 +92,24 @@ CACHE_DIR = Path(__file__).resolve().parent / "cache"
 REF_NOW_IST = datetime(2026, 12, 18, 12, 0, tzinfo=IST)
 
 
+
+def _stratified_cap(rows: list[dict[str, Any]], cap: int, key: str) -> list[dict[str, Any]]:
+    if len(rows) <= cap:
+        return rows
+    groups: dict[Any, list[dict[str, Any]]] = {}
+    for r in rows:
+        groups.setdefault(r.get(key), []).append(r)
+    out: list[dict[str, Any]] = []
+    keys = list(groups.keys())
+    idx = 0
+    while len(out) < cap and any(groups.values()):
+        k = keys[idx % len(keys)]
+        if groups[k]:
+            out.append(groups[k].pop(0))
+        idx += 1
+    return out
+
+
 def _load_jsonl(name: str, split: str | None = None) -> list[dict[str, Any]]:
     path = DATASETS_DIR / name
     if not path.exists():
@@ -922,7 +940,7 @@ async def eval_insurance(split: str, ai_provider: AIProvider | None, live_cap: i
         for name in ("I2", "I3", "I4", "I5"):
             candidates_out[name] = {"status": "NOT_RUN", "reason": "No live LLM API key configured"}
     else:
-        sub = rows[:live_cap]
+        sub = _stratified_cap(rows, live_cap, "completeness")
         for name in ("I2", "I3", "I4", "I5"):
             candidates_out[name] = await _run_candidate(name, sub)
 
@@ -1041,7 +1059,7 @@ async def eval_complaint_extract(split: str, ai_provider: AIProvider | None, liv
         for name in ("C2", "C3"):
             candidates_out[name] = {"status": "NOT_RUN", "reason": "No live LLM API key configured"}
     else:
-        sub = rows[:live_cap]
+        sub = _stratified_cap(rows, live_cap, "completeness")
         for name in ("C2", "C3"):
             candidates_out[name] = await _run_c(name, sub)
 

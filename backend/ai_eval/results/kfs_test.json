@@ -15,8 +15,8 @@
       "field_accuracy": 1.0,
       "silent_wrong_monetary_fields": 0,
       "inconsistency_detection_rate": 1.0,
-      "latency_p50_ms": 0.27,
-      "latency_p95_ms": 0.36,
+      "latency_p50_ms": 0.65,
+      "latency_p95_ms": 0.83,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
       "per_language": {
@@ -37,8 +37,8 @@
       "field_accuracy": 1.0,
       "silent_wrong_monetary_fields": 0,
       "inconsistency_detection_rate": 0.0,
-      "latency_p50_ms": 1564.82,
-      "latency_p95_ms": 24301.87,
+      "latency_p50_ms": 2269.08,
+      "latency_p95_ms": 3165.08,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
       "per_language": {
@@ -59,8 +59,8 @@
       "field_accuracy": 1.0,
       "silent_wrong_monetary_fields": 0,
       "inconsistency_detection_rate": 0.0,
-      "latency_p50_ms": 2.99,
-      "latency_p95_ms": 4.37,
+      "latency_p50_ms": 3.52,
+      "latency_p95_ms": 4.28,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
       "per_language": {

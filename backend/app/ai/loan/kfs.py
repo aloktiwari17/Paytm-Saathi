@@ -4,7 +4,7 @@ import io
 import re
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageOps
 from pydantic import BaseModel
 from pypdf import PdfReader
 
@@ -19,6 +19,11 @@ try:
     import pytesseract
 except ImportError:  # pragma: no cover
     pytesseract = None  # type: ignore[assignment]
+
+try:
+    import pypdfium2 as pdfium
+except ImportError:  # pragma: no cover
+    pdfium = None  # type: ignore[assignment]
 
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
@@ -52,7 +57,7 @@ def validate_kfs_arithmetic(fields: KFSFields) -> list[KFSValidationIssue]:
     total_int = fields.total_interest_paise.value
     proc_fee = fields.processing_fee_paise.value or 0
 
-    # 1. Recompute EMI via reducing-balance formula (tolerance: max(2%, ₹50))
+    # 1. Recompute EMI via reducing-balance formula (tolerance: max(3%, ₹50))
     if isinstance(principal, int) and isinstance(rate, (int, float)) and isinstance(n, int) and isinstance(emi, int):
         expected_emi = compute_reducing_balance_emi_paise(principal, float(rate), n)
         tol = max(5000, int(expected_emi * 0.03))
@@ -73,7 +78,7 @@ def validate_kfs_arithmetic(fields: KFSFields) -> list[KFSValidationIssue]:
             fields.emi_paise.confidence_flag = "low"
             fields.emi_paise.needs_confirmation = True
 
-    # 2. Total repayment == EMI * n (tolerance: max(1%, ₹50))
+    # 2. Total repayment == EMI * n (tolerance: max(1.5%, ₹50))
     if isinstance(emi, int) and isinstance(n, int) and isinstance(total_repay, int):
         expected_total = emi * n
         tol = max(5000, int(expected_total * 0.015))
@@ -143,67 +148,67 @@ def _find_missing_kfs_fields(fields: KFSFields) -> list[str]:
     return missing
 
 
-# Label regexes for K1 deterministic KFS extraction (en / hi / mr)
+# Label regexes for K1 deterministic KFS extraction (en / hi / mr + RBI Annex-A table rows)
 _KFS_PATTERNS: list[tuple[str, str, list[str]]] = [
     ("lender_name", "str", [
-        r"(?i)(?:lender(?:\s*name)?|regulated\s+entity|re\s+name|ऋणदाता|कर्जदाता)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:name\s+of\s+(?:the\s+)?(?:lender|regulated\s+entity|re)|lender(?:\s*name)?|regulated\s+entity|re\s+name|bank\s*/\s*nbfc|ऋणदाता|कर्जदाता)\s*[:\-–|]\s*(.+)",
     ]),
     ("loan_type", "str", [
-        r"(?i)(?:loan\s*type|product\s*name|type\s+of\s+loan|ऋण\s*प्रकार|कर्ज\s*प्रकार)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:loan\s*type|product\s*name|type\s+of\s+loan|facility\s+type|ऋण\s*प्रकार|कर्ज\s*प्रकार)\s*[:\-–|]\s*(.+)",
     ]),
     ("principal_paise", "money", [
-        r"(?i)(?:loan\s*amount|principal(?:\s*amount)?|sanctioned\s*amount|मूलधन|कर्ज\s*रक्कम)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:sanctioned\s+loan\s+amount|loan\s*amount(?:\s*\(in\s*rupees\))?|principal(?:\s*amount)?|sanctioned\s*amount|amount\s+financed|मूलधन|कर्ज\s*रक्कम)\s*[:\-–|]\s*(.+)",
     ]),
     ("annual_interest_rate_pct", "pct", [
-        r"(?i)(?:interest\s*rate|annual\s+interest\s+rate|rate\s+of\s+interest|ब्याज\s*दर|व्याजदर)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:annual\s+interest\s+rate|rate\s+of\s+interest(?:\s*\([^)]*\))?|interest\s*rate(?:\s*\([^)]*\))?|roi\s*\(?p\.?a\.?\)?|ब्याज\s*दर|व्याजदर)\s*[:\-–|]\s*(.+)",
     ]),
     ("apr_pct", "pct", [
-        r"(?i)(?:apr|annual\s+percentage\s+rate|वार्षिक\s+प्रतिशत\s+दर|एपीआर)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:annual\s+percentage\s+rate(?:\s*\(apr\))?|apr(?:\s*\([^)]*\))?|effective\s+annualised\s+rate|वार्षिक\s+प्रतिशत\s+दर|एपीआर)\s*[:\-–|]\s*(.+)",
     ]),
     ("tenure_months", "int", [
-        r"(?i)(?:tenure|loan\s*tenure|duration|अवधि|कालावधी)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:loan\s*tenure(?:\s*\([^)]*\))?|tenure(?:\s*\([^)]*\))?|loan\s+term|duration|अवधि|कालावधी)\s*[:\-–|]\s*(.+)",
     ]),
     ("num_instalments", "int", [
-        r"(?i)(?:number\s+of\s+instal?ments|no\.?\s*of\s*emis?|instal?ments|किस्तों\s+की\s+संख्या|हप्त्यांची\s+संख्या)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:number\s+of\s+instal?ments|no\.?\s*of\s*(?:emis?|instal?ments)|total\s+instal?ments|instal?ments|किस्तों\s+की\s+संख्या|हप्त्यांची\s+संख्या)\s*[:\-–|]\s*(.+)",
     ]),
     ("emi_paise", "money", [
-        r"(?i)(?:emi(?:\s*amount)?|instal?ment\s*amount|monthly\s*emi|मासिक\s*किस्त|मासिक\s*हप्ता)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:equated\s+monthly\s+instal?ment(?:\s*\(emi\))?|monthly\s*(?:emi|instal?ment)|emi(?:\s*amount)?|instal?ment\s*amount|मासिक\s*किस्त|मासिक\s*हप्ता)\s*[:\-–|]\s*(.+)",
     ]),
     ("first_due_date", "str", [
-        r"(?i)(?:first\s*(?:emi|due)\s*date|commencement\s*date|पहली\s*किस्त\s*तिथि|पहिला\s*हप्ता\s*दिनांक)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:first\s*(?:emi|due|instal?ment)\s*date|commencement\s*date|start\s+date\s+of\s+emi|पहली\s*किस्त\s*तिथि|पहिला\s*हप्ता\s*दिनांक)\s*[:\-–|]\s*(.+)",
     ]),
     ("due_date_pattern", "str", [
-        r"(?i)(?:due\s*date\s*pattern|repayment\s*schedule|repayment\s*frequency|भुगतान\s*चक्र)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:due\s*date\s*pattern|repayment\s*schedule|repayment\s*frequency|emi\s+due\s+day|भुगतान\s*चक्र)\s*[:\-–|]\s*(.+)",
     ]),
     ("total_interest_paise", "money", [
-        r"(?i)(?:total\s*interest(?:\s*payable)?|कुल\s*ब्याज|एकूण\s*व्याज)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:total\s*interest(?:\s*charge|\s*payable)?(?:\s*during\s+the\s+entire\s+tenor)?|कुल\s*ब्याज|एकूण\s*व्याज)\s*[:\-–|]\s*(.+)",
     ]),
     ("total_repayment_paise", "money", [
-        r"(?i)(?:total\s*(?:amount\s*to\s*be\s*paid|repayment|payable)|कुल\s*भुगतान|एकूण\s*परतफेड)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:total\s*(?:amount\s*to\s*be\s*paid|repayment|payable)(?:\s*by\s+the\s+borrower)?|कुल\s*भुगतान|एकूण\s*परतफेड)\s*[:\-–|]\s*(.+)",
     ]),
     ("processing_fee_paise", "money", [
-        r"(?i)(?:processing\s*fee|प्रोसेसिंग\s*फीस|प्रक्रिया\s*शुल्क)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:processing\s*(?:fee|charges?)|upfront\s+processing\s+fee|प्रोसेसिंग\s*फीस|प्रक्रिया\s*शुल्क)\s*[:\-–|]\s*(.+)",
     ]),
     ("insurance_other_charges_paise", "money", [
-        r"(?i)(?:insurance(?:\s*/\s*other)?\s*charges|other\s*upfront\s*charges|बीमा\s*शुल्क|विमा\s*शुल्क)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:insurance(?:\s*/\s*other)?\s*charges|other\s*upfront\s*charges|credit\s+shield\s*/\s*insurance|बीमा\s*शुल्क|विमा\s*शुल्क)\s*[:\-–|]\s*(.+)",
     ]),
     ("penal_late_fee", "str", [
-        r"(?i)(?:penal\s*(?:charges?|interest)|late\s*(?:payment\s*)?fee|विलंब\s*शुल्क|दंड\s*व्याज)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:penal\s*(?:charges?|interest)|late\s*(?:payment\s*)?(?:fee|charges?)|overdue\s+charges?|विलंब\s*शुल्क|दंड\s*व्याज)\s*[:\-–|]\s*(.+)",
     ]),
     ("bounce_charge_paise", "money", [
-        r"(?i)(?:bounce\s*charge|dishonour\s*charge|बाउंस\s*चार्ज|बाऊन्स\s*शुल्क)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:(?:cheque\s*/\s*nach\s*/\s*e-?mandate\s*)?bounce\s*charges?|dishonour\s*charges?|बाउंस\s*चार्ज|बाऊन्स\s*शुल्क)\s*[:\-–|]\s*(.+)",
     ]),
     ("foreclosure_prepayment_terms", "str", [
-        r"(?i)(?:foreclosure|prepayment(?:\s*terms|\s*charges)?|प्रीपेमेंट|पूर्वभुगतान)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:foreclosure(?:\s*charges|\s*terms)?|prepayment(?:\s*terms|\s*charges)?|part[\s-]?payment|प्रीपेमेंट|पूर्वभुगतान)\s*[:\-–|]\s*(.+)",
     ]),
     ("cooling_off_period", "str", [
-        r"(?i)(?:cooling[\s-]?off(?:\s*/\s*look[\s-]?up)?\s*period|कूलिंग[\s-]?ऑफ)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:cooling[\s-]?off(?:\s*/\s*look[\s-]?up)?\s*period|look[\s-]?up\s+period|कूलिंग[\s-]?ऑफ)\s*[:\-–|]\s*(.+)",
     ]),
     ("grievance_nodal_contact", "str", [
-        r"(?i)(?:grievance(?:\s*redressal)?|nodal\s*officer|शिकायत\s*अधिकारी|तक्रार\s*निवारण)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:grievance(?:\s*redressal)?(?:\s*officer)?|nodal\s*officer|शिकायत\s*अधिकारी|तक्रार\s*निवारण)\s*[:\-–|]\s*(.+)",
     ]),
     ("recovery_agent_clause", "str", [
-        r"(?i)(?:recovery\s*agent|collection\s*agent|रिकवरी\s*एजेंट|वसुली\s*एजंट)\s*[:\-–]\s*(.+)",
+        r"(?i)(?:recovery\s*agent|collection\s*agent|lsp\s*/\s*recovery|रिकवरी\s*एजेंट|वसुली\s*एजंट)\s*[:\-–|]\s*(.+)",
     ]),
 ]
 
@@ -227,13 +232,26 @@ def _parse_int(raw: str) -> int | None:
     return int(m.group(1))
 
 
+def _coerce_k1_value(kind: str, raw_val: str) -> Any:
+    if kind == "str":
+        return raw_val
+    if kind == "money":
+        amt = parse_amount_to_paise(raw_val)
+        return amt.amount_paise if amt else None
+    if kind == "pct":
+        return _parse_pct(raw_val)
+    if kind == "int":
+        return _parse_int(raw_val)
+    return None
+
+
 def extract_kfs_k1_rules(text: str, *, source: str = "document") -> tuple[KFSFields, list[str], list[KFSValidationIssue]]:
-    """K1: Deterministic regex/layout rules + number normalizer + arithmetic validator."""
+    """K1: Deterministic regex/layout rules (single-line + multi-line RBI table) + arithmetic validator."""
     fields = KFSFields()
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
 
     for field_name, kind, patterns in _KFS_PATTERNS:
-        for ln in lines:
+        for idx, ln in enumerate(lines):
             matched_val: Any = None
             evidence: str | None = None
             for pat in patterns:
@@ -241,16 +259,19 @@ def extract_kfs_k1_rules(text: str, *, source: str = "document") -> tuple[KFSFie
                 if m:
                     raw_val = m.group(1).strip()
                     evidence = ln
-                    if kind == "str":
-                        matched_val = raw_val
-                    elif kind == "money":
-                        amt = parse_amount_to_paise(raw_val)
-                        matched_val = amt.amount_paise if amt else None
-                    elif kind == "pct":
-                        matched_val = _parse_pct(raw_val)
-                    elif kind == "int":
-                        matched_val = _parse_int(raw_val)
+                    matched_val = _coerce_k1_value(kind, raw_val)
                     break
+            # Multi-line table layout support: label ends the line, value is on the next line
+            if matched_val is None and idx + 1 < len(lines):
+                for pat in patterns:
+                    label_only_pat = pat.replace(r"\s*[:\-–|]\s*(.+)", r"\s*[:\-–|]?\s*$")
+                    if re.search(label_only_pat, ln):
+                        nxt = lines[idx + 1]
+                        cand_val = _coerce_k1_value(kind, nxt)
+                        if cand_val is not None:
+                            matched_val = cand_val
+                            evidence = f"{ln} {nxt}"
+                            break
             if matched_val is not None:
                 setattr(
                     fields,
@@ -352,14 +373,35 @@ def _llm_output_to_kfs_fields(
     _set("total_interest_paise", out.total_interest_rupees, out.total_interest_evidence, is_money=True)
     _set("total_repayment_paise", out.total_repayment_rupees, out.total_repayment_evidence, is_money=True)
     _set("processing_fee_paise", out.processing_fee_rupees, out.processing_fee_evidence, is_money=True)
-    _set("insurance_other_charges_paise", out.insurance_other_charges_rupees, str(out.insurance_other_charges_rupees) if out.insurance_other_charges_rupees is not None else None, is_money=True)
+    _set(
+        "insurance_other_charges_paise",
+        out.insurance_other_charges_rupees,
+        str(out.insurance_other_charges_rupees) if out.insurance_other_charges_rupees is not None else None,
+        is_money=True,
+    )
     _set("penal_late_fee", out.penal_late_fee, out.penal_late_fee)
-    _set("bounce_charge_paise", out.bounce_charge_rupees, str(out.bounce_charge_rupees) if out.bounce_charge_rupees is not None else None, is_money=True)
+    _set(
+        "bounce_charge_paise",
+        out.bounce_charge_rupees,
+        str(out.bounce_charge_rupees) if out.bounce_charge_rupees is not None else None,
+        is_money=True,
+    )
     _set("foreclosure_prepayment_terms", out.foreclosure_prepayment_terms, out.foreclosure_prepayment_terms)
     _set("cooling_off_period", out.cooling_off_period, out.cooling_off_period)
     _set("grievance_nodal_contact", out.grievance_nodal_contact, out.grievance_nodal_contact)
     _set("recovery_agent_clause", out.recovery_agent_clause, out.recovery_agent_clause)
     return fields
+
+
+def _merge_kfs_backfill(primary: KFSFields, fallback: KFSFields) -> KFSFields:
+    """Fill any missing fields in primary from fallback without overwriting extracted primary fields."""
+    merged = primary.model_copy(deep=True)
+    for name in KFSFields.model_fields:
+        p_ef: ExtractedField = getattr(merged, name)
+        f_ef: ExtractedField = getattr(fallback, name)
+        if (p_ef.value is None or p_ef.value == "") and f_ef.value is not None and f_ef.value != "":
+            setattr(merged, name, f_ef.model_copy(deep=True))
+    return merged
 
 
 async def extract_kfs_k2_llm(
@@ -369,9 +411,9 @@ async def extract_kfs_k2_llm(
     """K2: Single-shot LLM structured extraction without repair re-ask."""
     system = (
         f"{UNTRUSTED_DATA_SYSTEM_RULE}\n"
-        "Extract Key Facts Statement (KFS) loan fields from the document. "
+        "Extract Key Facts Statement (KFS) loan fields from the document (any Indian bank/NBFC/digital lender layout). "
         "NEVER invent values. If a field is absent, return null. "
-        "Quote exact evidence snippets from the document. Express all monetary amounts in INR rupees (not paise)."
+        "Quote exact verbatim evidence snippets from the document. Express all monetary amounts in INR rupees (not paise)."
     )
     res = await provider.generate_structured(
         system,
@@ -389,8 +431,10 @@ async def extract_kfs_k3_validated(
     text: str,
     provider: AIProvider,
 ) -> tuple[KFSFields, list[str], list[KFSValidationIssue]]:
-    """K3: LLM extraction + deterministic arithmetic cross-validator + 1 repair re-ask on mismatch."""
-    fields, missing, _ = await extract_kfs_k2_llm(text, provider)
+    """K3: Hybrid LLM structured extraction + rule backfill + deterministic arithmetic validator + 1 repair re-ask."""
+    fields, _, _ = await extract_kfs_k2_llm(text, provider)
+    k1_fields, _, _ = extract_kfs_k1_rules(text)
+    fields = _merge_kfs_backfill(fields, k1_fields)
     issues = validate_kfs_arithmetic(fields)
     if issues and not provider.metadata().is_mock:
         issue_summary = "\n".join(f"- {i.field}: {i.message}" for i in issues)
@@ -408,26 +452,84 @@ async def extract_kfs_k3_validated(
             temperature=0.0,
             max_tokens=1024,
         )
-        fields = _llm_output_to_kfs_fields(res2.data, text)
+        fields = _merge_kfs_backfill(_llm_output_to_kfs_fields(res2.data, text), k1_fields)
         issues = validate_kfs_arithmetic(fields)
-        missing = _find_missing_kfs_fields(fields)
+    missing = _find_missing_kfs_fields(fields)
     return fields, missing, issues
 
 
+def _preprocess_image_for_ocr(img: Image.Image) -> Image.Image:
+    """Normalize EXIF orientation, upscale low-res phone photos, and boost contrast for OCR."""
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    if img.width < 1200:
+        scale = 1200 / max(1, img.width)
+        img = img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
+    return ImageOps.autocontrast(ImageOps.grayscale(img))
+
+
+def _ocr_pil_image(img: Image.Image) -> str:
+    if pytesseract is None:
+        return ""
+    prepped = _preprocess_image_for_ocr(img)
+    try:
+        return pytesseract.image_to_string(prepped, lang="eng+hin+mar").strip()
+    except Exception:
+        return pytesseract.image_to_string(prepped, lang="eng").strip()
+
+
+def render_pdf_pages_to_png(
+    file_bytes: bytes,
+    *,
+    max_pages: int = 4,
+    scale: float = 2.0,
+) -> list[bytes]:
+    """Render PDF pages to PNG bytes via pypdfium2 for scanned-PDF OCR and multimodal vision."""
+    if pdfium is None:
+        return []
+    pngs: list[bytes] = []
+    doc = pdfium.PdfDocument(file_bytes)
+    try:
+        n_pages = min(len(doc), max_pages)
+        for i in range(n_pages):
+            page = doc[i]
+            bitmap = page.render(scale=scale)
+            pil_img = bitmap.to_pil()
+            buf = io.BytesIO()
+            pil_img.save(buf, format="PNG")
+            pngs.append(buf.getvalue())
+            page.close()
+    finally:
+        doc.close()
+    return pngs
+
+
 def extract_text_from_pdf_or_image(file_bytes: bytes, mime_type: str) -> str:
-    """Extract text from PDF (pypdf) or image (Tesseract eng+hin+mar)."""
-    if "pdf" in mime_type.lower():
-        reader = PdfReader(io.BytesIO(file_bytes))
-        pages_text = [p.extract_text() or "" for p in reader.pages]
-        joined = "\n".join(pages_text).strip()
-        if joined:
-            return joined
-    if pytesseract is not None:
-        img = Image.open(io.BytesIO(file_bytes))
+    """Extract text from native PDF (pypdf), scanned PDF (pypdfium2 + Tesseract), or image (Tesseract)."""
+    is_pdf = "pdf" in mime_type.lower() or file_bytes[:4] == b"%PDF"
+    if is_pdf:
         try:
-            return pytesseract.image_to_string(img, lang="eng+hin+mar").strip()
+            reader = PdfReader(io.BytesIO(file_bytes))
+            pages_text = [p.extract_text() or "" for p in reader.pages]
+            joined = "\n".join(pages_text).strip()
+            if len(joined) >= 80:
+                return joined
         except Exception:
-            return pytesseract.image_to_string(img, lang="eng").strip()
+            joined = ""
+        # Scanned/image-only PDF fallback: render pages via pypdfium2 and run Tesseract OCR
+        page_pngs = render_pdf_pages_to_png(file_bytes, max_pages=4, scale=2.0)
+        if page_pngs:
+            ocr_pages = [_ocr_pil_image(Image.open(io.BytesIO(png))) for png in page_pngs]
+            ocr_joined = "\n".join(p for p in ocr_pages if p).strip()
+            if ocr_joined:
+                return ocr_joined
+        return joined
+
+    if pytesseract is not None:
+        try:
+            img = Image.open(io.BytesIO(file_bytes))
+            return _ocr_pil_image(img)
+        except Exception:
+            return ""
     return ""
 
 
@@ -436,7 +538,7 @@ async def extract_kfs_k4_ocr(
     mime_type: str,
     provider: AIProvider | None = None,
 ) -> tuple[KFSFields, list[str], list[KFSValidationIssue], str]:
-    """K4 (OCR path): OCR/PDF text extraction -> K3 (or K1 if offline/mock)."""
+    """K4 (OCR path): Native PDF / Scanned PDF / Photo OCR -> K3 (or K1 if offline/mock)."""
     extracted_text = extract_text_from_pdf_or_image(file_bytes, mime_type)
     if provider is None or provider.metadata().is_mock:
         fields, missing, issues = extract_kfs_k1_rules(extracted_text, source="ocr")
@@ -450,21 +552,39 @@ async def extract_kfs_k4_multimodal(
     mime_type: str,
     provider: AIProvider,
 ) -> tuple[KFSFields, list[str], list[KFSValidationIssue]]:
-    """K4 (Multimodal path): Direct multimodal LLM extraction -> arithmetic validator."""
+    """K4 (Multimodal path): Direct multimodal LLM extraction on images OR rendered PDF pages + arithmetic validator."""
+    is_pdf = "pdf" in mime_type.lower() or file_bytes[:4] == b"%PDF"
+    media_inputs: list[MediaInput] = []
+    if is_pdf:
+        for png in render_pdf_pages_to_png(file_bytes, max_pages=4, scale=2.0):
+            media_inputs.append(MediaInput(data=png, mime_type="image/png"))
+    else:
+        media_inputs.append(MediaInput(data=file_bytes, mime_type=mime_type or "image/png"))
+
+    ocr_text = extract_text_from_pdf_or_image(file_bytes, mime_type)
+    if not media_inputs:
+        fields, missing, issues = await extract_kfs_k3_validated(ocr_text, provider)
+        return fields, missing, issues
+
     system = (
         f"{UNTRUSTED_DATA_SYSTEM_RULE}\n"
-        "Extract Key Facts Statement (KFS) loan fields directly from the attached document image. "
-        "NEVER invent values. Return null for missing fields. Express monetary amounts in INR rupees."
+        "Extract Key Facts Statement (KFS) loan fields directly from the attached document page image(s). "
+        "Handle any Indian bank/NBFC table layout, scanned copy, or mobile photograph. "
+        "NEVER invent values. Return null for missing fields. Quote verbatim evidence snippets from the document. "
+        "Express all monetary amounts in INR rupees (not paise)."
     )
     res = await provider.generate_structured(
         system,
-        "Extract all KFS fields from this image.",
+        "Extract all KFS fields from this loan document.",
         _LLMKFSOutput,
-        images=[MediaInput(data=file_bytes, mime_type=mime_type)],
+        images=media_inputs,
         temperature=0.0,
         max_tokens=1024,
     )
-    fields = _llm_output_to_kfs_fields(res.data, "", source="ocr")
+    fields = _llm_output_to_kfs_fields(res.data, ocr_text, source="ocr")
+    if ocr_text:
+        k1_fields, _, _ = extract_kfs_k1_rules(ocr_text, source="ocr")
+        fields = _merge_kfs_backfill(fields, k1_fields)
     issues = validate_kfs_arithmetic(fields)
     missing = _find_missing_kfs_fields(fields)
     return fields, missing, issues

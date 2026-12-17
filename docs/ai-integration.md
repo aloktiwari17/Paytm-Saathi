@@ -33,3 +33,10 @@ Configured via environment variables (documented in `.env.example`):
 ## 5. Flutter Data Layer Usage (`frontend/lib/features/ai_services/`)
 - `aiRepositoryProvider` exposes typed methods for all `/api/v1/ai/...` endpoints (`routeIntent`, `transcribeAudio`, `synthesizeSpeech`, `extractLoanKfs`, `explainLoan`, `simulateLoanWhatIf`, `getTeachbackQuestion`, `gradeLoanTeachback`, `verifyComprehension`, `runInsuranceIntake`, `getInsuranceChecklist`, `getInsuranceSummary`, `analyzeFraudText`, `analyzeFraudScreenshot`, `getEmergencyContent`, `extractFraudComplaint`, `draftFraudComplaint`, `getFraudQuiz`, `submitFraudQuiz`, `simulateTwinImpact`).
 - `offlineEmergencyServiceProvider` evaluates `assets/data/emergency_triggers.json` and returns localized steps from `assets/data/emergency_guidance.json` with zero network calls.
+
+
+## Persisted Classical ML Models & Real-World Generalization
+
+- Real scikit-learn models are trained via `cd backend && python3 -m app.ai.models.train_models` and persisted under `backend/app/ai/models/artifacts/` (`fraud_tfidf_lr.joblib`, `fraud_svd_embedding_lr.joblib`, `intent_tfidf_lr.joblib`, `intent_svd_embedding_lr.joblib`, `model_card.json`).
+- Scanned/image-only PDFs are rendered to PNG pages via `pypdfium2` before Tesseract OCR (`eng+hin+mar`) and Gemini Vision (`K4_multimodal`).
+- `selected_config.json` (hash `3db1e77765cdc212`) routes live requests to generalizing hybrid/LLM/multimodal approaches (`K3`, `E2`, `W3`, `T3`, `I4`, `F6`, `X3`, `D2`, `llm`, `S1`) while retaining deterministic/ML offline fallbacks (`K1`, `E1`, `W1`, `T1`, `I1`, `F1`, `X1`, `C1`, `D1`, `rules`) and offline-only `emergency` (`rules_offline`).

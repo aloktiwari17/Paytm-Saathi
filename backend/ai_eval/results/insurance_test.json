@@ -17,7 +17,7 @@
       "missing_field_recall": 1.0,
       "avg_turns": 2.18,
       "completion_within_3_turns": 0.8065,
-      "latency_p50_ms": 0.18,
+      "latency_p50_ms": 0.19,
       "latency_p95_ms": 0.34,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
@@ -36,109 +36,121 @@
     "I2": {
       "status": "RUN",
       "n_evaluated": 12,
-      "headline_metric": 0.7844,
+      "headline_metric": 0.9261,
       "headline_name": "field_f1",
       "ci_95": [
-        0.7047,
-        0.8566
+        0.8538,
+        0.9808
       ],
-      "field_f1": 0.7844,
-      "hallucination_rate": 0.3,
-      "missing_field_recall": 0.0,
-      "avg_turns": 1.67,
-      "completion_within_3_turns": 0.6667,
-      "latency_p50_ms": 962.17,
-      "latency_p95_ms": 7704.48,
+      "field_f1": 0.9261,
+      "hallucination_rate": 0.1084,
+      "missing_field_recall": 1.0,
+      "avg_turns": 2.17,
+      "completion_within_3_turns": 0.9167,
+      "latency_p50_ms": 5.16,
+      "latency_p95_ms": 10813.96,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
       "per_language": {
-        "hinglish": 0.9026,
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 0.9199,
         "mr": 0.6,
         "romanized_mr": 0.8333
       },
       "per_completeness": {
-        "complete": 0.7844
+        "complete": 0.8521,
+        "incomplete": 1.0
       }
     },
     "I3": {
       "status": "RUN",
       "n_evaluated": 12,
-      "headline_metric": 0.9444,
+      "headline_metric": 0.9861,
       "headline_name": "field_f1",
       "ci_95": [
-        0.9028,
-        0.9861
+        0.9583,
+        1.0
       ],
-      "field_f1": 0.9444,
-      "hallucination_rate": 0.05,
-      "missing_field_recall": 0.0,
-      "avg_turns": 1.67,
-      "completion_within_3_turns": 0.6667,
-      "latency_p50_ms": 952.96,
-      "latency_p95_ms": 1808.44,
+      "field_f1": 0.9861,
+      "hallucination_rate": 0.012,
+      "missing_field_recall": 1.0,
+      "avg_turns": 2.17,
+      "completion_within_3_turns": 0.9167,
+      "latency_p50_ms": 3.73,
+      "latency_p95_ms": 3104.91,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
       "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
         "hinglish": 1.0,
         "mr": 0.8333,
         "romanized_mr": 1.0
       },
       "per_completeness": {
-        "complete": 0.9444
+        "complete": 0.9722,
+        "incomplete": 1.0
       }
     },
     "I4": {
       "status": "RUN",
       "n_evaluated": 12,
-      "headline_metric": 0.9444,
+      "headline_metric": 0.9861,
       "headline_name": "field_f1",
       "ci_95": [
-        0.9028,
-        0.9861
+        0.9583,
+        1.0
       ],
-      "field_f1": 0.9444,
-      "hallucination_rate": 0.05,
-      "missing_field_recall": 0.0,
-      "avg_turns": 1.67,
-      "completion_within_3_turns": 0.6667,
-      "latency_p50_ms": 2.6,
-      "latency_p95_ms": 2.98,
+      "field_f1": 0.9861,
+      "hallucination_rate": 0.012,
+      "missing_field_recall": 1.0,
+      "avg_turns": 2.17,
+      "completion_within_3_turns": 0.9167,
+      "latency_p50_ms": 2.48,
+      "latency_p95_ms": 2.95,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
       "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
         "hinglish": 1.0,
         "mr": 0.8333,
         "romanized_mr": 1.0
       },
       "per_completeness": {
-        "complete": 0.9444
+        "complete": 0.9722,
+        "incomplete": 1.0
       }
     },
     "I5": {
       "status": "RUN",
       "n_evaluated": 12,
-      "headline_metric": 0.9594,
+      "headline_metric": 0.9936,
       "headline_name": "field_f1",
       "ci_95": [
-        0.9188,
-        0.9936
+        0.9808,
+        1.0
       ],
-      "field_f1": 0.9594,
-      "hallucination_rate": 0.037,
-      "missing_field_recall": 0.0,
-      "avg_turns": 1.33,
-      "completion_within_3_turns": 0.8333,
-      "latency_p50_ms": 3344.93,
-      "latency_p95_ms": 12008.99,
+      "field_f1": 0.9936,
+      "hallucination_rate": 0.0119,
+      "missing_field_recall": 1.0,
+      "avg_turns": 2.0,
+      "completion_within_3_turns": 1.0,
+      "latency_p50_ms": 311.0,
+      "latency_p95_ms": 11039.31,
       "schema_validity": 1.0,
       "failure_rate": 0.0,
       "per_language": {
+        "en": 1.0,
+        "hi": 1.0,
         "hinglish": 1.0,
-        "mr": 0.8782,
+        "mr": 0.9231,
         "romanized_mr": 1.0
       },
       "per_completeness": {
-        "complete": 0.9594
+        "complete": 0.9872,
+        "incomplete": 1.0
       }
     }
   }

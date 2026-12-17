@@ -4,6 +4,7 @@ import re
 from functools import lru_cache
 from typing import Any
 
+import joblib
 from pydantic import BaseModel
 from sklearn.feature_extraction.text import HashingVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -13,6 +14,7 @@ from app.ai.fraud.emergency import detect_emergency, get_emergency_guidance
 from app.ai.lang.detect import detect_language, normalize_lang_code
 from app.ai.lang.i18n import get_localized_string
 from app.ai.lang.numbers import extract_all_amounts_paise
+from app.ai.models import MODELS_DIR
 from app.ai.safety.injection import (
     UNTRUSTED_DATA_SYSTEM_RULE,
     detect_injection_attempt,
@@ -495,6 +497,15 @@ def fit_fraud_classifiers(
 
 @lru_cache(maxsize=1)
 def _get_default_classifiers() -> tuple[FraudClassifierBundle, FraudClassifierBundle]:
+    f2_path = MODELS_DIR / "fraud_tfidf_lr.joblib"
+    f3_path = MODELS_DIR / "fraud_svd_embedding_lr.joblib"
+    if f2_path.exists() and f3_path.exists():
+        d2 = joblib.load(f2_path)
+        d3 = joblib.load(f3_path)
+        return (
+            FraudClassifierBundle(d2["tier_pipe"], d2["cat_pipe"]),
+            FraudClassifierBundle(d3["tier_pipe"], d3["cat_pipe"]),
+        )
     return fit_fraud_classifiers(_FRAUD_SEED_DATA)
 
 
@@ -643,17 +654,26 @@ async def analyze_fraud_f6_hybrid_ml_llm(
         injection_detected=rule_res["injection_detected"],
     )
 
-    if internal_margin >= 0.72 or provider.metadata().is_mock:
+    if provider.metadata().is_mock:
         rule_res["risk_tier"] = combined_tier
         if rule_res["incident_category"] == FraudIncidentCategory.AMBIGUOUS:
             rule_res["incident_category"] = ml_cat
         rule_res["recommended_actions"] = _get_approved_actions(combined_tier, rule_res["language"])
         return rule_res
 
-    # Low-confidence/ambiguous -> consult LLM with escalate-only floor
+    # In live mode, when F1 rules did not trigger HIGH_RISK, consult LLM whenever ML flags risk or is uncertain
+    # Keep F1 rule tier (and emergency/injection) as the strict escalate-only floor.
+    needs_llm = (ml_tier in (FraudRiskTier.HIGH_RISK, FraudRiskTier.SUSPICIOUS)) or (internal_margin < 0.85)
+    if not needs_llm:
+        rule_res["risk_tier"] = combined_tier
+        if rule_res["incident_category"] == FraudIncidentCategory.AMBIGUOUS:
+            rule_res["incident_category"] = ml_cat
+        rule_res["recommended_actions"] = _get_approved_actions(combined_tier, rule_res["language"])
+        return rule_res
+
     llm_res = await analyze_fraud_f4_llm(text, provider, language)
     final_tier = enforce_tier_floor(
-        combined_tier,
+        rule_res["risk_tier"],
         llm_res["risk_tier"],
         injection_detected=rule_res["injection_detected"],
     )

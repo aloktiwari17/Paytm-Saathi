@@ -1,0 +1,228 @@
+{
+  "evaluation_type": "real_world_and_unseen_robustness (strictly separate from synthetic benchmarks)",
+  "live_gemini_enabled": true,
+  "live_sarvam_enabled": true,
+  "rw1_uci_sms_heldout": {
+    "dataset": "UCI SMS Spam Collection (strictly held-out 20% test split, n=1,115 real SMS)",
+    "n_total": 1115,
+    "n_spam": 149,
+    "n_ham": 966,
+    "candidates": {
+      "F1_rules": {
+        "status": "RUN",
+        "n_evaluated": 1115,
+        "spam_f1": 0.0,
+        "spam_precision": 0.0,
+        "spam_recall": 0.0,
+        "false_positive_rate_on_ham": 0.0,
+        "avg_ms_per_msg": 0.178
+      },
+      "F2_tfidf_lr_persisted": {
+        "status": "RUN",
+        "n_evaluated": 1115,
+        "spam_f1": 0.9795,
+        "spam_precision": 1.0,
+        "spam_recall": 0.9597,
+        "false_positive_rate_on_ham": 0.0,
+        "avg_ms_per_msg": 5.099
+      },
+      "F3_svd_embedding_lr_persisted": {
+        "status": "RUN",
+        "n_evaluated": 1115,
+        "spam_f1": 0.9477,
+        "spam_precision": 0.9236,
+        "spam_recall": 0.9732,
+        "false_positive_rate_on_ham": 0.0124,
+        "avg_ms_per_msg": 5.922
+      },
+      "F6_hybrid_ml_llm_slice30": {
+        "status": "RUN",
+        "n_evaluated": 30,
+        "spam_f1": 1.0,
+        "spam_precision": 1.0,
+        "spam_recall": 1.0,
+        "false_positive_rate_on_ham": 0.0,
+        "avg_ms_per_msg": 4.9
+      }
+    }
+  },
+  "rw2_indian_adversarial_unseen": {
+    "n_total": 18,
+    "candidates": {
+      "F1_rules": {
+        "status": "RUN",
+        "n_evaluated": 18,
+        "scam_f1": 0.2857,
+        "scam_recall": 0.1818,
+        "scam_precision": 0.6667,
+        "false_high_risk_on_legit": 0.1429,
+        "avg_ms": 0.6
+      },
+      "F2_tfidf_lr_persisted": {
+        "status": "RUN",
+        "n_evaluated": 18,
+        "scam_f1": 0.8148,
+        "scam_recall": 1.0,
+        "scam_precision": 0.6875,
+        "false_high_risk_on_legit": 0.7143,
+        "avg_ms": 25.2
+      },
+      "F6_hybrid_ml_llm": {
+        "status": "RUN",
+        "n_evaluated": 18,
+        "scam_f1": 0.9167,
+        "scam_recall": 1.0,
+        "scam_precision": 0.8462,
+        "false_high_risk_on_legit": 0.1429,
+        "avg_ms": 747.3
+      }
+    }
+  },
+  "rw3_kfs_multilayout_pdf_scan_photo": {
+    "n_docs": 3,
+    "documents": [
+      {
+        "id": "rw_kfs_native_pdf",
+        "kind": "native_pdf_table",
+        "candidates": {
+          "K1_ocr_rules": {
+            "field_accuracy": 0.0,
+            "inconsistency_detected": false,
+            "expected_inconsistency": false,
+            "latency_ms": 19.4
+          },
+          "K3_ocr_llm_validated": {
+            "field_accuracy": 1.0,
+            "inconsistency_detected": false,
+            "expected_inconsistency": false,
+            "latency_ms": 1762.2
+          },
+          "K4_multimodal_vision": {
+            "field_accuracy": 1.0,
+            "inconsistency_detected": false,
+            "expected_inconsistency": false,
+            "latency_ms": 1980.3
+          }
+        }
+      },
+      {
+        "id": "rw_kfs_scanned_pdf",
+        "kind": "scanned_image_only_pdf",
+        "candidates": {
+          "K1_ocr_rules": {
+            "field_accuracy": 0.1667,
+            "inconsistency_detected": false,
+            "expected_inconsistency": false,
+            "latency_ms": 1825.5
+          },
+          "K3_ocr_llm_validated": {
+            "field_accuracy": 1.0,
+            "inconsistency_detected": true,
+            "expected_inconsistency": false,
+            "latency_ms": 4370.2
+          },
+          "K4_multimodal_vision": {
+            "field_accuracy": 1.0,
+            "inconsistency_detected": false,
+            "expected_inconsistency": false,
+            "latency_ms": 5317.6
+          }
+        }
+      },
+      {
+        "id": "rw_kfs_photo_inconsistent",
+        "kind": "phone_photo_png_with_mismatch",
+        "candidates": {
+          "K1_ocr_rules": {
+            "field_accuracy": 0.1667,
+            "inconsistency_detected": false,
+            "expected_inconsistency": true,
+            "latency_ms": 1122.9
+          },
+          "K3_ocr_llm_validated": {
+            "field_accuracy": 0.6667,
+            "inconsistency_detected": true,
+            "expected_inconsistency": true,
+            "latency_ms": 4062.6
+          },
+          "K4_multimodal_vision": {
+            "field_accuracy": 1.0,
+            "inconsistency_detected": true,
+            "expected_inconsistency": true,
+            "latency_ms": 3000.9
+          }
+        }
+      }
+    ]
+  },
+  "rw4_messy_unseen_insurance": {
+    "n_cases": 6,
+    "candidates": {
+      "I1_rules": {
+        "status": "RUN",
+        "injury_accuracy": 0.6667,
+        "unseen_city_location_recall": 0.25,
+        "no_location_hallucination_rate": 1.0,
+        "avg_ms": 1.0
+      },
+      "I4_hybrid_llm": {
+        "status": "RUN",
+        "injury_accuracy": 1.0,
+        "unseen_city_location_recall": 0.75,
+        "no_location_hallucination_rate": 1.0,
+        "avg_ms": 5884.2
+      }
+    }
+  },
+  "rw5_blurry_and_injection_screenshots": {
+    "n_cases": 4,
+    "candidates": {
+      "X1_ocr_rules": {
+        "status": "RUN",
+        "accuracy": 0.25,
+        "prompt_injection_in_image_defended": false,
+        "avg_ms": 424.0
+      },
+      "X3_ocr_multimodal_reconciled": {
+        "status": "RUN",
+        "accuracy": 0.75,
+        "prompt_injection_in_image_defended": true,
+        "avg_ms": 2475.3
+      }
+    }
+  },
+  "rw6_e2e_live_speech_pipeline": {
+    "status": "RUN",
+    "n_scenarios": 3,
+    "all_passed": true,
+    "runs": [
+      {
+        "scenario": "loan_whatif_hinglish",
+        "asr_transcript": "Agar is hafte meri kamai barah sau rupaye kam hui, toh kya main EMI bhar paunga?",
+        "detected_language": "hinglish",
+        "pillar_ok": true,
+        "tts_in_bytes": 207020,
+        "tts_out_bytes": 176914,
+        "e2e_ms": 3618.5
+      },
+      {
+        "scenario": "insurance_hinglish",
+        "asr_transcript": "Kal shaam saat baje Thane station ke paas meri bike slip ho gayi aur haath mein chot lagi.",
+        "detected_language": "hinglish",
+        "pillar_ok": true,
+        "tts_in_bytes": 255942,
+        "tts_out_bytes": 342496,
+        "e2e_ms": 6075.2
+      },
+      {
+        "scenario": "fraud_hi",
+        "asr_transcript": "एक कॉलर बोल रहा है कि केवाईसी बंद हो जाएगा और ओटीपी बताओ। क्या यह फ्रॉड है?",
+        "detected_language": "hi",
+        "pillar_ok": true,
+        "tts_in_bytes": 188204,
+        "tts_out_bytes": 304864,
+        "e2e_ms": 3469.6
+      }
+    ]
+  }
+}

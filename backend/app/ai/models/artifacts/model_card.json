@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "trained_models": {
+    "fraud_tfidf_lr": {
+      "path": "fraud_tfidf_lr.joblib",
+      "sha256_prefix": "e69a2b5dafd37a17",
+      "size_bytes": 2284554,
+      "n_train_samples": 4754,
+      "uci_sms_train_count": 4459,
+      "uci_sms_heldout_test_count": 1115,
+      "features": "FeatureUnion(word TF-IDF 1-2g + char_wb TF-IDF 2-5g) + balanced LogisticRegression"
+    },
+    "fraud_svd_embedding_lr": {
+      "path": "fraud_svd_embedding_lr.joblib",
+      "sha256_prefix": "a562ebc81cdfd90a",
+      "size_bytes": 10814308,
+      "n_train_samples": 4754,
+      "embedding_dim": 96,
+      "features": "char_wb TF-IDF (2-5g) -> TruncatedSVD(96d) -> L2 Normalizer + balanced LogisticRegression"
+    },
+    "intent_tfidf_lr": {
+      "path": "intent_tfidf_lr.joblib",
+      "sha256_prefix": "bb91571ec8105265",
+      "size_bytes": 99536,
+      "n_train_samples": 142,
+      "features": "FeatureUnion(word TF-IDF 1-2g + char_wb TF-IDF 2-5g) + balanced LogisticRegression"
+    },
+    "intent_svd_embedding_lr": {
+      "path": "intent_svd_embedding_lr.joblib",
+      "sha256_prefix": "38df3d7ca3b1df59",
+      "size_bytes": 833032,
+      "n_train_samples": 142,
+      "embedding_dim": 96,
+      "features": "char_wb TF-IDF (2-5g) -> TruncatedSVD(96d) -> L2 Normalizer + balanced LogisticRegression"
+    }
+  },
+  "leakage_guarantee": "Held-out UCI SMS 20% test split (uci_sms_test_heldout.jsonl) and synthetic test splits (split=='test') are strictly excluded from all model training."
+}
