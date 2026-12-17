@@ -1,0 +1,52 @@
+# Python / Backend
+backend/.venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+backend/.pytest_cache/
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment & Credentials (preserve .env.example)
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Flutter / Dart (preserve pubspec.lock)
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/build/
+frontend/.metadata
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/ios/Flutter/ephemeral/
+frontend/android/.gradle/
+frontend/android/captures/
+frontend/android/local.properties
+frontend/android/app/debug/
+frontend/android/app/profile/
+frontend/android/app/release/
+
+# IDE & OS
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+.DS_Store
+**/.DS_Store
+
+# Logs & Scratch
+*.log
+coverage/
