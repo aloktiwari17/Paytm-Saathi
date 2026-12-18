@@ -1,0 +1,50 @@
+{
+  "task": "kfs",
+  "split": "hard",
+  "n_samples": 32,
+  "candidates": {
+    "K1": {
+      "status": "RUN",
+      "n_samples": 32,
+      "headline_name": "field_f1",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "silent_wrong_monetary_fields": 0,
+      "inconsistency_detection_recall": 1.0,
+      "latency_p50_ms": 0.67,
+      "latency_p95_ms": 0.73,
+      "by_layout": {
+        "colon": 1.0,
+        "multiline": 1.0,
+        "pipe": 1.0
+      }
+    },
+    "K2": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM/Vision API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "K3": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM/Vision API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "K4": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM/Vision API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

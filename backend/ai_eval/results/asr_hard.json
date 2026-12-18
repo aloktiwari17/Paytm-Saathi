@@ -1,0 +1,65 @@
+{
+  "task": "asr",
+  "split": "hard",
+  "n_samples": 60,
+  "candidates": {
+    "S1": {
+      "status": "RUN",
+      "mode": "noise_sim_with_postproc",
+      "n_samples": 60,
+      "headline_name": "1_minus_wer",
+      "headline_metric": 0.9807,
+      "ci_95": [
+        0.9654,
+        0.9916
+      ],
+      "mean_wer": 0.0193,
+      "mean_cer": 0.0081,
+      "entity_accuracy": 0.8235,
+      "latency_p50_ms": 0.05,
+      "latency_p95_ms": 0.07
+    },
+    "S2": {
+      "status": "RUN",
+      "mode": "noise_sim_raw_no_postproc",
+      "n_samples": 60,
+      "headline_name": "1_minus_wer",
+      "headline_metric": 0.9558,
+      "ci_95": [
+        0.9361,
+        0.9713
+      ],
+      "mean_wer": 0.0442,
+      "mean_cer": 0.0124,
+      "entity_accuracy": 0.7176,
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0
+    },
+    "S1_live_sarvam": {
+      "status": "NOT_RUN",
+      "reason": "SARVAM_API_KEY not set in environment; live round-trip skipped.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "S3_direct_audio_llm": {
+      "status": "NOT_RUN",
+      "reason": "GEMINI_API_KEY not set in environment; direct audio LLM skipped.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  },
+  "paired_bootstrap_diffs": {
+    "S1_minus_S2": {
+      "diff": 0.025,
+      "ci_95": [
+        0.0111,
+        0.0413
+      ],
+      "significant": true
+    }
+  }
+}

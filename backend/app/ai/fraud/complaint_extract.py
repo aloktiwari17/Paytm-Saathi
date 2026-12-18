@@ -113,29 +113,56 @@ def merge_complaint_forms(base: FraudComplaintForm, upd: FraudComplaintForm) -> 
 
 def build_complaint_timeline(form: FraudComplaintForm) -> list[TimelineStep]:
     steps: list[TimelineStep] = []
-    when_str = " ".join(
-        str(x) for x in (form.incident_date.value, form.incident_time.value) if x
-    ) or "Date/time pending"
+    when_str = (
+        " ".join(str(x) for x in (form.incident_date.value, form.incident_time.value) if x)
+        or "Date/time pending"
+    )
     order = 1
 
     if form.channel.value or form.impersonated_entity.value:
-        who = f" (impersonating {form.impersonated_entity.value})" if form.impersonated_entity.value else ""
+        who = (
+            f" (impersonating {form.impersonated_entity.value})"
+            if form.impersonated_entity.value
+            else ""
+        )
         ch = form.channel.value or "unknown channel"
-        steps.append(TimelineStep(order=order, timestamp_or_when=when_str, event=f"Contact received via {ch}{who}."))
+        steps.append(
+            TimelineStep(
+                order=order, timestamp_or_when=when_str, event=f"Contact received via {ch}{who}."
+            )
+        )
         order += 1
 
     if form.amount_paise.value is not None or form.incident_type.value:
-        amt = f"₹{int(form.amount_paise.value) // 100:,}" if isinstance(form.amount_paise.value, int) else "unspecified amount"
+        amt = (
+            f"₹{int(form.amount_paise.value) // 100:,}"
+            if isinstance(form.amount_paise.value, int)
+            else "unspecified amount"
+        )
         mode = form.payment_mode.value or "payment"
         itype = form.incident_type.value or "incident"
-        steps.append(TimelineStep(order=order, timestamp_or_when=when_str, event=f"{itype} of {amt} via {mode}."))
+        steps.append(
+            TimelineStep(
+                order=order, timestamp_or_when=when_str, event=f"{itype} of {amt} via {mode}."
+            )
+        )
         order += 1
 
     if form.bank_already_contacted.value is True:
-        steps.append(TimelineStep(order=order, timestamp_or_when="Post-incident", event="Bank/UPI support contacted."))
+        steps.append(
+            TimelineStep(
+                order=order, timestamp_or_when="Post-incident", event="Bank/UPI support contacted."
+            )
+        )
         order += 1
     if form.helpline_1930_called.value is True:
-        steps.append(TimelineStep(order=order, timestamp_or_when="Post-incident", event="1930 cybercrime helpline called."))
+        steps.append(
+            TimelineStep(
+                order=order,
+                timestamp_or_when="Post-incident",
+                event="1930 cybercrime helpline called.",
+            )
+        )
         order += 1
     return steps
 
@@ -152,7 +179,10 @@ def extract_complaint_c1_rules(
 
     # Incident type
     itype_rules = [
-        (r"(?i)(?:unauthorized|bina\s+bataye|maine\s+payment\s+nahi\s+kiya|परवानगीशिवाय)", "unauthorized_debit"),
+        (
+            r"(?i)(?:unauthorized|bina\s+bataye|maine\s+payment\s+nahi\s+kiya|परवानगीशिवाय)",
+            "unauthorized_debit",
+        ),
         (r"(?i)(?:qr|collect\s+request|क्यूआर)", "qr_collect_scam"),
         (r"(?i)(?:kyc|link|phishing|केवाईसी)", "fake_kyc_scam"),
         (r"(?i)(?:anydesk|teamviewer|quicksupport|screen\s*shar)", "remote_access_scam"),
@@ -201,7 +231,20 @@ def extract_complaint_c1_rules(
             break
 
     # Impersonated entity
-    for brand in ("Paytm", "Zomato", "Swiggy", "Blinkit", "Ola", "Uber", "Rapido", "SBI", "HDFC", "ICICI", "RBI", "NPCI"):
+    for brand in (
+        "Paytm",
+        "Zomato",
+        "Swiggy",
+        "Blinkit",
+        "Ola",
+        "Uber",
+        "Rapido",
+        "SBI",
+        "HDFC",
+        "ICICI",
+        "RBI",
+        "NPCI",
+    ):
         m = re.search(rf"(?i)\b{brand}\b", safe_text)
         if m:
             form.impersonated_entity = ExtractedField(value=brand, evidence=m.group(0))
@@ -233,7 +276,9 @@ def extract_complaint_c1_rules(
         form.user_initiated_payment = ExtractedField(value=True, evidence=m_init.group(0))
 
     # Transaction reference (auto-masked)
-    m_utr = re.search(r"(?i)\b(?:utr|rrn|txn|ref(?:erence)?)\s*(?:no\.?|id|:|#)?\s*([A-Z0-9]{8,22})\b", safe_text)
+    m_utr = re.search(
+        r"(?i)\b(?:utr|rrn|txn|ref(?:erence)?)\s*(?:no\.?|id|:|#)?\s*([A-Z0-9]{8,22})\b", safe_text
+    )
     if m_utr:
         form.masked_transaction_ref = ExtractedField(
             value=_mask_txn_ref(m_utr.group(1)),
@@ -258,12 +303,22 @@ def extract_complaint_c1_rules(
         if cue in low:
             ev_items.append(label)
     if ev_items:
-        form.evidence_available = ExtractedField(value=", ".join(ev_items), evidence=", ".join(ev_items))
+        form.evidence_available = ExtractedField(
+            value=", ".join(ev_items), evidence=", ".join(ev_items)
+        )
 
     # Bank contacted / 1930 called
-    m_bank = re.search(r"(?i)(?:bank\s+(?:ko\s+)?(?:call|contact|inform|complaint)|called\s+(?:the\s+)?bank)", safe_text)
+    m_bank = re.search(
+        r"(?i)(?:bank\s+(?:ko\s+)?(?:call|contact|inform|complaint)|called\s+(?:the\s+)?bank)",
+        safe_text,
+    )
     if m_bank:
-        neg = bool(re.search(r"(?i)(?:not\s+yet|nahi\s+kiya|haven't)\s+.*bank|bank\s+.*(?:nahi\s+kiya|not\s+contacted)", safe_text))
+        neg = bool(
+            re.search(
+                r"(?i)(?:not\s+yet|nahi\s+kiya|haven't)\s+.*bank|bank\s+.*(?:nahi\s+kiya|not\s+contacted)",
+                safe_text,
+            )
+        )
         form.bank_already_contacted = ExtractedField(value=not neg, evidence=m_bank.group(0))
 
     m_1930 = re.search(r"(?i)(?:1930)", safe_text)
@@ -272,7 +327,10 @@ def extract_complaint_c1_rules(
         form.helpline_1930_called = ExtractedField(value=not neg, evidence=m_1930.group(0))
 
     # Desired resolution
-    m_res = re.search(r"(?i)\b(refund|reversal|money\s+back|paise\s+wapas|freeze|block\s+account|पैसे\s+वापस|परतावा)\b", safe_text)
+    m_res = re.search(
+        r"(?i)\b(refund|reversal|money\s+back|paise\s+wapas|freeze|block\s+account|पैसे\s+वापस|परतावा)\b",
+        safe_text,
+    )
     if m_res:
         form.desired_resolution = ExtractedField(value=m_res.group(0), evidence=m_res.group(0))
 
@@ -346,13 +404,17 @@ async def extract_complaint_c2_llm(
             " ".join(x for x in (d.incident_date_text, d.incident_time_text) if x),
             now_ist=now_ist,
         )
-        if dt.date_iso and verify_evidence_span(d.incident_date_evidence or d.incident_date_text, safe_text):
+        if dt.date_iso and verify_evidence_span(
+            d.incident_date_evidence or d.incident_date_text, safe_text
+        ):
             form.incident_date = ExtractedField(
                 value=dt.date_iso,
                 evidence=d.incident_date_evidence or d.incident_date_text,
                 needs_confirmation=dt.needs_confirmation,
             )
-        if dt.time_24h and verify_evidence_span(d.incident_time_evidence or d.incident_time_text, safe_text):
+        if dt.time_24h and verify_evidence_span(
+            d.incident_time_evidence or d.incident_time_text, safe_text
+        ):
             form.incident_time = ExtractedField(
                 value=dt.time_24h,
                 evidence=d.incident_time_evidence or d.incident_time_text,

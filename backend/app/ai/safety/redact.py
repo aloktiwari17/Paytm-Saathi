@@ -53,9 +53,7 @@ _UPI_PIN_PATTERNS = [
         r"(?i)\b((?:upi\s*)?pin|mpin|m-pin|atm\s*pin|cvv|cvc|passcode|password|पासवर्ड|पिन|यूपीआई\s*पिन)"
         r"(\s*(?:is|hai|he|was|tha|:|=|-)?\s*)([0-9०-९]{3,8}|[A-Za-z0-9@#$%^&*!]{6,20})(?=\s|$|[.,;!?])"
     ),
-    re.compile(
-        r"(?i)\b([0-9०-९]{4,6})\s+(?:is\s+my\s+|mera\s+)?((?:upi\s*)?pin|mpin|पिन)\b"
-    ),
+    re.compile(r"(?i)\b([0-9०-९]{4,6})\s+(?:is\s+my\s+|mera\s+)?((?:upi\s*)?pin|mpin|पिन)\b"),
 ]
 
 # Card candidates: 13-19 digits with optional spaces or hyphens
@@ -249,8 +247,7 @@ class PIIRedactingLogFilter(logging.Filter):
         if record.args:
             if isinstance(record.args, tuple):
                 record.args = tuple(
-                    redact_sensitive_text(a).text if isinstance(a, str) else a
-                    for a in record.args
+                    redact_sensitive_text(a).text if isinstance(a, str) else a for a in record.args
                 )
             elif isinstance(record.args, dict):
                 record.args = {

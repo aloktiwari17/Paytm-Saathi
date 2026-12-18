@@ -80,7 +80,11 @@ async def transcribe_direct_audio_llm(
     )
     red = redact_sensitive_text(res.text)
     final_text = postprocess_asr_text(red.text)
-    detected = detect_language(final_text) if language_hint in ("auto", "") else normalize_lang_code(language_hint)
+    detected = (
+        detect_language(final_text)
+        if language_hint in ("auto", "")
+        else normalize_lang_code(language_hint)
+    )
     amounts = [a.amount_paise for a in extract_all_amounts_paise(final_text)]
     return TranscribePipelineResult(
         transcript=final_text,

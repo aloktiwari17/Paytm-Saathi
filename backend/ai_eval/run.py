@@ -13,9 +13,19 @@ def main() -> None:
         "--task",
         default="all",
         choices=[
-            "asr", "intent", "kfs", "whatif", "teachback", "explain",
-            "insurance", "fraud_text", "fraud_screenshot",
-            "complaint_extract", "complaint_draft", "emergency", "all",
+            "asr",
+            "intent",
+            "kfs",
+            "whatif",
+            "teachback",
+            "explain",
+            "insurance",
+            "fraud_text",
+            "fraud_screenshot",
+            "complaint_extract",
+            "complaint_draft",
+            "emergency",
+            "all",
         ],
     )
     parser.add_argument("--split", default="test", choices=["dev", "test"])

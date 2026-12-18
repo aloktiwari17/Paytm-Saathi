@@ -82,3 +82,35 @@ flutter run -d android --dart-define=API_BASE_URL=http://<YOUR_MAC_LAN_IP>:8000/
   python3 -m ai_eval.report
   ```
 - See `docs/ai-integration.md` and `docs/ai-benchmark-report.md` for full architecture, safety guarantees, and benchmark tables.
+
+## AI/ML Benchmarks & Verification
+```bash
+cd backend
+python3 -m pytest -q
+python3 -m ai_eval.hard_runner && python3 -m ai_eval.select && python3 -m ai_eval.report
+```
+See `docs/ai-benchmark-report.md` and `docs/ai-integration.md` for independent hard-set results, `selected_config.json` (v2.0), and provider setup.
+
+<!-- BEGIN_SELECTED_CONFIG_SYNC -->
+<!-- Auto-generated from backend/app/ai/selected_config.json (v2.0, hash=f68a32f0f28d50ed) by backend/scripts/sync_docs_from_config.py -->
+
+**Selected AI Approaches (`selected_config.json` v2.0, hash `f68a32f0f28d50ed`)**
+
+> **Live Benchmark Status:** 11 live-only `preferred_when_live` entries are currently marked `"benchmarked": false` (`NOT_RUN` — no live API keys in container). Export `GEMINI_API_KEY` (and optionally `SARVAM_API_KEY`) and run `./backend/scripts/run_live_benchmark.sh` to benchmark live candidates and regenerate this table.
+
+| Task | Preferred (Live) | Live Benchmarked | Verified Offline Fallback |
+|---|---|---|---|
+| `asr` | `S1` | No (`NOT_RUN`) | `S1` |
+| `intent` | `hybrid_rules_llm` | No (`NOT_RUN`) | `tfidf_svd_lr` |
+| `kfs` | `K3` | No (`NOT_RUN`) | `K1` |
+| `explain` | `E2` | No (`NOT_RUN`) | `E1` |
+| `whatif` | `W3` | No (`NOT_RUN`) | `W1` |
+| `teachback` | `T3` | No (`NOT_RUN`) | `T1` |
+| `insurance` | `I4` | No (`NOT_RUN`) | `I1` |
+| `fraud_text` | `F6` | No (`NOT_RUN`) | `F_ENSEMBLE` |
+| `fraud_screenshot` | `X3` | No (`NOT_RUN`) | `X1` |
+| `complaint_extract` | `C3` | No (`NOT_RUN`) | `C1` |
+| `complaint_draft` | `D2` | No (`NOT_RUN`) | `D1` |
+| `emergency` | `rules_offline` | Yes | `rules_offline` |
+
+<!-- END_SELECTED_CONFIG_SYNC -->

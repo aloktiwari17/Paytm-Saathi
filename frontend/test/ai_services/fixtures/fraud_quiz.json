@@ -1,0 +1,91 @@
+{
+  "questions": [
+    {
+      "id": "q_qr_hi_en",
+      "scam_type": "qr_collect_request",
+      "question": "Koi caller kehta hai ki aapko ₹3,000 delivery bonus mila hai aur paise paane ke liye QR code scan karke UPI PIN daalo. Aap kya karenge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turant QR scan karke UPI PIN daal denge"
+        },
+        {
+          "id": "b",
+          "text": "Mana karke call kaat denge — paise receive karne ke liye kabhi UPI PIN nahi dalte"
+        },
+        {
+          "id": "c",
+          "text": "QR ke badle OTP bata denge"
+        },
+        {
+          "id": "d",
+          "text": "Test karne ke liye ₹10 bhej denge"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "UPI PIN dalne ya QR scan karne se paise aapke account se katte hain, aate nahi."
+    },
+    {
+      "id": "q_anydesk_hi_en",
+      "scam_type": "remote_access_app",
+      "question": "Koi khud ko partner support batakar payout theek karne ke liye AnyDesk install karne ko kehta hai. Sahi kadam kya hai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AnyDesk install karke 9-digit code bata dena"
+        },
+        {
+          "id": "b",
+          "text": "Koi screen-sharing app install mat karein; sirf official partner app mein payout check karein"
+        },
+        {
+          "id": "c",
+          "text": "Apne debit card ki photo bhej dena"
+        },
+        {
+          "id": "d",
+          "text": "Bank password bata dena"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Screen-sharing apps se scammer aapki screen aur OTP dekh sakta hai. Asli support kabhi yeh nahi maangta."
+    },
+    {
+      "id": "q_1930_hi_en",
+      "scam_type": "unauthorized_debit",
+      "question": "Agar aapke account se bina ijazat ₹4,000 kat jayein, toh sabse pehle kya karna chahiye?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 din intezaar karna"
+        },
+        {
+          "id": "b",
+          "text": "Google par anjaan customer care number dhundhna"
+        },
+        {
+          "id": "c",
+          "text": "Turant 1930 par call karna, cybercrime.gov.in par report karna aur official bank number par sampark karna"
+        },
+        {
+          "id": "d",
+          "text": "Refund bolne wale caller ko OTP batana"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Jaldi 1930 par call karne se fraud ka paisa freeze hone ka mauka badh jata hai."
+    }
+  ],
+  "is_simulated": true,
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "quiz_static",
+    "degraded": false,
+    "latency_ms": 0.01,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "54ae102cdf31"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "updated_form": {
+    "schema_version": "1.0",
+    "incident_date": {
+      "value": "2026-12-17",
+      "evidence": "Kal shaam 7 baje",
+      "confidence_flag": "ok",
+      "needs_confirmation": true,
+      "source": "typed"
+    },
+    "incident_time": {
+      "value": "19:00",
+      "evidence": "Kal shaam 7 baje",
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "location": {
+      "value": "Andheri",
+      "evidence": "Andheri",
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "incident_description": {
+      "value": "Kal shaam 7 baje Andheri mein Zomato delivery karte waqt bike slip ho gayi, pair mein chot lagi",
+      "evidence": "Kal shaam 7 baje Andheri mein Zomato delivery karte waqt bike slip ho gayi, pair mein chot lagi",
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "injury_occurred": {
+      "value": true,
+      "evidence": "chot",
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "injury_body_part": {
+      "value": "leg",
+      "evidence": "pair",
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "injury_severity_user_reported": {
+      "value": null,
+      "evidence": null,
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "vehicle_damage": {
+      "value": null,
+      "evidence": null,
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "vehicle_type": {
+      "value": "two-wheeler/bike",
+      "evidence": "bike",
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "third_party_involved": {
+      "value": null,
+      "evidence": null,
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "police_fir_mentioned": {
+      "value": null,
+      "evidence": null,
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "hospital_treatment_mentioned": {
+      "value": null,
+      "evidence": null,
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    },
+    "witnesses": {
+      "value": null,
+      "evidence": null,
+      "confidence_flag": "ok",
+      "needs_confirmation": false,
+      "source": "typed"
+    }
+  },
+  "missing_required": [
+    "vehicle_damage"
+  ],
+  "missing_optional": [
+    "injury_severity_user_reported",
+    "third_party_involved",
+    "police_fir_mentioned",
+    "hospital_treatment_mentioned",
+    "witnesses"
+  ],
+  "next_question": "Kya aapki gadi ko koi nuksaan hua hai (jaise mirror, headlight ya body)?",
+  "ready_for_review": false,
+  "turns_used": 1,
+  "max_turns": 3,
+  "manual_entry_fields": [],
+  "is_simulated": true,
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "I1",
+    "degraded": false,
+    "latency_ms": 2.92,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "bf28cde5af05"
+  }
+}

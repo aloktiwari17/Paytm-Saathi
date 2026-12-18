@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.ai.schemas.common import ExtractedField, ResponseMeta
 from app.services.ai.base import FraudIncidentCategory, FraudRiskTier
@@ -49,6 +49,8 @@ class EmergencyContentResponse(BaseModel):
 
 
 class FraudAnalyzeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     text: str = Field(..., min_length=1, max_length=4000)
     language: str = "auto"
     source: str = "typed"
@@ -106,6 +108,8 @@ class TimelineStep(BaseModel):
 
 
 class ComplaintExtractRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     utterance: str = Field(..., min_length=1, max_length=3000)
     language: str = "auto"
     current_form: FraudComplaintForm | None = None
@@ -135,6 +139,8 @@ class EvidenceChecklistItem(BaseModel):
 
 
 class ComplaintDraftRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     form: FraudComplaintForm
     language: str = "hinglish"
     complainant_name: str = "Ramesh Kumar"
@@ -165,6 +171,8 @@ class QuizQuestion(BaseModel):
 
 
 class FraudQuizRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     language: str = "hinglish"
     count: int = Field(default=3, ge=1, le=5)
     scam_type: str | None = None
@@ -178,11 +186,25 @@ class FraudQuizResponse(BaseModel):
 
 
 class TwinImpactRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     user_consented: bool = False
     fraud_loss_paise: int = Field(default=0, ge=0)
     accident_downtime_days: int = Field(default=0, ge=0, le=90)
     savings_buffer_paise: int = Field(default=0, ge=0)
     language: str = "hinglish"
+
+    @model_validator(mode="after")
+    def _require_nonzero_impact(self) -> TwinImpactRequest:
+        if (
+            self.fraud_loss_paise == 0
+            and self.accident_downtime_days == 0
+            and self.savings_buffer_paise == 0
+        ):
+            raise ValueError(
+                "At least one non-zero impact input (fraud_loss_paise, accident_downtime_days, or savings_buffer_paise) is required."
+            )
+        return self
 
 
 class TwinImpactResponse(BaseModel):

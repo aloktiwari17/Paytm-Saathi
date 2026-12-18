@@ -1,0 +1,19 @@
+{
+  "intent": "FRAUD_CHECK",
+  "emergency_triggered": false,
+  "matched_signals": [
+    "tfidf_svd_lr"
+  ],
+  "target_route": "/suraksha/checker",
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "tfidf_svd_lr",
+    "degraded": false,
+    "latency_ms": 52.12,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "7d56e51ff274"
+  }
+}

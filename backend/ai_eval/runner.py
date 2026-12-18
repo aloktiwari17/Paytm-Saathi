@@ -92,7 +92,6 @@ CACHE_DIR = Path(__file__).resolve().parent / "cache"
 REF_NOW_IST = datetime(2026, 12, 18, 12, 0, tzinfo=IST)
 
 
-
 def _stratified_cap(rows: list[dict[str, Any]], cap: int, key: str) -> list[dict[str, Any]]:
     if len(rows) <= cap:
         return rows
@@ -204,7 +203,9 @@ async def eval_emergency(split: str) -> dict[str, Any]:
 # ======================================================================
 # 2. INTENT ROUTING
 # ======================================================================
-async def eval_intent(split: str, ai_provider: AIProvider | None, live_cap: int = 24) -> dict[str, Any]:
+async def eval_intent(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 24
+) -> dict[str, Any]:
     dev_rows = _load_jsonl("intent.jsonl", "dev")
     rows = _load_jsonl("intent.jsonl", split)
     tfidf_m, emb_m = fit_intent_classifiers([(r["utterance"], r["intent"]) for r in dev_rows])
@@ -290,14 +291,18 @@ async def eval_intent(split: str, ai_provider: AIProvider | None, live_cap: int 
 # ======================================================================
 # 3. FRAUD TEXT
 # ======================================================================
-async def eval_fraud_text(split: str, ai_provider: AIProvider | None, live_cap: int = 24) -> dict[str, Any]:
+async def eval_fraud_text(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 24
+) -> dict[str, Any]:
     dev_rows = _load_jsonl("fraud_text.jsonl", "dev")
     rows = _load_jsonl("fraud_text.jsonl", split)
     f2_bundle, f3_bundle = fit_fraud_classifiers(
         [(r["text"], r["risk_tier"], r["incident_category"]) for r in dev_rows]
     )
 
-    def _score_predictions(sample_rows: list[dict], preds: list[dict], lats: list[float], failures: int = 0) -> dict[str, Any]:
+    def _score_predictions(
+        sample_rows: list[dict], preds: list[dict], lats: list[float], failures: int = 0
+    ) -> dict[str, Any]:
         t_true = [r["risk_tier"] for r in sample_rows]
         t_pred = [p["risk_tier"].value for p in preds]
         c_true = [r["incident_category"] for r in sample_rows]
@@ -320,9 +325,7 @@ async def eval_fraud_text(split: str, ai_provider: AIProvider | None, live_cap: 
             for r, p in zip(sample_rows, preds, strict=True)
             if r.get("payment_authorized_by_user") is not None
         ]
-        auth_acc = round(
-            sum(1 for g, pr in auth_pairs if g is pr) / max(1, len(auth_pairs)), 4
-        )
+        auth_acc = round(sum(1 for g, pr in auth_pairs if g is pr) / max(1, len(auth_pairs)), 4)
         _, ci_lo, ci_hi = bootstrap_ci(flags)
 
         return {
@@ -365,8 +368,16 @@ async def eval_fraud_text(split: str, ai_provider: AIProvider | None, live_cap: 
         sub = rows[:live_cap]
         for name, coro_fn in [
             ("F4", lambda r: analyze_fraud_f4_llm(r["text"], ai_provider, r["language"])),
-            ("F5", lambda r: analyze_fraud_f5_hybrid_rules_llm(r["text"], ai_provider, r["language"])),
-            ("F6", lambda r: analyze_fraud_f6_hybrid_ml_llm(r["text"], ai_provider, r["language"], f2_bundle)),
+            (
+                "F5",
+                lambda r: analyze_fraud_f5_hybrid_rules_llm(r["text"], ai_provider, r["language"]),
+            ),
+            (
+                "F6",
+                lambda r: analyze_fraud_f6_hybrid_ml_llm(
+                    r["text"], ai_provider, r["language"], f2_bundle
+                ),
+            ),
         ]:
             preds, lats = [], []
             failures = 0
@@ -380,13 +391,20 @@ async def eval_fraud_text(split: str, ai_provider: AIProvider | None, live_cap: 
                 lats.append((time.perf_counter() - t0) * 1000)
             candidates_out[name] = _score_predictions(sub, preds, lats, failures)
 
-    return {"task": "fraud_text", "split": split, "n_samples": len(rows), "candidates": candidates_out}
+    return {
+        "task": "fraud_text",
+        "split": split,
+        "n_samples": len(rows),
+        "candidates": candidates_out,
+    }
 
 
 # ======================================================================
 # 4. FRAUD SCREENSHOT
 # ======================================================================
-async def eval_fraud_screenshot(split: str, ai_provider: AIProvider | None, live_cap: int = 12) -> dict[str, Any]:
+async def eval_fraud_screenshot(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 12
+) -> dict[str, Any]:
     rows = _load_jsonl("fraud_screenshot.jsonl", split)
     candidates_out: dict[str, Any] = {}
 
@@ -424,12 +442,21 @@ async def eval_fraud_screenshot(split: str, ai_provider: AIProvider | None, live
 
     if ai_provider is None:
         for name in ("X2", "X3"):
-            candidates_out[name] = {"status": "NOT_RUN", "reason": "No live multimodal LLM API key configured"}
+            candidates_out[name] = {
+                "status": "NOT_RUN",
+                "reason": "No live multimodal LLM API key configured",
+            }
     else:
         sub = rows[:live_cap]
         for name, coro_fn in [
-            ("X2", lambda b, lang: analyze_screenshot_x2_multimodal(b, "image/png", ai_provider, lang)),
-            ("X3", lambda b, lang: analyze_screenshot_x3_reconciled(b, "image/png", ai_provider, lang)),
+            (
+                "X2",
+                lambda b, lang: analyze_screenshot_x2_multimodal(b, "image/png", ai_provider, lang),
+            ),
+            (
+                "X3",
+                lambda b, lang: analyze_screenshot_x3_reconciled(b, "image/png", ai_provider, lang),
+            ),
         ]:
             t_true, t_pred, cers, sf1s, flags, lats = [], [], [], [], [], []
             failures = 0
@@ -466,22 +493,37 @@ async def eval_fraud_screenshot(split: str, ai_provider: AIProvider | None, live
                 "per_language": breakdown_by_key(sub, flags, "language"),
             }
 
-    return {"task": "fraud_screenshot", "split": split, "n_samples": len(rows), "candidates": candidates_out}
+    return {
+        "task": "fraud_screenshot",
+        "split": split,
+        "n_samples": len(rows),
+        "candidates": candidates_out,
+    }
 
 
 # ======================================================================
 # 5. LOAN KFS
 # ======================================================================
-async def eval_kfs(split: str, ai_provider: AIProvider | None, live_cap: int = 12) -> dict[str, Any]:
+async def eval_kfs(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 12
+) -> dict[str, Any]:
     rows = _load_jsonl("kfs.jsonl", split)
     candidates_out: dict[str, Any] = {}
 
-    def _eval_kfs_results(sample_rows: list[dict], outs: list[tuple], lats: list[float], failures: int = 0) -> dict[str, Any]:
+    def _eval_kfs_results(
+        sample_rows: list[dict], outs: list[tuple], lats: list[float], failures: int = 0
+    ) -> dict[str, Any]:
         doc_accs: list[float] = []
         silent_wrong_money = 0
         incon_total = 0
         incon_detected = 0
-        money_fields = {"principal_paise", "emi_paise", "total_repayment_paise", "total_interest_paise", "processing_fee_paise"}
+        money_fields = {
+            "principal_paise",
+            "emi_paise",
+            "total_repayment_paise",
+            "total_interest_paise",
+            "processing_fee_paise",
+        }
 
         for r, (fields, _missing, issues) in zip(sample_rows, outs, strict=True):
             gold = r["gold"]
@@ -491,7 +533,9 @@ async def eval_kfs(split: str, ai_provider: AIProvider | None, live_cap: int = 1
                 ok = field_match(gv, ef.value, fuzzy=(k == "first_due_date"))
                 if ok:
                     hits += 1
-                elif k in money_fields and not ef.needs_confirmation and ef.confidence_flag != "low":
+                elif (
+                    k in money_fields and not ef.needs_confirmation and ef.confidence_flag != "low"
+                ):
                     silent_wrong_money += 1
             doc_accs.append(hits / len(gold))
             if r["inconsistent"]:
@@ -550,11 +594,15 @@ async def eval_kfs(split: str, ai_provider: AIProvider | None, live_cap: int = 1
 # ======================================================================
 # 6. LOAN WHAT-IF
 # ======================================================================
-async def eval_whatif(split: str, ai_provider: AIProvider | None, live_cap: int = 16) -> dict[str, Any]:
+async def eval_whatif(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 16
+) -> dict[str, Any]:
     rows = _load_jsonl("whatif.jsonl", split)
     candidates_out: dict[str, Any] = {}
 
-    def _score_wi(sample_rows: list[dict], parsed_list: list[list], lats: list[float], failures: int = 0) -> dict[str, Any]:
+    def _score_wi(
+        sample_rows: list[dict], parsed_list: list[list], lats: list[float], failures: int = 0
+    ) -> dict[str, Any]:
         flags: list[float] = []
         wrong_sign = 0
         for r, scenarios in zip(sample_rows, parsed_list, strict=True):
@@ -628,11 +676,15 @@ async def eval_whatif(split: str, ai_provider: AIProvider | None, live_cap: int 
 # ======================================================================
 # 7. LOAN TEACH-BACK
 # ======================================================================
-async def eval_teachback(split: str, ai_provider: AIProvider | None, live_cap: int = 16) -> dict[str, Any]:
+async def eval_teachback(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 16
+) -> dict[str, Any]:
     rows = _load_jsonl("teachback.jsonl", split)
     candidates_out: dict[str, Any] = {}
 
-    def _score_tb(sample_rows: list[dict], pred_statuses: list[str], lats: list[float], failures: int = 0) -> dict[str, Any]:
+    def _score_tb(
+        sample_rows: list[dict], pred_statuses: list[str], lats: list[float], failures: int = 0
+    ) -> dict[str, Any]:
         y_true = [r["gold_status"] for r in sample_rows]
         flags = [1.0 if g == p else 0.0 for g, p in zip(y_true, pred_statuses, strict=True)]
         non_correct = [i for i, g in enumerate(y_true) if g != "correct"]
@@ -655,9 +707,16 @@ async def eval_teachback(split: str, ai_provider: AIProvider | None, live_cap: i
 
     preds, lats = [], []
     for r in rows:
-        item = TeachBackQuestionItem(item_id="q1", field="total_repayment_paise", prompt="Total?", expected_value=r["expected_paise"])
+        item = TeachBackQuestionItem(
+            item_id="q1",
+            field="total_repayment_paise",
+            prompt="Total?",
+            expected_value=r["expected_paise"],
+        )
         t0 = time.perf_counter()
-        out = grade_teachback_t1_deterministic(r["user_answer"], [item], r["language"], now_ist=REF_NOW_IST)
+        out = grade_teachback_t1_deterministic(
+            r["user_answer"], [item], r["language"], now_ist=REF_NOW_IST
+        )
         lats.append((time.perf_counter() - t0) * 1000)
         preds.append(out[0].status)
     candidates_out["T1"] = _score_tb(rows, preds, lats)
@@ -668,13 +727,28 @@ async def eval_teachback(split: str, ai_provider: AIProvider | None, live_cap: i
     else:
         sub = rows[:live_cap]
         for name, coro_fn in [
-            ("T2", lambda r, it: grade_teachback_t2_llm(r["user_answer"], [it], r["language"], ai_provider)),
-            ("T3", lambda r, it: grade_teachback_t3_hybrid(r["user_answer"], [it], r["language"], ai_provider, now_ist=REF_NOW_IST)),
+            (
+                "T2",
+                lambda r, it: grade_teachback_t2_llm(
+                    r["user_answer"], [it], r["language"], ai_provider
+                ),
+            ),
+            (
+                "T3",
+                lambda r, it: grade_teachback_t3_hybrid(
+                    r["user_answer"], [it], r["language"], ai_provider, now_ist=REF_NOW_IST
+                ),
+            ),
         ]:
             preds, lats = [], []
             failures = 0
             for r in sub:
-                item = TeachBackQuestionItem(item_id="q1", field="total_repayment_paise", prompt="Total?", expected_value=r["expected_paise"])
+                item = TeachBackQuestionItem(
+                    item_id="q1",
+                    field="total_repayment_paise",
+                    prompt="Total?",
+                    expected_value=r["expected_paise"],
+                )
                 t0 = time.perf_counter()
                 try:
                     out = await coro_fn(r, item)
@@ -685,13 +759,20 @@ async def eval_teachback(split: str, ai_provider: AIProvider | None, live_cap: i
                 lats.append((time.perf_counter() - t0) * 1000)
             candidates_out[name] = _score_tb(sub, preds, lats, failures)
 
-    return {"task": "teachback", "split": split, "n_samples": len(rows), "candidates": candidates_out}
+    return {
+        "task": "teachback",
+        "split": split,
+        "n_samples": len(rows),
+        "candidates": candidates_out,
+    }
 
 
 # ======================================================================
 # 8. LOAN EXPLAIN & COMPLAINT DRAFT
 # ======================================================================
-async def eval_explain(split: str, ai_provider: AIProvider | None, live_cap: int = 10) -> dict[str, Any]:
+async def eval_explain(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 10
+) -> dict[str, Any]:
     rows = _load_jsonl("kfs.jsonl", split)
     candidates_out: dict[str, Any] = {}
 
@@ -724,7 +805,9 @@ async def eval_explain(split: str, ai_provider: AIProvider | None, live_cap: int
         e2_faith, e2_read, lats, fb_count = [], [], [], 0
         for r in sub:
             t0 = time.perf_counter()
-            txt, _, verified, used_fb = await explain_loan_e2_verified_llm(r["gold"], r["language"], ai_provider)
+            txt, _, verified, used_fb = await explain_loan_e2_verified_llm(
+                r["gold"], r["language"], ai_provider
+            )
             lats.append((time.perf_counter() - t0) * 1000)
             e2_faith.append(1.0 if verified else 0.0)
             if used_fb:
@@ -749,7 +832,9 @@ async def eval_explain(split: str, ai_provider: AIProvider | None, live_cap: int
     return {"task": "explain", "split": split, "n_samples": len(rows), "candidates": candidates_out}
 
 
-async def eval_complaint_draft(split: str, ai_provider: AIProvider | None, live_cap: int = 10) -> dict[str, Any]:
+async def eval_complaint_draft(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 10
+) -> dict[str, Any]:
     rows = _load_jsonl("complaint_extract.jsonl", split)
     candidates_out: dict[str, Any] = {}
 
@@ -782,7 +867,9 @@ async def eval_complaint_draft(split: str, ai_provider: AIProvider | None, live_
         for r in sub:
             form = extract_complaint_c1_rules(r["utterance"], now_ist=REF_NOW_IST)
             t0 = time.perf_counter()
-            _, _, _, verified, used_fb = await draft_complaint_d2_verified_llm(form, r["language"], "Ramesh Kumar", ai_provider)
+            _, _, _, verified, used_fb = await draft_complaint_d2_verified_llm(
+                form, r["language"], "Ramesh Kumar", ai_provider
+            )
             lats.append((time.perf_counter() - t0) * 1000)
             d2_faith.append(1.0 if verified else 0.0)
             if used_fb:
@@ -802,7 +889,12 @@ async def eval_complaint_draft(split: str, ai_provider: AIProvider | None, live_
             "failure_rate": 0.0,
         }
 
-    return {"task": "complaint_draft", "split": split, "n_samples": len(rows), "candidates": candidates_out}
+    return {
+        "task": "complaint_draft",
+        "split": split,
+        "n_samples": len(rows),
+        "candidates": candidates_out,
+    }
 
 
 # ======================================================================
@@ -813,9 +905,19 @@ def _simulate_user_reply(missing_fields: list[str], sim_answers: dict[str, str])
     return ". ".join(parts) if parts else "Pata nahi."
 
 
-async def eval_insurance(split: str, ai_provider: AIProvider | None, live_cap: int = 12) -> dict[str, Any]:
+async def eval_insurance(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 12
+) -> dict[str, Any]:
     rows = _load_jsonl("insurance.jsonl", split)
-    eval_fields = ["incident_date", "incident_time", "location", "injury_occurred", "injury_body_part", "vehicle_damage", "vehicle_type"]
+    eval_fields = [
+        "incident_date",
+        "incident_time",
+        "location",
+        "injury_occurred",
+        "injury_body_part",
+        "vehicle_damage",
+        "vehicle_type",
+    ]
     fuzzy_fields = {"location", "vehicle_damage", "vehicle_type"}
     candidates_out: dict[str, Any] = {}
 
@@ -850,22 +952,32 @@ async def eval_insurance(split: str, ai_provider: AIProvider | None, live_cap: i
                         m_req, _ = compute_missing_fields(form)
                         ready = (not m_req) or (turns >= 3)
                     elif name == "I3":
-                        ext = await extract_insurance_i3_ner_llm(utt, ai_provider, now_ist=REF_NOW_IST)  # type: ignore[arg-type]
+                        ext = await extract_insurance_i3_ner_llm(
+                            utt, ai_provider, now_ist=REF_NOW_IST
+                        )  # type: ignore[arg-type]
                         form = merge_form_fields(form, ext)
                         m_req, _ = compute_missing_fields(form)
                         ready = (not m_req) or (turns >= 3)
                     elif name == "I4":
                         res = await run_insurance_intake_i4_slot_loop(
-                            utt, language=r["language"], current_form=form, turn_index=turn_idx,
-                            provider=ai_provider, now_ist=REF_NOW_IST,  # type: ignore[arg-type]
+                            utt,
+                            language=r["language"],
+                            current_form=form,
+                            turn_index=turn_idx,
+                            provider=ai_provider,
+                            now_ist=REF_NOW_IST,  # type: ignore[arg-type]
                         )
                         form = res["updated_form"]
                         m_req = res["missing_required"]
                         ready = res["ready_for_review"]
                     else:  # I5 ReAct
                         res = await run_insurance_intake_i5_react(
-                            utt, language=r["language"], current_form=form, turn_index=turn_idx,
-                            provider=ai_provider, now_ist=REF_NOW_IST,  # type: ignore[arg-type]
+                            utt,
+                            language=r["language"],
+                            current_form=form,
+                            turn_index=turn_idx,
+                            provider=ai_provider,
+                            now_ist=REF_NOW_IST,  # type: ignore[arg-type]
                         )
                         form = res["updated_form"]
                         m_req = res["missing_required"]
@@ -944,15 +1056,28 @@ async def eval_insurance(split: str, ai_provider: AIProvider | None, live_cap: i
         for name in ("I2", "I3", "I4", "I5"):
             candidates_out[name] = await _run_candidate(name, sub)
 
-    return {"task": "insurance", "split": split, "n_samples": len(rows), "candidates": candidates_out}
+    return {
+        "task": "insurance",
+        "split": split,
+        "n_samples": len(rows),
+        "candidates": candidates_out,
+    }
 
 
 # ======================================================================
 # 10. COMPLAINT EXTRACT (C1 - C3)
 # ======================================================================
-async def eval_complaint_extract(split: str, ai_provider: AIProvider | None, live_cap: int = 12) -> dict[str, Any]:
+async def eval_complaint_extract(
+    split: str, ai_provider: AIProvider | None, live_cap: int = 12
+) -> dict[str, Any]:
     rows = _load_jsonl("complaint_extract.jsonl", split)
-    eval_fields = ["amount_paise", "incident_date", "channel", "payment_mode", "user_initiated_payment"]
+    eval_fields = [
+        "amount_paise",
+        "incident_date",
+        "channel",
+        "payment_mode",
+        "user_initiated_payment",
+    ]
     candidates_out: dict[str, Any] = {}
 
     async def _run_c(name: str, sample_rows: list[dict]) -> dict[str, Any]:
@@ -986,8 +1111,12 @@ async def eval_complaint_extract(split: str, ai_provider: AIProvider | None, liv
                         ready = (not missing) or (turns >= 3)
                     else:
                         res = await run_complaint_extract_c3_slot_loop(
-                            utt, language=r["language"], current_form=form, turn_index=turn_idx,
-                            provider=ai_provider, now_ist=REF_NOW_IST,  # type: ignore[arg-type]
+                            utt,
+                            language=r["language"],
+                            current_form=form,
+                            turn_index=turn_idx,
+                            provider=ai_provider,
+                            now_ist=REF_NOW_IST,  # type: ignore[arg-type]
                         )
                         form = res["updated_form"]
                         missing = res["missing_fields"]
@@ -1063,20 +1192,51 @@ async def eval_complaint_extract(split: str, ai_provider: AIProvider | None, liv
         for name in ("C2", "C3"):
             candidates_out[name] = await _run_c(name, sub)
 
-    return {"task": "complaint_extract", "split": split, "n_samples": len(rows), "candidates": candidates_out}
+    return {
+        "task": "complaint_extract",
+        "split": split,
+        "n_samples": len(rows),
+        "candidates": candidates_out,
+    }
 
 
 # ======================================================================
 # 11. ASR PATH (S1, S2, S3, S4)
 # ======================================================================
-async def eval_asr(split: str, speech_provider: SpeechProvider | None, ai_provider: AIProvider | None) -> dict[str, Any]:
+async def eval_asr(
+    split: str, speech_provider: SpeechProvider | None, ai_provider: AIProvider | None
+) -> dict[str, Any]:
     utterances = [
-        ("hinglish", "Kal shaam 7 baje Andheri station ke paas bike slip ho gayi", "Kal shaam 7 baja Andery station ke paas bike slip ho gayi"),
-        ("hinglish", "Mere account se do hazaar rupaye UPI se kat gaye", "Mere account se do hajar rupaye you pi eye se kat gaye"),
-        ("hinglish", "Pehli EMI paanch sau rupaye Bandra mein bharna hai", "Pehli ee em eye panch so rupaye Bandhra mein bharna hai"),
-        ("hinglish", "KYC update ke liye QR code scan karne ko bola", "kay why see update ke liye queue are code scan karne ko bola"),
-        ("en", "Yesterday evening at 7 PM near Dadar station my bike slipped", "Yesterday evening at 7 PM near Daddar station my bike slipped"),
-        ("hinglish", "Borivali se Kurla jaate waqt dhai hazaar ka nuksaan hua", "Borivli se Koorla jaate waqt dai hajar ka nuksaan hua"),
+        (
+            "hinglish",
+            "Kal shaam 7 baje Andheri station ke paas bike slip ho gayi",
+            "Kal shaam 7 baja Andery station ke paas bike slip ho gayi",
+        ),
+        (
+            "hinglish",
+            "Mere account se do hazaar rupaye UPI se kat gaye",
+            "Mere account se do hajar rupaye you pi eye se kat gaye",
+        ),
+        (
+            "hinglish",
+            "Pehli EMI paanch sau rupaye Bandra mein bharna hai",
+            "Pehli ee em eye panch so rupaye Bandhra mein bharna hai",
+        ),
+        (
+            "hinglish",
+            "KYC update ke liye QR code scan karne ko bola",
+            "kay why see update ke liye queue are code scan karne ko bola",
+        ),
+        (
+            "en",
+            "Yesterday evening at 7 PM near Dadar station my bike slipped",
+            "Yesterday evening at 7 PM near Daddar station my bike slipped",
+        ),
+        (
+            "hinglish",
+            "Borivali se Kurla jaate waqt dhai hazaar ka nuksaan hua",
+            "Borivli se Koorla jaate waqt dai hajar ka nuksaan hua",
+        ),
     ]
 
     # S4 / Noise-injection ablation (always runnable offline)
@@ -1112,7 +1272,13 @@ async def eval_asr(split: str, speech_provider: SpeechProvider | None, ai_provid
                 _, synth, _ = await synthesize_speech(clean, lang, speech_provider)
                 synthesized_clips.append((lang, clean, synth.audio_bytes, synth.mime_type))
                 t0 = time.perf_counter()
-                tr1 = await transcribe_audio(synth.audio_bytes, synth.mime_type, lang, speech_provider, apply_postprocessing=True)
+                tr1 = await transcribe_audio(
+                    synth.audio_bytes,
+                    synth.mime_type,
+                    lang,
+                    speech_provider,
+                    apply_postprocessing=True,
+                )
                 lats.append((time.perf_counter() - t0) * 1000)
                 s1_w.append(compute_wer(clean, tr1.transcript))
                 s2_w.append(compute_wer(clean, tr1.raw_transcript))
@@ -1187,7 +1353,12 @@ async def eval_asr(split: str, speech_provider: SpeechProvider | None, ai_provid
             "failure_rate": round(s3_fail / max(1, len(synthesized_clips)), 4),
         }
 
-    return {"task": "asr", "split": split, "n_samples": len(utterances), "candidates": candidates_out}
+    return {
+        "task": "asr",
+        "split": split,
+        "n_samples": len(utterances),
+        "candidates": candidates_out,
+    }
 
 
 async def run_tasks(

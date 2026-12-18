@@ -140,7 +140,7 @@ class GeminiProvider(AIProvider):
 
         gen_cfg: dict[str, Any] = {
             "temperature": temperature,
-            "maxOutputTokens": max_tokens,
+            "maxOutputTokens": max(max_tokens, 2048) if json_mode else max_tokens,
         }
         if json_mode:
             gen_cfg["responseMimeType"] = "application/json"
@@ -197,7 +197,11 @@ class GeminiProvider(AIProvider):
                     retryable=True,
                 )
             cand_parts = candidates[0].get("content", {}).get("parts", [])
-            text = "".join(p.get("text", "") for p in cand_parts if isinstance(p, dict))
+            text = "".join(
+                p.get("text", "")
+                for p in cand_parts
+                if isinstance(p, dict) and not p.get("thought")
+            )
             usage_meta = body.get("usageMetadata") or {}
             in_tok = int(usage_meta.get("promptTokenCount", 0))
             out_tok = int(usage_meta.get("candidatesTokenCount", 0))
@@ -232,7 +236,7 @@ class GeminiProvider(AIProvider):
 
         media_hashes = [
             hashlib.sha256(m.data).hexdigest()[:16]
-            for m in ([*(images or []), *( [audio] if audio else [] )])
+            for m in ([*(images or []), *([audio] if audio else [])])
         ]
         cache_key = self._cache.make_key(
             {

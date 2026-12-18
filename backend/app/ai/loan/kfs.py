@@ -44,32 +44,77 @@ def compute_reducing_balance_emi_paise(
     return int(round(emi))
 
 
+def compute_kfs_verification_status(
+    fields: KFSFields,
+    issues: list[KFSValidationIssue],
+) -> str:
+    """Distinguish verified, inconsistent, uncertain (OCR/low-confidence), and incomplete KFS documents."""
+    if any(i.severity == "inconsistent" for i in issues):
+        return "inconsistent"
+    core = (fields.principal_paise, fields.emi_paise, fields.tenure_months)
+    if any(c.value is None for c in core):
+        return "incomplete"
+    if any(i.severity == "uncertain" for i in issues) or any(
+        getattr(fields, k).value is not None and getattr(fields, k).confidence_flag == "low"
+        for k in (
+            "principal_paise",
+            "annual_interest_rate_pct",
+            "apr_pct",
+            "emi_paise",
+            "total_repayment_paise",
+            "total_interest_paise",
+        )
+    ):
+        return "uncertain"
+    return "verified"
+
+
 def validate_kfs_arithmetic(fields: KFSFields) -> list[KFSValidationIssue]:
-    """Deterministic arithmetic cross-validator for KFS monetary & rate fields."""
+    """Deterministic arithmetic cross-validator that distinguishes OCR uncertainty from real financial inconsistency."""
     issues: list[KFSValidationIssue] = []
 
     principal = fields.principal_paise.value
     rate = fields.annual_interest_rate_pct.value
     apr = fields.apr_pct.value
-    n = fields.num_instalments.value or fields.tenure_months.value
+    n_field = (
+        fields.num_instalments if fields.num_instalments.value is not None else fields.tenure_months
+    )
+    n = n_field.value
     emi = fields.emi_paise.value
     total_repay = fields.total_repayment_paise.value
     total_int = fields.total_interest_paise.value
     proc_fee = fields.processing_fee_paise.value or 0
 
+    def _any_low(*efs: ExtractedField) -> bool:
+        return any(ef.confidence_flag == "low" for ef in efs)
+
     # 1. Recompute EMI via reducing-balance formula (tolerance: max(3%, ₹50))
-    if isinstance(principal, int) and isinstance(rate, (int, float)) and isinstance(n, int) and isinstance(emi, int):
+    if (
+        isinstance(principal, int)
+        and isinstance(rate, (int, float))
+        and isinstance(n, int)
+        and isinstance(emi, int)
+    ):
         expected_emi = compute_reducing_balance_emi_paise(principal, float(rate), n)
         tol = max(5000, int(expected_emi * 0.03))
         if abs(emi - expected_emi) > tol:
+            is_ocr_uncertain = _any_low(
+                fields.principal_paise, fields.annual_interest_rate_pct, n_field, fields.emi_paise
+            )
             issues.append(
                 KFSValidationIssue(
-                    code="EMI_FORMULA_MISMATCH",
+                    code="OCR_UNCERTAINTY" if is_ocr_uncertain else "EMI_FORMULA_MISMATCH",
                     field="emi_paise",
+                    severity="uncertain" if is_ocr_uncertain else "inconsistent",
                     message=(
-                        f"Extracted EMI (₹{emi / 100:,.2f}) differs from reducing-balance estimate "
-                        f"(₹{expected_emi / 100:,.2f}) for principal ₹{principal / 100:,.2f}, "
-                        f"{rate}% p.a., {n} months."
+                        f"OCR/extraction uncertainty on EMI (₹{emi / 100:,.2f}) vs reducing-balance estimate "
+                        f"(₹{expected_emi / 100:,.2f}); please confirm the printed number."
+                        if is_ocr_uncertain
+                        else (
+                            f"Extracted EMI (₹{emi / 100:,.2f}) differs from reducing-balance estimate "
+                            f"(₹{expected_emi / 100:,.2f}) for principal ₹{principal / 100:,.2f}, "
+                            f"{rate}% p.a., {n} months."
+                        )
                     ),
                     expected_value=expected_emi,
                     extracted_value=emi,
@@ -83,13 +128,20 @@ def validate_kfs_arithmetic(fields: KFSFields) -> list[KFSValidationIssue]:
         expected_total = emi * n
         tol = max(5000, int(expected_total * 0.015))
         if abs(total_repay - expected_total) > tol:
+            is_ocr_uncertain = _any_low(fields.emi_paise, n_field, fields.total_repayment_paise)
             issues.append(
                 KFSValidationIssue(
-                    code="TOTAL_REPAYMENT_MISMATCH",
+                    code="OCR_UNCERTAINTY" if is_ocr_uncertain else "TOTAL_REPAYMENT_MISMATCH",
                     field="total_repayment_paise",
+                    severity="uncertain" if is_ocr_uncertain else "inconsistent",
                     message=(
-                        f"Extracted total repayment (₹{total_repay / 100:,.2f}) does not match "
-                        f"EMI × {n} (₹{expected_total / 100:,.2f})."
+                        f"OCR/extraction uncertainty on total repayment (₹{total_repay / 100:,.2f}) vs EMI × {n} "
+                        f"(₹{expected_total / 100:,.2f}); please confirm the printed number."
+                        if is_ocr_uncertain
+                        else (
+                            f"Extracted total repayment (₹{total_repay / 100:,.2f}) does not match "
+                            f"EMI × {n} (₹{expected_total / 100:,.2f})."
+                        )
                     ),
                     expected_value=expected_total,
                     extracted_value=total_repay,
@@ -103,13 +155,22 @@ def validate_kfs_arithmetic(fields: KFSFields) -> list[KFSValidationIssue]:
         expected_int = total_repay - principal
         tol = max(5000, int(max(expected_int, 1) * 0.03))
         if abs(total_int - expected_int) > tol:
+            is_ocr_uncertain = _any_low(
+                fields.principal_paise, fields.total_repayment_paise, fields.total_interest_paise
+            )
             issues.append(
                 KFSValidationIssue(
-                    code="TOTAL_INTEREST_MISMATCH",
+                    code="OCR_UNCERTAINTY" if is_ocr_uncertain else "TOTAL_INTEREST_MISMATCH",
                     field="total_interest_paise",
+                    severity="uncertain" if is_ocr_uncertain else "inconsistent",
                     message=(
-                        f"Extracted total interest (₹{total_int / 100:,.2f}) differs from "
-                        f"total repayment minus principal (₹{expected_int / 100:,.2f})."
+                        f"OCR/extraction uncertainty on total interest (₹{total_int / 100:,.2f}) vs "
+                        f"total repayment minus principal (₹{expected_int / 100:,.2f}); please confirm."
+                        if is_ocr_uncertain
+                        else (
+                            f"Extracted total interest (₹{total_int / 100:,.2f}) differs from "
+                            f"total repayment minus principal (₹{expected_int / 100:,.2f})."
+                        )
                     ),
                     expected_value=expected_int,
                     extracted_value=total_int,
@@ -121,13 +182,21 @@ def validate_kfs_arithmetic(fields: KFSFields) -> list[KFSValidationIssue]:
     # 4. APR consistency: when upfront fees > 0, APR must be >= nominal annual interest rate
     if isinstance(rate, (int, float)) and isinstance(apr, (int, float)):
         if isinstance(proc_fee, int) and proc_fee > 0 and float(apr) + 0.05 < float(rate):
+            is_ocr_uncertain = _any_low(
+                fields.annual_interest_rate_pct, fields.apr_pct, fields.processing_fee_paise
+            )
             issues.append(
                 KFSValidationIssue(
-                    code="APR_LOWER_THAN_RATE",
+                    code="OCR_UNCERTAINTY" if is_ocr_uncertain else "APR_LOWER_THAN_RATE",
                     field="apr_pct",
+                    severity="uncertain" if is_ocr_uncertain else "inconsistent",
                     message=(
-                        f"Extracted APR ({apr}%) is lower than nominal interest rate ({rate}%) "
-                        f"despite upfront processing fee ₹{proc_fee / 100:,.2f}."
+                        f"OCR/extraction uncertainty on APR ({apr}%) vs nominal rate ({rate}%); please confirm."
+                        if is_ocr_uncertain
+                        else (
+                            f"Extracted APR ({apr}%) is lower than nominal interest rate ({rate}%) "
+                            f"despite upfront processing fee ₹{proc_fee / 100:,.2f}."
+                        )
                     ),
                     expected_value=rate,
                     extracted_value=apr,
@@ -150,66 +219,146 @@ def _find_missing_kfs_fields(fields: KFSFields) -> list[str]:
 
 # Label regexes for K1 deterministic KFS extraction (en / hi / mr + RBI Annex-A table rows)
 _KFS_PATTERNS: list[tuple[str, str, list[str]]] = [
-    ("lender_name", "str", [
-        r"(?i)(?:name\s+of\s+(?:the\s+)?(?:lender|regulated\s+entity|re)|lender(?:\s*name)?|regulated\s+entity|re\s+name|bank\s*/\s*nbfc|ऋणदाता|कर्जदाता)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("loan_type", "str", [
-        r"(?i)(?:loan\s*type|product\s*name|type\s+of\s+loan|facility\s+type|ऋण\s*प्रकार|कर्ज\s*प्रकार)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("principal_paise", "money", [
-        r"(?i)(?:sanctioned\s+loan\s+amount|loan\s*amount(?:\s*\(in\s*rupees\))?|principal(?:\s*amount)?|sanctioned\s*amount|amount\s+financed|मूलधन|कर्ज\s*रक्कम)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("annual_interest_rate_pct", "pct", [
-        r"(?i)(?:annual\s+interest\s+rate|rate\s+of\s+interest(?:\s*\([^)]*\))?|interest\s*rate(?:\s*\([^)]*\))?|roi\s*\(?p\.?a\.?\)?|ब्याज\s*दर|व्याजदर)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("apr_pct", "pct", [
-        r"(?i)(?:annual\s+percentage\s+rate(?:\s*\(apr\))?|apr(?:\s*\([^)]*\))?|effective\s+annualised\s+rate|वार्षिक\s+प्रतिशत\s+दर|एपीआर)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("tenure_months", "int", [
-        r"(?i)(?:loan\s*tenure(?:\s*\([^)]*\))?|tenure(?:\s*\([^)]*\))?|loan\s+term|duration|अवधि|कालावधी)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("num_instalments", "int", [
-        r"(?i)(?:number\s+of\s+instal?ments|no\.?\s*of\s*(?:emis?|instal?ments)|total\s+instal?ments|instal?ments|किस्तों\s+की\s+संख्या|हप्त्यांची\s+संख्या)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("emi_paise", "money", [
-        r"(?i)(?:equated\s+monthly\s+instal?ment(?:\s*\(emi\))?|monthly\s*(?:emi|instal?ment)|emi(?:\s*amount)?|instal?ment\s*amount|मासिक\s*किस्त|मासिक\s*हप्ता)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("first_due_date", "str", [
-        r"(?i)(?:first\s*(?:emi|due|instal?ment)\s*date|commencement\s*date|start\s+date\s+of\s+emi|पहली\s*किस्त\s*तिथि|पहिला\s*हप्ता\s*दिनांक)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("due_date_pattern", "str", [
-        r"(?i)(?:due\s*date\s*pattern|repayment\s*schedule|repayment\s*frequency|emi\s+due\s+day|भुगतान\s*चक्र)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("total_interest_paise", "money", [
-        r"(?i)(?:total\s*interest(?:\s*charge|\s*payable)?(?:\s*during\s+the\s+entire\s+tenor)?|कुल\s*ब्याज|एकूण\s*व्याज)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("total_repayment_paise", "money", [
-        r"(?i)(?:total\s*(?:amount\s*to\s*be\s*paid|repayment|payable)(?:\s*by\s+the\s+borrower)?|कुल\s*भुगतान|एकूण\s*परतफेड)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("processing_fee_paise", "money", [
-        r"(?i)(?:processing\s*(?:fee|charges?)|upfront\s+processing\s+fee|प्रोसेसिंग\s*फीस|प्रक्रिया\s*शुल्क)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("insurance_other_charges_paise", "money", [
-        r"(?i)(?:insurance(?:\s*/\s*other)?\s*charges|other\s*upfront\s*charges|credit\s+shield\s*/\s*insurance|बीमा\s*शुल्क|विमा\s*शुल्क)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("penal_late_fee", "str", [
-        r"(?i)(?:penal\s*(?:charges?|interest)|late\s*(?:payment\s*)?(?:fee|charges?)|overdue\s+charges?|विलंब\s*शुल्क|दंड\s*व्याज)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("bounce_charge_paise", "money", [
-        r"(?i)(?:(?:cheque\s*/\s*nach\s*/\s*e-?mandate\s*)?bounce\s*charges?|dishonour\s*charges?|बाउंस\s*चार्ज|बाऊन्स\s*शुल्क)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("foreclosure_prepayment_terms", "str", [
-        r"(?i)(?:foreclosure(?:\s*charges|\s*terms)?|prepayment(?:\s*terms|\s*charges)?|part[\s-]?payment|प्रीपेमेंट|पूर्वभुगतान)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("cooling_off_period", "str", [
-        r"(?i)(?:cooling[\s-]?off(?:\s*/\s*look[\s-]?up)?\s*period|look[\s-]?up\s+period|कूलिंग[\s-]?ऑफ)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("grievance_nodal_contact", "str", [
-        r"(?i)(?:grievance(?:\s*redressal)?(?:\s*officer)?|nodal\s*officer|शिकायत\s*अधिकारी|तक्रार\s*निवारण)\s*[:\-–|]\s*(.+)",
-    ]),
-    ("recovery_agent_clause", "str", [
-        r"(?i)(?:recovery\s*agent|collection\s*agent|lsp\s*/\s*recovery|रिकवरी\s*एजेंट|वसुली\s*एजंट)\s*[:\-–|]\s*(.+)",
-    ]),
+    (
+        "lender_name",
+        "str",
+        [
+            r"(?i)(?:name\s+of\s+(?:the\s+)?(?:lender|regulated\s+entity|re)|lender(?:\s*name)?|regulated\s+entity|re\s+name|bank\s*/\s*nbfc|ऋणदाता|कर्जदाता)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "loan_type",
+        "str",
+        [
+            r"(?i)(?:loan\s*type|product\s*name|type\s+of\s+loan|facility\s+type|ऋण\s*प्रकार|कर्ज\s*प्रकार)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "principal_paise",
+        "money",
+        [
+            r"(?i)(?:sanctioned\s+loan\s+amount|loan\s*amount(?:\s*\(in\s*rupees\))?|principal(?:\s*amount)?|sanctioned\s*amount|amount\s+financed|मूलधन|कर्ज\s*रक्कम)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "annual_interest_rate_pct",
+        "pct",
+        [
+            r"(?i)(?:annual\s+interest\s+rate|rate\s+of\s+interest(?:\s*\([^)]*\))?|interest\s*rate(?:\s*\([^)]*\))?|roi\s*\(?p\.?a\.?\)?|ब्याज\s*दर|व्याजदर)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "apr_pct",
+        "pct",
+        [
+            r"(?i)(?:annual\s+percentage\s+rate(?:\s*\(apr\))?|apr(?:\s*\([^)]*\))?|effective\s+annualised\s+rate|वार्षिक\s+प्रतिशत\s+दर|एपीआर)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "tenure_months",
+        "int",
+        [
+            r"(?i)(?:loan\s*tenure(?:\s*\([^)]*\))?|tenure(?:\s*\([^)]*\))?|loan\s+term|duration|अवधि|कालावधी)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "num_instalments",
+        "int",
+        [
+            r"(?i)(?:number\s+of\s+instal?ments|no\.?\s*of\s*(?:emis?|instal?ments)|total\s+instal?ments|instal?ments|किस्तों\s+की\s+संख्या|हप्त्यांची\s+संख्या)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "emi_paise",
+        "money",
+        [
+            r"(?i)^(?!.*(?:penal|overdue|bounce|cheque|late\s*fee))(?:[\d.]+\s+)?(?:equated\s+monthly\s+instal?ment(?:\s*\(emi\))?|monthly\s*(?:emi|instal?ment)|emi(?:\s*amount)?|instal?ment\s*amount|मासिक\s*किस्त|मासिक\s*हप्ता)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "first_due_date",
+        "str",
+        [
+            r"(?i)(?:first\s*(?:emi|due|instal?ment)\s*date|commencement\s*date|start\s+date\s+of\s+emi|पहली\s*किस्त\s*तिथि|पहिला\s*हप्ता\s*दिनांक)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "due_date_pattern",
+        "str",
+        [
+            r"(?i)(?:due\s*date\s*pattern|repayment\s*schedule|repayment\s*frequency|emi\s+due\s+day|भुगतान\s*चक्र)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "total_interest_paise",
+        "money",
+        [
+            r"(?i)(?:total\s*interest(?:\s*charge|\s*payable)?(?:\s*during\s+the\s+entire\s+tenor)?|कुल\s*ब्याज|एकूण\s*व्याज)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "total_repayment_paise",
+        "money",
+        [
+            r"(?i)(?:total\s*(?:amount\s*to\s*be\s*paid|repayment|payable)(?:\s*by\s+the\s+borrower)?|कुल\s*भुगतान|एकूण\s*परतफेड)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "processing_fee_paise",
+        "money",
+        [
+            r"(?i)(?:processing\s*(?:fee|charges?)|upfront\s+processing\s+fee|प्रोसेसिंग\s*फीस|प्रक्रिया\s*शुल्क)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "insurance_other_charges_paise",
+        "money",
+        [
+            r"(?i)(?:insurance(?:\s*/\s*other)?\s*charges|other\s*upfront\s*charges|credit\s+shield\s*/\s*insurance|बीमा\s*शुल्क|विमा\s*शुल्क)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "penal_late_fee",
+        "str",
+        [
+            r"(?i)(?:penal\s*(?:charges?|interest)|late\s*(?:payment\s*)?(?:fee|charges?)|overdue\s+charges?|विलंब\s*शुल्क|दंड\s*व्याज)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "bounce_charge_paise",
+        "money",
+        [
+            r"(?i)(?:(?:cheque\s*/\s*nach\s*/\s*e-?mandate\s*)?bounce\s*charges?|dishonour\s*charges?|बाउंस\s*चार्ज|बाऊन्स\s*शुल्क)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "foreclosure_prepayment_terms",
+        "str",
+        [
+            r"(?i)(?:foreclosure(?:\s*charges|\s*terms)?|prepayment(?:\s*terms|\s*charges)?|part[\s-]?payment|प्रीपेमेंट|पूर्वभुगतान)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "cooling_off_period",
+        "str",
+        [
+            r"(?i)(?:cooling[\s-]?off(?:\s*/\s*look[\s-]?up)?\s*period|look[\s-]?up\s+period|कूलिंग[\s-]?ऑफ)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "grievance_nodal_contact",
+        "str",
+        [
+            r"(?i)(?:grievance(?:\s*redressal)?(?:\s*officer)?|nodal\s*officer|शिकायत\s*अधिकारी|तक्रार\s*निवारण)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
+    (
+        "recovery_agent_clause",
+        "str",
+        [
+            r"(?i)(?:recovery\s*agent|collection\s*agent|lsp\s*/\s*recovery|रिकवरी\s*एजेंट|वसुली\s*एजंट)(?:\s*[:\-–|]\s*|\s+)(.+)",
+        ],
+    ),
 ]
 
 
@@ -245,7 +394,9 @@ def _coerce_k1_value(kind: str, raw_val: str) -> Any:
     return None
 
 
-def extract_kfs_k1_rules(text: str, *, source: str = "document") -> tuple[KFSFields, list[str], list[KFSValidationIssue]]:
+def extract_kfs_k1_rules(
+    text: str, *, source: str = "document"
+) -> tuple[KFSFields, list[str], list[KFSValidationIssue]]:
     """K1: Deterministic regex/layout rules (single-line + multi-line RBI table) + arithmetic validator."""
     fields = KFSFields()
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
@@ -264,7 +415,7 @@ def extract_kfs_k1_rules(text: str, *, source: str = "document") -> tuple[KFSFie
             # Multi-line table layout support: label ends the line, value is on the next line
             if matched_val is None and idx + 1 < len(lines):
                 for pat in patterns:
-                    label_only_pat = pat.replace(r"\s*[:\-–|]\s*(.+)", r"\s*[:\-–|]?\s*$")
+                    label_only_pat = pat.replace(r"(?:\s*[:\-–|]\s*|\s+)(.+)", r"\s*[:\-–|]?\s*$")
                     if re.search(label_only_pat, ln):
                         nxt = lines[idx + 1]
                         cand_val = _coerce_k1_value(kind, nxt)
@@ -370,13 +521,30 @@ def _llm_output_to_kfs_fields(
     _set("emi_paise", out.emi_rupees, out.emi_evidence, is_money=True)
     _set("first_due_date", out.first_due_date, out.first_due_date_evidence)
     _set("due_date_pattern", out.due_date_pattern, out.due_date_pattern)
-    _set("total_interest_paise", out.total_interest_rupees, out.total_interest_evidence, is_money=True)
-    _set("total_repayment_paise", out.total_repayment_rupees, out.total_repayment_evidence, is_money=True)
-    _set("processing_fee_paise", out.processing_fee_rupees, out.processing_fee_evidence, is_money=True)
+    _set(
+        "total_interest_paise",
+        out.total_interest_rupees,
+        out.total_interest_evidence,
+        is_money=True,
+    )
+    _set(
+        "total_repayment_paise",
+        out.total_repayment_rupees,
+        out.total_repayment_evidence,
+        is_money=True,
+    )
+    _set(
+        "processing_fee_paise",
+        out.processing_fee_rupees,
+        out.processing_fee_evidence,
+        is_money=True,
+    )
     _set(
         "insurance_other_charges_paise",
         out.insurance_other_charges_rupees,
-        str(out.insurance_other_charges_rupees) if out.insurance_other_charges_rupees is not None else None,
+        str(out.insurance_other_charges_rupees)
+        if out.insurance_other_charges_rupees is not None
+        else None,
         is_money=True,
     )
     _set("penal_late_fee", out.penal_late_fee, out.penal_late_fee)
@@ -386,7 +554,11 @@ def _llm_output_to_kfs_fields(
         str(out.bounce_charge_rupees) if out.bounce_charge_rupees is not None else None,
         is_money=True,
     )
-    _set("foreclosure_prepayment_terms", out.foreclosure_prepayment_terms, out.foreclosure_prepayment_terms)
+    _set(
+        "foreclosure_prepayment_terms",
+        out.foreclosure_prepayment_terms,
+        out.foreclosure_prepayment_terms,
+    )
     _set("cooling_off_period", out.cooling_off_period, out.cooling_off_period)
     _set("grievance_nodal_contact", out.grievance_nodal_contact, out.grievance_nodal_contact)
     _set("recovery_agent_clause", out.recovery_agent_clause, out.recovery_agent_clause)
@@ -463,7 +635,9 @@ def _preprocess_image_for_ocr(img: Image.Image) -> Image.Image:
     img = ImageOps.exif_transpose(img).convert("RGB")
     if img.width < 1200:
         scale = 1200 / max(1, img.width)
-        img = img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
+        img = img.resize(
+            (int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS
+        )
     return ImageOps.autocontrast(ImageOps.grayscale(img))
 
 

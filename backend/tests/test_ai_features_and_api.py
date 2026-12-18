@@ -127,7 +127,11 @@ def test_loan_kfs_extract_explain_and_teachback(client) -> None:
 
     generic_v = client.post(
         "/api/v1/ai/verify/question",
-        json={"module": "fraud", "context": {"scam_type": "QR_COLLECT_REQUEST"}, "language": "hinglish"},
+        json={
+            "module": "fraud",
+            "context": {"scam_type": "QR_COLLECT_REQUEST"},
+            "language": "hinglish",
+        },
     )
     assert generic_v.status_code == 200
     assert "question_text" in generic_v.json()
@@ -167,7 +171,10 @@ def test_insurance_intake_stateless_multiturn_and_cap(client) -> None:
     assert form1["location"]["value"] is not None
     assert form1["incident_date"]["needs_confirmation"] is True
     assert form1["hospital_treatment_mentioned"]["value"] is None
-    assert "hospital_treatment_mentioned" in b1["missing_required"] or "hospital_treatment_mentioned" in b1["missing_optional"]
+    assert (
+        "hospital_treatment_mentioned" in b1["missing_required"]
+        or "hospital_treatment_mentioned" in b1["missing_optional"]
+    )
 
     # Stateless idempotency: identical call produces identical extraction
     t1_repeat = client.post(
@@ -243,7 +250,9 @@ def test_fraud_analyze_screenshot_emergency_complaint_and_quiz(client) -> None:
     img = Image.new("RGB", (600, 160), color=(255, 255, 255))
     draw = ImageDraw.Draw(img)
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
-    draw.text((20, 50), "URGENT: Scan this QR code to receive Rs 5000 bonus!", fill=(0, 0, 0), font=font)
+    draw.text(
+        (20, 50), "URGENT: Scan this QR code to receive Rs 5000 bonus!", fill=(0, 0, 0), font=font
+    )
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     ss = client.post(

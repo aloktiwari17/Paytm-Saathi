@@ -93,8 +93,14 @@ def generate_teachback_questions(
     return q_text, items
 
 
-def _gentle_feedback(status: str, field: str, expected: int | str, lang: str) -> tuple[str, str | None]:
-    exp_str = f"₹{expected // 100:,}" if (isinstance(expected, int) and field.endswith("_paise")) else str(expected)
+def _gentle_feedback(
+    status: str, field: str, expected: int | str, lang: str
+) -> tuple[str, str | None]:
+    exp_str = (
+        f"₹{expected // 100:,}"
+        if (isinstance(expected, int) and field.endswith("_paise"))
+        else str(expected)
+    )
     if status == "correct":
         fb = get_localized_string(
             {
@@ -165,7 +171,9 @@ def grade_teachback_t1_deterministic(
             status: Literal["correct", "incorrect", "unclear"] = "unclear"
         elif item.field.endswith("_paise") and isinstance(item.expected_value, int):
             expected_paise = item.expected_value
-            tol = max(100, int(expected_paise * 0.005))  # tight 0.5% tolerance so digit transposition fails
+            tol = max(
+                100, int(expected_paise * 0.005)
+            )  # tight 0.5% tolerance so digit transposition fails
             if not extracted_amounts:
                 status = "unclear"
             elif any(abs(a - expected_paise) <= tol for a in extracted_amounts):
@@ -185,7 +193,9 @@ def grade_teachback_t1_deterministic(
             else:
                 status = "incorrect"
         else:
-            status = "correct" if str(item.expected_value).lower() in stripped.lower() else "unclear"
+            status = (
+                "correct" if str(item.expected_value).lower() in stripped.lower() else "unclear"
+            )
 
         fb, hint = _gentle_feedback(status, item.field, item.expected_value, lang)
         results.append(
@@ -264,7 +274,9 @@ async def grade_teachback_t3_hybrid(
     now_ist: datetime | None = None,
 ) -> list[TeachBackGradeItem]:
     """T3: Deterministic first (T1); invoke LLM only for items marked 'unclear'."""
-    t1_results = grade_teachback_t1_deterministic(user_answer, expected_items, language, now_ist=now_ist)
+    t1_results = grade_teachback_t1_deterministic(
+        user_answer, expected_items, language, now_ist=now_ist
+    )
     unclear_items = [
         item
         for item, res in zip(expected_items, t1_results, strict=True)

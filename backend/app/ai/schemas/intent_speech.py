@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.ai.schemas.common import ResponseMeta
 
@@ -18,6 +18,8 @@ class IntentLabel(StrEnum):
 
 
 class IntentRouteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     utterance: str = Field(..., min_length=1, max_length=2000)
     language: str = "auto"
 
@@ -41,6 +43,8 @@ class SpeechTranscribeResponse(BaseModel):
 
 
 class SpeechSynthesizeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     text: str = Field(..., min_length=1, max_length=2400)
     language: str = "hinglish"
 

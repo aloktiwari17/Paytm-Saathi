@@ -44,7 +44,9 @@ def compute_twin_impact_deterministic(
     total_impact = fraud_loss_paise + downtime_loss
     projected_cash = cash_before_emi_paise + savings_buffer_paise - total_impact
     shortfall = max(0, upcoming_emi_paise - projected_cash)
-    days_lost = round(total_impact / avg_daily_earnings_paise, 2) if avg_daily_earnings_paise > 0 else 0.0
+    days_lost = (
+        round(total_impact / avg_daily_earnings_paise, 2) if avg_daily_earnings_paise > 0 else 0.0
+    )
     return {
         "avg_daily_earnings_paise": avg_daily_earnings_paise,
         "cash_before_emi_paise": cash_before_emi_paise,

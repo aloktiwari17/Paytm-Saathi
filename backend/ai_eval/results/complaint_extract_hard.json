@@ -1,0 +1,45 @@
+{
+  "task": "complaint_extract",
+  "split": "hard",
+  "n_samples": 60,
+  "candidates": {
+    "C1": {
+      "status": "RUN",
+      "n_samples": 60,
+      "headline_name": "field_f1",
+      "headline_metric": 0.9736,
+      "ci_95": [
+        0.9602,
+        0.9852
+      ],
+      "hallucination_rate": 0.0,
+      "missing_field_recall": 1.0,
+      "avg_turns": 1.2,
+      "latency_p50_ms": 0.28,
+      "latency_p95_ms": 0.52,
+      "by_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 0.9537,
+        "mr": 0.9556,
+        "romanized_mr": 0.9556
+      }
+    },
+    "C2": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "C3": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

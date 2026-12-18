@@ -1,0 +1,31 @@
+{
+  "content": {
+    "helpline": "1930",
+    "portal": "https://cybercrime.gov.in",
+    "title": "Turant Kadam Uthayein: Fraud ya Bina Ijazat Paise Katne ka Khatra",
+    "urgent_steps": [
+      "Turant National Cybercrime Helpline 1930 par call karein taaki paise freeze karwaye ja sakein.",
+      "https://cybercrime.gov.in par tarikh, samay, rashi aur transaction reference ke saath complaint darj karein.",
+      "Apne bank ya UPI app ke sirf official number (jo card ke peeche ya official app ke andar diya ho) par call karke card/UPI block karwayein.",
+      "Agar AnyDesk, QuickSupport ya TeamViewer jaisa koi screen-sharing app install kiya hai, toh turant uninstall karein aur internet band karein.",
+      "Saare saboot sambhal kar rakhein: SMS, WhatsApp screenshots, call history aur transaction ID."
+    ],
+    "safety_reminders": [
+      "OTP, UPI PIN, CVV ya password kisi ko bhi mat batayein — chahe koi bank ya police ka naam kyun na le.",
+      "Google search se anjaan customer care number par call mat karein."
+    ],
+    "language": "hinglish"
+  },
+  "triggers_version": "1.0",
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "rules_offline",
+    "degraded": false,
+    "latency_ms": 0.11,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "ffdec06bb1d0"
+  }
+}

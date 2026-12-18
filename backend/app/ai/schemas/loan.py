@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.ai.schemas.common import ExtractedField, ResponseMeta
 
@@ -34,11 +34,14 @@ class KFSValidationIssue(BaseModel):
     code: str
     field: str
     message: str
+    severity: Literal["inconsistent", "uncertain"] = "inconsistent"
     expected_value: int | float | str | None = None
     extracted_value: int | float | str | None = None
 
 
 class KFSExtractRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     text: str | None = None
     language: str = "auto"
 
@@ -47,6 +50,7 @@ class KFSExtractResponse(BaseModel):
     fields: KFSFields
     missing_fields: list[str] = Field(default_factory=list)
     validation_issues: list[KFSValidationIssue] = Field(default_factory=list)
+    verification_status: Literal["verified", "inconsistent", "uncertain", "incomplete"] = "verified"
     arithmetic_verified: bool = True
     is_simulated: bool = True
     meta: ResponseMeta
@@ -58,6 +62,8 @@ class GlossaryItem(BaseModel):
 
 
 class LoanExplainRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     verified_facts: dict[str, int | float | str | None]
     language: str = "hinglish"
 
@@ -94,6 +100,8 @@ class WhatIfScenarioResult(BaseModel):
 
 
 class LoanWhatIfRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     utterance: str = Field(..., min_length=1, max_length=1500)
     language: str = "auto"
     avg_daily_earnings_paise: int | None = None
@@ -105,6 +113,7 @@ class LoanWhatIfRequest(BaseModel):
 class LoanWhatIfResponse(BaseModel):
     scenarios: list[WhatIfParams] = Field(default_factory=list)
     results: list[WhatIfScenarioResult] = Field(default_factory=list)
+    combined_result: WhatIfScenarioResult | None = None
     explanation: str
     numbers_verified: bool = True
     needs_clarification: bool = False
@@ -121,6 +130,8 @@ class TeachBackQuestionItem(BaseModel):
 
 
 class TeachBackQuestionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     verified_facts: dict[str, int | float | str | None]
     language: str = "hinglish"
 
@@ -141,6 +152,8 @@ class TeachBackGradeItem(BaseModel):
 
 
 class TeachBackGradeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     user_answer: str = Field(..., max_length=1500)
     expected_items: list[TeachBackQuestionItem]
     language: str = "hinglish"
@@ -155,6 +168,8 @@ class TeachBackGradeResponse(BaseModel):
 
 
 class GenericVerifyQuestionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     module: Literal["loan", "insurance", "fraud"]
     context: dict[str, object] = Field(default_factory=dict)
     language: str = "hinglish"

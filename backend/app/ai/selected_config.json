@@ -1,66 +1,78 @@
 {
-  "schema_version": "1.0",
-  "benchmark_summary_hash": "3db1e77765cdc212",
+  "schema_version": "2.0",
+  "benchmark_summary_hash": "f68a32f0f28d50ed",
   "tasks": {
     "asr": {
       "preferred_when_live": "S1",
       "fallback": "S1",
-      "selected_reason": "1_minus_wer=0.8278 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `S1` verified (hard_set 1_minus_wer=0.9807 CI=[0.9654, 0.9916] p95=0.07ms (all gates passed)); live candidate `S1` NOT_RUN (no live API key/quota in environment)"
     },
     "intent": {
-      "preferred_when_live": "llm",
-      "fallback": "rules",
-      "selected_reason": "macro_f1=1.0 (all gates passed)"
+      "preferred_when_live": "hybrid_rules_llm",
+      "fallback": "tfidf_svd_lr",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `tfidf_svd_lr` verified (hard_set macro_f1=0.8668 CI=[0.803, 0.9215] p95=1.93ms (all gates passed)); live candidate `hybrid_rules_llm` NOT_RUN (no live API key/quota in environment)"
     },
     "kfs": {
       "preferred_when_live": "K3",
       "fallback": "K1",
-      "selected_reason": "field_accuracy=1.0 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `K1` verified (hard_set field_f1=1.0 CI=[1.0, 1.0] p95=0.73ms (all gates passed)); live candidate `K3` NOT_RUN (no live API key/quota in environment)"
     },
     "explain": {
       "preferred_when_live": "E2",
       "fallback": "E1",
-      "selected_reason": "numeric_faithfulness=1.0 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `E1` verified (hard_set numeric_faithfulness=1.0 CI=[1.0, 1.0] p95=0.04ms (all gates passed)); live candidate `E2` NOT_RUN (no live API key/quota in environment)"
     },
     "whatif": {
       "preferred_when_live": "W3",
       "fallback": "W1",
-      "selected_reason": "exact_param_accuracy=1.0 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `W1` verified (hard_set scenario_delta_accuracy=0.9625 CI=[0.9125, 1.0] p95=0.08ms (all gates passed)); live candidate `W3` NOT_RUN (no live API key/quota in environment)"
     },
     "teachback": {
       "preferred_when_live": "T3",
       "fallback": "T1",
-      "selected_reason": "grading_accuracy=1.0 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `T1` verified (hard_set macro_f1=1.0 CI=[1.0, 1.0] p95=0.09ms (all gates passed)); live candidate `T3` NOT_RUN (no live API key/quota in environment)"
     },
     "insurance": {
       "preferred_when_live": "I4",
       "fallback": "I1",
-      "selected_reason": "field_f1=0.9861 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `I1` verified (hard_set field_f1=0.818 CI=[0.782, 0.8553] p95=0.25ms (all gates passed)); live candidate `I4` NOT_RUN (no live API key/quota in environment)"
     },
     "fraud_text": {
       "preferred_when_live": "F6",
-      "fallback": "F1",
-      "selected_reason": "tier_macro_f1=1.0 (all gates passed)"
+      "fallback": "F_ENSEMBLE",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `F_ENSEMBLE` verified (hard_set macro_f1=0.8695 CI=[0.8087, 0.9169] p95=5.95ms (all gates passed)); live candidate `F6` NOT_RUN (no live API key/quota in environment)"
     },
     "fraud_screenshot": {
       "preferred_when_live": "X3",
       "fallback": "X1",
-      "selected_reason": "span_f1=0.8214 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `X1` verified (hard_set macro_f1=0.9499 CI=[0.8806, 1.0] p95=691.42ms (all gates passed)); live candidate `X3` NOT_RUN (no live API key/quota in environment)"
     },
     "complaint_extract": {
-      "preferred_when_live": "C1",
+      "preferred_when_live": "C3",
       "fallback": "C1",
-      "selected_reason": "field_f1=0.9677 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `C1` verified (hard_set field_f1=0.9736 CI=[0.9602, 0.9852] p95=0.52ms (all gates passed)); live candidate `C3` NOT_RUN (no live API key/quota in environment)"
     },
     "complaint_draft": {
       "preferred_when_live": "D2",
       "fallback": "D1",
-      "selected_reason": "faithfulness=1.0 (all gates passed)"
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `D1` verified (hard_set faithfulness=1.0 CI=[1.0, 1.0] p95=0.36ms (all gates passed)); live candidate `D2` NOT_RUN (no live API key/quota in environment)"
     },
     "emergency": {
       "preferred_when_live": "rules_offline",
       "fallback": "rules_offline",
-      "selected_reason": "emergency_recall=0.9861 (all gates passed)"
+      "benchmarked": true,
+      "selected_reason": "Live & offline verified: hard_set emergency_recall=1.0 CI=[1.0, 1.0] p95=0.11ms (all gates passed)"
     }
   }
 }

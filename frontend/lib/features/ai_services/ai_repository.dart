@@ -5,6 +5,9 @@ import 'package:saathi/features/ai_services/models/ai_models.dart';
 import 'package:saathi/features/ai_services/offline_emergency_service.dart';
 
 /// Typed repository for all `/api/v1/ai/...` endpoints plus offline emergency support.
+///
+/// Every JSON request body strictly matches the backend Pydantic schemas (`extra="forbid"`),
+/// and optional approach overrides are passed via the `X-Saathi-Approach` HTTP header.
 class AiRepository {
   final AiApiClient _client;
   final OfflineEmergencyService _offlineEmergency;
@@ -15,20 +18,26 @@ class AiRepository {
   })  : _client = client ?? AiApiClient(),
         _offlineEmergency = offlineEmergency ?? OfflineEmergencyService();
 
+  Map<String, dynamic>? _approachHeaders(String? approach) =>
+      approach != null ? {'X-Saathi-Approach': approach} : null;
+
   Future<Map<String, dynamic>> getCapabilities() {
     return _client.getJson('/ai/capabilities');
   }
 
   Future<IntentRouteResult> routeIntent({
-    required String text,
+    required String utterance,
     String language = 'auto',
     String? approach,
   }) async {
-    final json = await _client.postJson('/ai/intent/route', body: {
-      'text': text,
-      'language': language,
-      if (approach != null) 'approach': approach,
-    });
+    final json = await _client.postJson(
+      '/ai/intent/route',
+      body: {
+        'utterance': utterance,
+        'language': language,
+      },
+      headers: _approachHeaders(approach),
+    );
     return IntentRouteResult.fromJson(json);
   }
 
@@ -36,6 +45,7 @@ class AiRepository {
     required Uint8List audioBytes,
     required String filename,
     String languageHint = 'auto',
+    String? approach,
   }) async {
     final json = await _client.postMultipart(
       '/ai/speech/transcribe',
@@ -43,6 +53,7 @@ class AiRepository {
       bytes: audioBytes,
       filename: filename,
       fields: {'language_hint': languageHint},
+      headers: _approachHeaders(approach),
     );
     return SpeechTranscriptResult.fromJson(json);
   }
@@ -62,73 +73,94 @@ class AiRepository {
     String language = 'hinglish',
     String? approach,
   }) {
-    return _client.postJson('/ai/loan/kfs/extract', body: {
-      'text': text,
-      'language': language,
-      if (approach != null) 'approach': approach,
-    });
+    return _client.postJson(
+      '/ai/loan/kfs/extract',
+      body: {
+        'text': text,
+        'language': language,
+      },
+      headers: _approachHeaders(approach),
+    );
   }
 
   Future<Map<String, dynamic>> explainLoan({
-    required Map<String, dynamic> kfsFields,
-    String? question,
+    required Map<String, dynamic> verifiedFacts,
     String language = 'hinglish',
+    String? approach,
   }) {
-    return _client.postJson('/ai/loan/explain', body: {
-      'kfs_fields': kfsFields,
-      if (question != null) 'question': question,
-      'language': language,
-    });
+    return _client.postJson(
+      '/ai/loan/explain',
+      body: {
+        'verified_facts': verifiedFacts,
+        'language': language,
+      },
+      headers: _approachHeaders(approach),
+    );
   }
 
   Future<LoanWhatIfResult> simulateLoanWhatIf({
-    required String query,
+    required String utterance,
     String language = 'hinglish',
-    String? userId,
-    Map<String, dynamic>? overrides,
+    int? avgDailyEarningsPaise,
+    int? weeklyEarningsPaise,
+    int? upcomingEmiPaise,
+    int? cashBeforeEmiPaise,
+    String? approach,
   }) async {
-    final json = await _client.postJson('/ai/loan/whatif', body: {
-      'query': query,
-      'language': language,
-      if (userId != null) 'user_id': userId,
-      if (overrides != null) 'overrides': overrides,
-    });
+    final json = await _client.postJson(
+      '/ai/loan/whatif',
+      body: {
+        'utterance': utterance,
+        'language': language,
+        if (avgDailyEarningsPaise != null)
+          'avg_daily_earnings_paise': avgDailyEarningsPaise,
+        if (weeklyEarningsPaise != null)
+          'weekly_earnings_paise': weeklyEarningsPaise,
+        if (upcomingEmiPaise != null) 'upcoming_emi_paise': upcomingEmiPaise,
+        if (cashBeforeEmiPaise != null)
+          'cash_before_emi_paise': cashBeforeEmiPaise,
+      },
+      headers: _approachHeaders(approach),
+    );
     return LoanWhatIfResult.fromJson(json);
   }
 
   Future<Map<String, dynamic>> getTeachbackQuestion({
-    required Map<String, dynamic> kfsFields,
+    required Map<String, dynamic> verifiedFacts,
     String language = 'hinglish',
   }) {
     return _client.postJson('/ai/loan/teachback/question', body: {
-      'kfs_fields': kfsFields,
+      'verified_facts': verifiedFacts,
       'language': language,
     });
   }
 
   Future<TeachbackResult> gradeLoanTeachback({
-    required String questionId,
     required String userAnswer,
+    required List<Map<String, dynamic>> expectedItems,
     String language = 'hinglish',
+    String? approach,
   }) async {
-    final json = await _client.postJson('/ai/loan/teachback/grade', body: {
-      'question_id': questionId,
-      'user_answer': userAnswer,
-      'language': language,
-    });
+    final json = await _client.postJson(
+      '/ai/loan/teachback/grade',
+      body: {
+        'user_answer': userAnswer,
+        'expected_items': expectedItems,
+        'language': language,
+      },
+      headers: _approachHeaders(approach),
+    );
     return TeachbackResult.fromJson(json);
   }
 
   Future<Map<String, dynamic>> verifyComprehension({
-    required String topic,
-    required String question,
-    required String userAnswer,
+    required String module,
+    required Map<String, dynamic> context,
     String language = 'hinglish',
   }) {
     return _client.postJson('/ai/verify/question', body: {
-      'topic': topic,
-      'question': question,
-      'user_answer': userAnswer,
+      'module': module,
+      'context': context,
       'language': language,
     });
   }
@@ -136,36 +168,43 @@ class AiRepository {
   Future<InsuranceIntakeResult> runInsuranceIntake({
     required String utterance,
     String language = 'hinglish',
-    Map<String, dynamic>? priorState,
-    int turnCount = 1,
+    Map<String, dynamic>? currentForm,
+    int turnIndex = 0,
+    String source = 'typed',
+    String? referenceNowIst,
     String? approach,
   }) async {
-    final json = await _client.postJson('/ai/insurance/intake', body: {
-      'utterance': utterance,
-      'language': language,
-      if (priorState != null) 'prior_state': priorState,
-      'turn_count': turnCount,
-      if (approach != null) 'approach': approach,
-    });
+    final json = await _client.postJson(
+      '/ai/insurance/intake',
+      body: {
+        'utterance': utterance,
+        'language': language,
+        if (currentForm != null) 'current_form': currentForm,
+        'turn_index': turnIndex,
+        'source': source,
+        if (referenceNowIst != null) 'reference_now_ist': referenceNowIst,
+      },
+      headers: _approachHeaders(approach),
+    );
     return InsuranceIntakeResult.fromJson(json);
   }
 
   Future<Map<String, dynamic>> getInsuranceChecklist({
-    required Map<String, dynamic> claimFields,
+    required Map<String, dynamic> form,
     String language = 'hinglish',
   }) {
     return _client.postJson('/ai/insurance/checklist', body: {
-      'claim_fields': claimFields,
+      'form': form,
       'language': language,
     });
   }
 
   Future<Map<String, dynamic>> getInsuranceSummary({
-    required Map<String, dynamic> claimFields,
+    required Map<String, dynamic> form,
     String language = 'hinglish',
   }) {
     return _client.postJson('/ai/insurance/summary', body: {
-      'claim_fields': claimFields,
+      'form': form,
       'language': language,
     });
   }
@@ -173,13 +212,18 @@ class AiRepository {
   Future<FraudAnalyzeResult> analyzeFraudText({
     required String text,
     String language = 'auto',
+    String source = 'typed',
     String? approach,
   }) async {
-    final json = await _client.postJson('/ai/fraud/analyze', body: {
-      'text': text,
-      'language': language,
-      if (approach != null) 'approach': approach,
-    });
+    final json = await _client.postJson(
+      '/ai/fraud/analyze',
+      body: {
+        'text': text,
+        'language': language,
+        'source': source,
+      },
+      headers: _approachHeaders(approach),
+    );
     return FraudAnalyzeResult.fromJson(json);
   }
 
@@ -194,10 +238,8 @@ class AiRepository {
       fileField: 'image',
       bytes: imageBytes,
       filename: filename,
-      fields: {
-        'language': language,
-        if (approach != null) 'approach': approach,
-      },
+      fields: {'language': language},
+      headers: _approachHeaders(approach),
     );
     return FraudAnalyzeResult.fromJson(json);
   }
@@ -212,47 +254,75 @@ class AiRepository {
   Future<Map<String, dynamic>> extractFraudComplaint({
     required String utterance,
     String language = 'hinglish',
-    Map<String, dynamic>? priorFields,
+    Map<String, dynamic>? currentForm,
+    int turnIndex = 0,
+    String? referenceNowIst,
+    String? approach,
   }) {
-    return _client.postJson('/ai/fraud/complaint/extract', body: {
-      'utterance': utterance,
-      'language': language,
-      if (priorFields != null) 'prior_fields': priorFields,
-    });
+    return _client.postJson(
+      '/ai/fraud/complaint/extract',
+      body: {
+        'utterance': utterance,
+        'language': language,
+        if (currentForm != null) 'current_form': currentForm,
+        'turn_index': turnIndex,
+        if (referenceNowIst != null) 'reference_now_ist': referenceNowIst,
+      },
+      headers: _approachHeaders(approach),
+    );
   }
 
   Future<Map<String, dynamic>> draftFraudComplaint({
-    required Map<String, dynamic> fields,
+    required Map<String, dynamic> form,
     String language = 'hinglish',
+    String? complainantName,
+    String? approach,
   }) {
-    return _client.postJson('/ai/fraud/complaint/draft', body: {
-      'fields': fields,
-      'language': language,
-    });
+    return _client.postJson(
+      '/ai/fraud/complaint/draft',
+      body: {
+        'form': form,
+        'language': language,
+        if (complainantName != null) 'complainant_name': complainantName,
+      },
+      headers: _approachHeaders(approach),
+    );
   }
 
   Future<Map<String, dynamic>> getFraudQuiz({String language = 'hinglish'}) {
-    return _client.getJson('/ai/fraud/quiz', queryParameters: {'language': language});
+    return _client.getJson(
+      '/ai/fraud/quiz',
+      queryParameters: {'language': language},
+    );
   }
 
-  Future<Map<String, dynamic>> submitFraudQuiz({
-    required String questionId,
-    required String selectedOption,
+  Future<Map<String, dynamic>> generateFraudQuiz({
     String language = 'hinglish',
+    int count = 3,
+    String? scamType,
+    bool useLlmParaphrase = false,
   }) {
     return _client.postJson('/ai/fraud/quiz', body: {
-      'question_id': questionId,
-      'selected_option': selectedOption,
       'language': language,
+      'count': count,
+      if (scamType != null) 'scam_type': scamType,
+      'use_llm_paraphrase': useLlmParaphrase,
     });
   }
 
   Future<Map<String, dynamic>> simulateTwinImpact({
-    required int incomeChangePaise,
+    required bool userConsented,
+    int fraudLossPaise = 0,
+    int accidentDowntimeDays = 0,
+    int? savingsBufferPaise,
     String language = 'hinglish',
   }) {
     return _client.postJson('/ai/twin/impact', body: {
-      'income_change_paise': incomeChangePaise,
+      'user_consented': userConsented,
+      'fraud_loss_paise': fraudLossPaise,
+      'accident_downtime_days': accidentDowntimeDays,
+      if (savingsBufferPaise != null)
+        'savings_buffer_paise': savingsBufferPaise,
       'language': language,
     });
   }

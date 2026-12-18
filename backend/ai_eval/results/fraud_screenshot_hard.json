@@ -1,0 +1,44 @@
+{
+  "task": "fraud_screenshot",
+  "split": "hard",
+  "n_samples": 60,
+  "candidates": {
+    "X1": {
+      "status": "RUN",
+      "n_samples": 60,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.9499,
+      "ci_95": [
+        0.8806,
+        1.0
+      ],
+      "high_risk_recall": 0.9,
+      "false_high_risk_on_legit": 0.0,
+      "latency_p50_ms": 278.16,
+      "latency_p95_ms": 691.42,
+      "top_confusions": [
+        {
+          "gold": "HIGH_RISK",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 3
+        }
+      ]
+    },
+    "X2": {
+      "status": "NOT_RUN",
+      "reason": "Live Vision LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "X3": {
+      "status": "NOT_RUN",
+      "reason": "Live Vision LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

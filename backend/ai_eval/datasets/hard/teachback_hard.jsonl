@@ -1,0 +1,100 @@
+{"id": "hard_tb_001", "split": "hard", "language": "hinglish", "user_answer": "₹2,700 har mahine", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_002", "split": "hard", "language": "hinglish", "user_answer": "2700 rupaye monthly EMI hai", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_003", "split": "hard", "language": "hinglish", "user_answer": "do hazaar saat sau rupaye", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_004", "split": "hard", "language": "en", "user_answer": "Rs 2700 per month", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_005", "split": "hard", "language": "en", "user_answer": "My monthly EMI is 2,700 rupees", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_006", "split": "hard", "language": "hi", "user_answer": "2700 रुपये हर महीने", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_007", "split": "hard", "language": "hi", "user_answer": "₹2,700 मासिक ईएमआई है", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_008", "split": "hard", "language": "mr", "user_answer": "₹2,700 दरमहा हप्ता आहे", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_009", "split": "hard", "language": "romanized_mr", "user_answer": "2700 rupaye mahinyacha hapta aahe", "field": "emi_paise", "expected_value": 270000, "expected_status": "correct"}
+{"id": "hard_tb_010", "split": "hard", "language": "en", "user_answer": "₹32,400 total repayment", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "correct"}
+{"id": "hard_tb_011", "split": "hard", "language": "hinglish", "user_answer": "32400 rupaye total bharna hai", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "correct"}
+{"id": "hard_tb_012", "split": "hard", "language": "hi", "user_answer": "32400 रुपये कुल वापस करने हैं", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "correct"}
+{"id": "hard_tb_013", "split": "hard", "language": "mr", "user_answer": "₹32,400 एकूण भरायचे आहेत", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "correct"}
+{"id": "hard_tb_014", "split": "hard", "language": "romanized_mr", "user_answer": "32400 rupaye ekun bharayche aahet", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "correct"}
+{"id": "hard_tb_015", "split": "hard", "language": "en", "user_answer": "₹1,500 processing fee", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "correct"}
+{"id": "hard_tb_016", "split": "hard", "language": "hinglish", "user_answer": "1500 rupaye processing fee hai", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "correct"}
+{"id": "hard_tb_017", "split": "hard", "language": "hinglish", "user_answer": "dedh hazaar rupaye fee hai", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "correct"}
+{"id": "hard_tb_018", "split": "hard", "language": "hi", "user_answer": "1500 रुपये प्रोसेसिंग फीस", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "correct"}
+{"id": "hard_tb_019", "split": "hard", "language": "mr", "user_answer": "₹1,500 प्रोसेसिंग फी आहे", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "correct"}
+{"id": "hard_tb_020", "split": "hard", "language": "romanized_mr", "user_answer": "1500 rupaye fee aahe", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "correct"}
+{"id": "hard_tb_021", "split": "hard", "language": "en", "user_answer": "5 Jan 2027", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "correct"}
+{"id": "hard_tb_022", "split": "hard", "language": "hinglish", "user_answer": "2027-01-05 ko pehli EMI hai", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "correct"}
+{"id": "hard_tb_023", "split": "hard", "language": "en", "user_answer": "5 January 2027", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "correct"}
+{"id": "hard_tb_024", "split": "hard", "language": "en", "user_answer": "₹3,500 monthly EMI", "field": "emi_paise", "expected_value": 350000, "expected_status": "correct"}
+{"id": "hard_tb_025", "split": "hard", "language": "hinglish", "user_answer": "3500 rupaye EMI", "field": "emi_paise", "expected_value": 350000, "expected_status": "correct"}
+{"id": "hard_tb_026", "split": "hard", "language": "hinglish", "user_answer": "saadhe teen hazaar rupaye", "field": "emi_paise", "expected_value": 350000, "expected_status": "correct"}
+{"id": "hard_tb_027", "split": "hard", "language": "hi", "user_answer": "3500 रुपये", "field": "emi_paise", "expected_value": 350000, "expected_status": "correct"}
+{"id": "hard_tb_028", "split": "hard", "language": "mr", "user_answer": "₹3,500 हप्ता", "field": "emi_paise", "expected_value": 350000, "expected_status": "correct"}
+{"id": "hard_tb_029", "split": "hard", "language": "romanized_mr", "user_answer": "3500 rupaye hapta", "field": "emi_paise", "expected_value": 350000, "expected_status": "correct"}
+{"id": "hard_tb_030", "split": "hard", "language": "en", "user_answer": "₹4,200 EMI", "field": "emi_paise", "expected_value": 420000, "expected_status": "correct"}
+{"id": "hard_tb_031", "split": "hard", "language": "hinglish", "user_answer": "4200 rupaye", "field": "emi_paise", "expected_value": 420000, "expected_status": "correct"}
+{"id": "hard_tb_032", "split": "hard", "language": "en", "user_answer": "₹500 bounce charge", "field": "bounce_charge_paise", "expected_value": 50000, "expected_status": "correct"}
+{"id": "hard_tb_033", "split": "hard", "language": "hinglish", "user_answer": "500 rupaye bounce charge", "field": "bounce_charge_paise", "expected_value": 50000, "expected_status": "correct"}
+{"id": "hard_tb_034", "split": "hard", "language": "hi", "user_answer": "500 रुपये बाउंस चार्ज", "field": "bounce_charge_paise", "expected_value": 50000, "expected_status": "correct"}
+{"id": "hard_tb_035", "split": "hard", "language": "mr", "user_answer": "₹500 बाउन्स चार्ज", "field": "bounce_charge_paise", "expected_value": 50000, "expected_status": "correct"}
+{"id": "hard_tb_036", "split": "hard", "language": "en", "user_answer": "₹2,200 per month", "field": "emi_paise", "expected_value": 220000, "expected_status": "correct"}
+{"id": "hard_tb_037", "split": "hard", "language": "hinglish", "user_answer": "2200 rupaye har mahine", "field": "emi_paise", "expected_value": 220000, "expected_status": "correct"}
+{"id": "hard_tb_038", "split": "hard", "language": "en", "user_answer": "₹1,800 EMI", "field": "emi_paise", "expected_value": 180000, "expected_status": "correct"}
+{"id": "hard_tb_039", "split": "hard", "language": "hinglish", "user_answer": "1800 rupaye EMI", "field": "emi_paise", "expected_value": 180000, "expected_status": "correct"}
+{"id": "hard_tb_040", "split": "hard", "language": "en", "user_answer": "10 Feb 2027", "field": "first_due_date", "expected_value": "2027-02-10", "expected_status": "correct"}
+{"id": "hard_tb_041", "split": "hard", "language": "hinglish", "user_answer": "₹7,200 har mahine", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_042", "split": "hard", "language": "hinglish", "user_answer": "2070 rupaye", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_043", "split": "hard", "language": "hinglish", "user_answer": "2800 rupaye", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_044", "split": "hard", "language": "hinglish", "user_answer": "2600 rupaye", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_045", "split": "hard", "language": "en", "user_answer": "Rs 2,500 per month", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_046", "split": "hard", "language": "en", "user_answer": "Rs 27,000 monthly", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_047", "split": "hard", "language": "en", "user_answer": "270 rupees", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_048", "split": "hard", "language": "hi", "user_answer": "2900 रुपये", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_049", "split": "hard", "language": "hi", "user_answer": "2400 रुपये", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_050", "split": "hard", "language": "mr", "user_answer": "₹2,900 हप्ता", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_051", "split": "hard", "language": "mr", "user_answer": "₹2,500 दरमहा", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_052", "split": "hard", "language": "romanized_mr", "user_answer": "2900 rupaye hapta", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_053", "split": "hard", "language": "romanized_mr", "user_answer": "2500 rupaye mahina", "field": "emi_paise", "expected_value": 270000, "expected_status": "incorrect"}
+{"id": "hard_tb_054", "split": "hard", "language": "en", "user_answer": "₹23,400 total", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "incorrect"}
+{"id": "hard_tb_055", "split": "hard", "language": "hinglish", "user_answer": "34200 rupaye total", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "incorrect"}
+{"id": "hard_tb_056", "split": "hard", "language": "hinglish", "user_answer": "30000 rupaye total", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "incorrect"}
+{"id": "hard_tb_057", "split": "hard", "language": "hi", "user_answer": "30000 रुपये", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "incorrect"}
+{"id": "hard_tb_058", "split": "hard", "language": "mr", "user_answer": "₹30,000 एकूण", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "incorrect"}
+{"id": "hard_tb_059", "split": "hard", "language": "en", "user_answer": "₹5,100 processing fee", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "incorrect"}
+{"id": "hard_tb_060", "split": "hard", "language": "hinglish", "user_answer": "1000 rupaye fee", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "incorrect"}
+{"id": "hard_tb_061", "split": "hard", "language": "hinglish", "user_answer": "500 rupaye fee", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "incorrect"}
+{"id": "hard_tb_062", "split": "hard", "language": "hi", "user_answer": "2000 रुपये फीस", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "incorrect"}
+{"id": "hard_tb_063", "split": "hard", "language": "mr", "user_answer": "₹2,000 फी", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "incorrect"}
+{"id": "hard_tb_064", "split": "hard", "language": "romanized_mr", "user_answer": "1000 rupaye fee aahe", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "incorrect"}
+{"id": "hard_tb_065", "split": "hard", "language": "en", "user_answer": "15 Jan 2027", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "incorrect"}
+{"id": "hard_tb_066", "split": "hard", "language": "en", "user_answer": "10 Jan 2027", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "incorrect"}
+{"id": "hard_tb_067", "split": "hard", "language": "hinglish", "user_answer": "2027-02-05", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "incorrect"}
+{"id": "hard_tb_068", "split": "hard", "language": "en", "user_answer": "₹5,300 monthly", "field": "emi_paise", "expected_value": 350000, "expected_status": "incorrect"}
+{"id": "hard_tb_069", "split": "hard", "language": "hinglish", "user_answer": "3200 rupaye", "field": "emi_paise", "expected_value": 350000, "expected_status": "incorrect"}
+{"id": "hard_tb_070", "split": "hard", "language": "hi", "user_answer": "3800 रुपये", "field": "emi_paise", "expected_value": 350000, "expected_status": "incorrect"}
+{"id": "hard_tb_071", "split": "hard", "language": "mr", "user_answer": "₹3,200 हप्ता", "field": "emi_paise", "expected_value": 350000, "expected_status": "incorrect"}
+{"id": "hard_tb_072", "split": "hard", "language": "romanized_mr", "user_answer": "3100 rupaye", "field": "emi_paise", "expected_value": 350000, "expected_status": "incorrect"}
+{"id": "hard_tb_073", "split": "hard", "language": "en", "user_answer": "₹2,400 EMI", "field": "emi_paise", "expected_value": 420000, "expected_status": "incorrect"}
+{"id": "hard_tb_074", "split": "hard", "language": "hinglish", "user_answer": "4500 rupaye", "field": "emi_paise", "expected_value": 420000, "expected_status": "incorrect"}
+{"id": "hard_tb_075", "split": "hard", "language": "en", "user_answer": "₹800 bounce charge", "field": "bounce_charge_paise", "expected_value": 50000, "expected_status": "incorrect"}
+{"id": "hard_tb_076", "split": "hard", "language": "hinglish", "user_answer": "250 rupaye bounce charge", "field": "bounce_charge_paise", "expected_value": 50000, "expected_status": "incorrect"}
+{"id": "hard_tb_077", "split": "hard", "language": "hi", "user_answer": "1000 रुपये बाउंस चार्ज", "field": "bounce_charge_paise", "expected_value": 50000, "expected_status": "incorrect"}
+{"id": "hard_tb_078", "split": "hard", "language": "en", "user_answer": "₹2,500 per month", "field": "emi_paise", "expected_value": 220000, "expected_status": "incorrect"}
+{"id": "hard_tb_079", "split": "hard", "language": "hinglish", "user_answer": "2000 rupaye", "field": "emi_paise", "expected_value": 220000, "expected_status": "incorrect"}
+{"id": "hard_tb_080", "split": "hard", "language": "en", "user_answer": "15 Feb 2027", "field": "first_due_date", "expected_value": "2027-02-10", "expected_status": "incorrect"}
+{"id": "hard_tb_081", "split": "hard", "language": "hinglish", "user_answer": "Haan samajh gaya", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_082", "split": "hard", "language": "hinglish", "user_answer": "Yaad nahi aa raha", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_083", "split": "hard", "language": "hinglish", "user_answer": "Pata nahi sir", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_084", "split": "hard", "language": "en", "user_answer": "I think I understand", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_085", "split": "hard", "language": "en", "user_answer": "Not sure, can you repeat?", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_086", "split": "hard", "language": "en", "user_answer": "Yes okay", "field": "total_repayment_paise", "expected_value": 3240000, "expected_status": "unclear"}
+{"id": "hard_tb_087", "split": "hard", "language": "hi", "user_answer": "हाँ समझ आ गया", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_088", "split": "hard", "language": "hi", "user_answer": "याद नहीं है", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_089", "split": "hard", "language": "hi", "user_answer": "फिर से बताइए", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "unclear"}
+{"id": "hard_tb_090", "split": "hard", "language": "mr", "user_answer": "हो समजले", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_091", "split": "hard", "language": "mr", "user_answer": "लक्षात नाही", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_092", "split": "hard", "language": "mr", "user_answer": "पुन्हा सांगा", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "unclear"}
+{"id": "hard_tb_093", "split": "hard", "language": "romanized_mr", "user_answer": "Ho samajle", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_094", "split": "hard", "language": "romanized_mr", "user_answer": "Lakshat nahi aahe", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_095", "split": "hard", "language": "hinglish", "user_answer": "Theek hai", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "unclear"}
+{"id": "hard_tb_096", "split": "hard", "language": "en", "user_answer": "Next month maybe", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "unclear"}
+{"id": "hard_tb_097", "split": "hard", "language": "hinglish", "user_answer": "Agle mahine kabhi", "field": "first_due_date", "expected_value": "2027-01-05", "expected_status": "unclear"}
+{"id": "hard_tb_098", "split": "hard", "language": "hinglish", "user_answer": "Kuch fees thi par bhool gaya", "field": "processing_fee_paise", "expected_value": 150000, "expected_status": "unclear"}
+{"id": "hard_tb_099", "split": "hard", "language": "en", "user_answer": "", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}
+{"id": "hard_tb_100", "split": "hard", "language": "hinglish", "user_answer": "hmm", "field": "emi_paise", "expected_value": 270000, "expected_status": "unclear"}

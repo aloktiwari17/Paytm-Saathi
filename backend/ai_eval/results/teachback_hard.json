@@ -1,0 +1,45 @@
+{
+  "task": "teachback",
+  "split": "hard",
+  "n_samples": 100,
+  "candidates": {
+    "T1": {
+      "status": "RUN",
+      "n_samples": 100,
+      "headline_name": "macro_f1",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "false_correct_rate": 0.0,
+      "accuracy": 1.0,
+      "latency_p50_ms": 0.05,
+      "latency_p95_ms": 0.09,
+      "by_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "top_confusions": []
+    },
+    "T2": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "T3": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

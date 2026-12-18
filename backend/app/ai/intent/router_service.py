@@ -3,14 +3,12 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-import joblib
 from pydantic import BaseModel
 from sklearn.feature_extraction.text import HashingVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 from app.ai.fraud.emergency import detect_emergency
-from app.ai.models import MODELS_DIR
 from app.ai.safety.injection import UNTRUSTED_DATA_SYSTEM_RULE, wrap_untrusted_text
 from app.ai.schemas.intent_speech import IntentLabel
 from app.services.ai.base import AIProvider
@@ -29,35 +27,45 @@ _RULE_PATTERNS: list[tuple[IntentLabel, list[re.Pattern[str]]]] = [
     (
         IntentLabel.TRACK_CASE,
         [
-            re.compile(r"(?i)\b(?:track|status|update|case\s*id|ticket|saathi-(?:lon|ins|frd)|mera\s+case|complaint\s+status|claim\s+status)\b"),
+            re.compile(
+                r"(?i)\b(?:track|status|update|case\s*id|ticket|saathi-(?:lon|ins|frd)|mera\s+case|complaint\s+status|claim\s+status)\b"
+            ),
             re.compile(r"(?:केस\s+का\s+स्टेटस|तक्रार\s+स्टेटस|टिकट|स्टेटस\s+बताओ)"),
         ],
     ),
     (
         IntentLabel.INSURANCE,
         [
-            re.compile(r"(?i)\b(?:accident|apghat|bike\s+slip|ghasarli|injury|chot|hospital|insurance|claim|bima|vima|mirror\s+toot|fracture|ambulance|third\s+party)\b"),
+            re.compile(
+                r"(?i)\b(?:accident|apghat|bike\s+slip|ghasarli|injury|chot|hospital|insurance|claim|bima|vima|mirror\s+toot|fracture|ambulance|third\s+party)\b"
+            ),
             re.compile(r"(?:दुर्घटना|अपघात|चोट|बीमा|विमा|अस्पताल|बाइक\s+फिसल|बाईक\s+घसरली)"),
         ],
     ),
     (
         IntentLabel.LOAN,
         [
-            re.compile(r"(?i)\b(?:loan|kfs|emi|apr|interest|vyaj|byaj|tenure|karz|karj|hapta|kist|foreclosure|cooling[\s-]?off|what[\s-]?if|shortfall|earning.*kam|bhar\s+paunga)\b"),
+            re.compile(
+                r"(?i)\b(?:loan|kfs|emi|apr|interest|vyaj|byaj|tenure|karz|karj|hapta|kist|foreclosure|cooling[\s-]?off|what[\s-]?if|shortfall|earning.*kam|bhar\s+paunga)\b"
+            ),
             re.compile(r"(?:कर्ज|क़र्ज़|किस्त|हप्ता|ब्याज|व्याज|ईएमआई)"),
         ],
     ),
     (
         IntentLabel.PAYMENT_COMPLAINT,
         [
-            re.compile(r"(?i)\b(?:complaint|dispute|wrong\s+transfer|failed\s+payment|deducted\s+but\s+not\s+received|duplicate\s+emi|payout\s+not\s+received|refund\s+nahi|shikayat|takrar)\b"),
+            re.compile(
+                r"(?i)\b(?:complaint|dispute|wrong\s+transfer|failed\s+payment|deducted\s+but\s+not\s+received|duplicate\s+emi|payout\s+not\s+received|refund\s+nahi|shikayat|takrar)\b"
+            ),
             re.compile(r"(?:शिकायत|तक्रार|रिफंड\s+नहीं|पेमेंट\s+फेल|पैसे\s+अटक)"),
         ],
     ),
     (
         IntentLabel.FRAUD_CHECK,
         [
-            re.compile(r"(?i)\b(?:scam|fraud|fake|phishing|suspicious|check\s+(?:this|message|sms|link)|kyc\s+link|qr\s+code|anydesk|lottery|bonus\s+link|dhoka|asli\s+hai\s+ya\s+nakli|real\s+or\s+fake|fasavnuk)\b"),
+            re.compile(
+                r"(?i)\b(?:scam|fraud|fake|phishing|suspicious|check\s+(?:this|message|sms|link)|kyc\s+link|qr\s+code|anydesk|lottery|bonus\s+link|dhoka|asli\s+hai\s+ya\s+nakli|real\s+or\s+fake|fasavnuk)\b"
+            ),
             re.compile(r"(?:धोखाधड़ी|फर्जी|फसवणूक|असली\s+है\s+या\s+नकली|स्कैम|लिंक\s+चेक)"),
         ],
     ),
@@ -97,7 +105,10 @@ _SEED_CORPUS: list[tuple[str, str]] = [
     ("मुझे लोन की किस्त और कुल वापस करने वाली रकम बताओ", "LOAN"),
     ("What if I take 2 days off work will I have EMI shortfall", "LOAN"),
     # INSURANCE
-    ("Kal shaam 7 baje Andheri station ke paas bike slip ho gayi haath mein chot lagi", "INSURANCE"),
+    (
+        "Kal shaam 7 baje Andheri station ke paas bike slip ho gayi haath mein chot lagi",
+        "INSURANCE",
+    ),
     ("I had a road accident during delivery and want to file insurance claim", "INSURANCE"),
     ("Meri bike ka mirror toot gaya hospital gaya tha claim documents batao", "INSURANCE"),
     ("काल संध्याकाळी डिलिव्हरी करताना अपघात झाला विमा क्लेम भरायचा आहे", "INSURANCE"),
@@ -126,9 +137,11 @@ class _LLMIntentOutput(BaseModel):
 
 @lru_cache(maxsize=1)
 def _get_tfidf_model() -> Pipeline:
-    artifact = MODELS_DIR / "intent_tfidf_lr.joblib"
-    if artifact.exists():
-        return joblib.load(artifact)
+    from app.ai.models.loader import load_verified_artifact
+
+    loaded = load_verified_artifact("intent_tfidf_lr.joblib")
+    if loaded is not None:
+        return loaded
     texts = [t for t, _ in _SEED_CORPUS]
     labels = [y for _, y in _SEED_CORPUS]
     pipe = Pipeline(
@@ -143,10 +156,12 @@ def _get_tfidf_model() -> Pipeline:
 
 @lru_cache(maxsize=1)
 def _get_embedding_model() -> Pipeline:
-    """Persisted TruncatedSVD dense subword embedding + LogisticRegression (fallback to hashed embedding)."""
-    artifact = MODELS_DIR / "intent_svd_embedding_lr.joblib"
-    if artifact.exists():
-        return joblib.load(artifact)
+    """Persisted TF-IDF -> TruncatedSVD + LogisticRegression (tfidf_svd_lr)."""
+    from app.ai.models.loader import load_verified_artifact
+
+    loaded = load_verified_artifact("intent_svd_embedding_lr.joblib")
+    if loaded is not None:
+        return loaded
     texts = [t for t, _ in _SEED_CORPUS]
     labels = [y for _, y in _SEED_CORPUS]
     pipe = Pipeline(
@@ -166,6 +181,13 @@ def _get_embedding_model() -> Pipeline:
     )
     pipe.fit(texts, labels)
     return pipe
+
+
+@lru_cache(maxsize=1)
+def _get_multilingual_embed_model() -> dict | None:
+    from app.ai.models.loader import load_verified_artifact
+
+    return load_verified_artifact("intent_multilingual_embed_lr.joblib", allow_self_heal=False)
 
 
 def fit_intent_classifiers(train_samples: list[tuple[str, str]]) -> tuple[Pipeline, Pipeline]:
@@ -233,7 +255,28 @@ def route_intent_embedding(
     pipe = model or _get_embedding_model()
     pred = str(pipe.predict([utterance])[0])
     label = IntentLabel(pred)
-    return label, label == IntentLabel.FRAUD_LOST_MONEY, ["embedding_lr"]
+    return label, label == IntentLabel.FRAUD_LOST_MONEY, ["tfidf_svd_lr"]
+
+
+def route_intent_multilingual_embed(
+    utterance: str,
+    model_bundle: dict | None = None,
+) -> tuple[IntentLabel, bool, list[str]]:
+    """Genuine multilingual sentence embedding (paraphrase-multilingual-MiniLM-L12-v2) + LR."""
+    from app.ai.models.loader import embed_texts_multilingual
+
+    em = detect_emergency(utterance)
+    if em.emergency:
+        return IntentLabel.FRAUD_LOST_MONEY, True, em.matched_codes
+    bundle = model_bundle or _get_multilingual_embed_model()
+    if bundle is None:
+        return route_intent_embedding(utterance)
+    vecs = embed_texts_multilingual([utterance])
+    if vecs is None:
+        return route_intent_embedding(utterance)
+    pred = str(bundle["clf"].predict(vecs)[0])
+    label = IntentLabel(pred)
+    return label, label == IntentLabel.FRAUD_LOST_MONEY, ["multilingual_embed_lr"]
 
 
 async def route_intent_llm(

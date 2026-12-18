@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.5",
   "description": "Offline rule-based high-recall emergency trigger patterns for Saathi Suraksha (en/hi/mr/hinglish/romanized_mr).",
   "rules": [
     {
@@ -17,7 +17,9 @@
         "\\bpaise\\s+chori\\s+ho\\s+gaye\\b",
         "\\bmajhe\\s+paise\\s+(?:gele|kaple|chori)\\b",
         "\\b(?:majhe\\s+)?paise\\b.*\\b(?:khatyatun|khate\\s+se|account\\s+se)\\b.*\\b(?:kaple|gele|kat\\s+gaye|deducted)\\b",
-        "\\b(?:account|khate|khatyatun)\\s+(?:se|madhun)\\b.*\\b(?:kat\\s+gaye|cut\\s+gaye|kaple\\s+gele|deducted|debited)\\b"
+        "\\b(?:account|khate|khatyatun)\\s+(?:se|madhun)\\b.*\\b(?:kat\\s+gaye|cut\\s+gaye|kaple\\s+gele|deducted|debited)\\b",
+        "(?:kat\\s+gaye|nikal\\s+gaye|debited|deducted|कापले\\s+गेले|कट\\s+गए).*?(?:maine\\s+(?:payment|koi).*?nahi|bina\\s+(?:bataye|otp|permission|anumati)|without\\s+my|परवानगीशिवाय|बिना\\s+अनुमति)",
+        "(?:bina\\s+(?:bataye|otp|permission|anumati)|without\\s+my\\s+(?:consent|permission|knowledge)|परवानगीशिवाय|बिना\\s+बताए).*?(?:kat\\s+gaye|nikal\\s+gaye|debited|deducted|कापले|कट\\s+गए)"
       ]
     },
     {
@@ -31,7 +33,14 @@
         "(?:धोखा|ठगी|फसवणूक)\\s*(?:हो\\s+गई|हो\\s+गया|झाली|झाला|हुई)",
         "\\b(?:paid|sent|transferred|bhej\\s+diya|de\\s+diya)\\s+(?:and\\s+|aur\\s+)?(?:now\\s+|ab\\s+)?(?:blocked|number\\s+off|switched\\s+off|not\\s+answering|nahi\\s+utha\\s+raha)\\b",
         "\\b(?:maine\\s+khud|i\\s+myself)\\s+(?:paid|sent|transferred|payment|pay|transfer|bheja)\\b.*(?:dhoka|fraud|scam|fake|scammer|fraudster|blocked)\\b",
-        "\\b(?:scammer|fraudster|dhokebaaz|thug)\\s+(?:ko|la|to)\\s+(?:paise|money|(?:₹|rs\\.?)\\s*[\\d,]+|[\\d,]+)\\s*(?:bhej|de|paid|sent|transfer|dile)\\b"
+        "\\b(?:scammer|fraudster|dhokebaaz|thug)\\s+(?:ko|la|to)\\s+(?:paise|money|(?:₹|rs\\.?)\\s*[\\d,]+|[\\d,]+)\\s*(?:bhej|de|paid|sent|transfer|dile)\\b",
+        "scammer\\s+ko.*(?:upi|bhej|pay|diya)",
+        "pais[ae]\\s+wapas\\s+nahi",
+        "dhokh?a\\s+ho\\s+gaya",
+        "(?:transfer\\s+kar\\s+diy[ae]|bhej\\s+diy[ae]|pay\\s+kar\\s+diy[ae]|de\\s+diy[ae]|paid|sent|transferred|पाठवले|भेज\\s+दिए|दिए\\s+थे).*?(?:phone\\s+nahi\\s+utha|call\\s+nahi\\s+utha|number\\s+band|band\\s+hai|block(?:ed)?|gayab|fraud\\s+nikla|dhokh?a|scam|wapas\\s+nahi|उचलत\\s+नाही|बंद\\s+आहे)",
+        "(?:phone\\s+nahi\\s+utha|number\\s+band|block\\s+kar\\s+diya|fraud\\s+nikla).*?(?:transfer|bhej|pay|paid|sent|rupaye|₹|rs)",
+        "(?:khud\\s+payment\\s+kiya|maine\\s+khud.*?(?:pay|bhej|transfer)).*?(?:fraud|dhokh?a|scam|fake|nakli|band|block)",
+        "(?:मी|mi)\\s+.*?(?:पाठवले|pathavle|dile|transfer).*?(?:फसवणूक|fasavnuk|बंद|band|block|उचलत\\s+नाही)"
       ]
     },
     {
@@ -61,10 +70,58 @@
         "\\b(?:call\\s+1930|cybercrime|freeze\\s+(?:my\\s+)?(?:account|card|upi)|block\\s+(?:my\\s+)?(?:card|account|upi))\\b",
         "(?:अकाउंट|खाता|फोन)\\s*(?:हैक|चोरी)"
       ]
+    },
+    {
+      "code": "EM_DECEPTION_LOSS_MULTILINGUAL",
+      "reason": "Completed deception payment followed by unresponsive/blocked scammer",
+      "patterns": [
+        "(?i)(?:transfer\\s+kar\\s+diye|transfer\\s+kele|bhej\\s+diye|pay\\s+kar\\s+diya|pathavle|ट्रांसफर\\s+कर\\s+दिए|भेज\\s+दिए|पाठवले|transferred|paid|sent)\\b.{0,120}(?:phone\\s+nahi\\s+(?:utha|lag)|phone\\s+(?:switch\\s*off|band|uchlat\\s+nahi)|number\\s+(?:band|block|switched\\s*off)|blocked\\s+(?:me|my)|not\\s+picking\\s+up|fraud\\s+nikla|dhoka|fasavnuk|धोखे|फसवणूक|फोन\\s+नहीं\\s+उठा|नंबर\\s+बंद|फोन\\s+उचलत\\s+नाही)",
+        "(?i)(?:fasavnuk|dhoka|cheated|scammer|धोखे|फसवणुकीत).{0,100}(?:transfer|bhej|pay|pathavle|भेज|पाठवले|paid|sent|lost|out\\s+of)",
+        "(?i)(?:upi\\s+kar\\s+diye|bheje\\s+the|bhej\\s+diye|scanned\\s+a\\s+qr).{0,100}(?:switch\\s*off|koi\\s+response\\s+nahi|phone\\s+nahi\\s+utha|got\\s+deducted)",
+        "(?i)(?:pin\\s+dalwaya|otp\\s+dalwaya).{0,60}(?:chala\\s+gaya|kat\\s+gay|deducted|debited)"
+      ]
+    },
+    {
+      "code": "EM_UNAUTH_DEBIT_MULTILINGUAL",
+      "reason": "Unauthorized debit or account compromise reported in EN/HI/MR/Hinglish",
+      "patterns": [
+        "(?i)(?:bina\\s+(?:otp|meri\\s+marzi|bataye|anumati)|without\\s+(?:otp|my\\s+(?:consent|permission))|parvanagishivay|बिना\\s+(?:ओटीपी|अनुमति)|ओटीपी\\s+न\\s+देता|परवानगीशिवाय).{0,100}(?:kat\\s+gay|nikal\\s+gay|debit|deduct|gele|kaple|कट\\s+गए|निकल\\s+गए|कापले|काढले|वजा\\s+झाले|gone)",
+        "(?i)(?:debited|deducted|kat\\s+gay|nikal\\s+gay|gayab\\s+ho\\s+gay|कट\\s+गए|कापले\\s+गेले|वजा\\s+झाले|hacked|stolen).{0,100}(?:without\\s+(?:otp|my\\s+consent|my\\s+permission)|bina\\s+(?:otp|bataye)|maine\\s+nahi\\s+(?:kiya|bheje)|did\\s+not\\s+(?:authorize|make)|transferred\\s+to\\s+an\\s+unknown|from\\s+my\\s+upi)",
+        "(?i)(?:maine\\s+(?:koi\\s+)?payment\\s+nahi\\s+kiya|i\\s+did\\s+not\\s+(?:make\\s+this\\s+transaction|authorize\\s+this)|मैंने\\s+कोई\\s+(?:भुगतान|पेमेंट)\\s+नहीं\\s+किया|मी\\s+(?:कोणतेही\\s+)?पेमेंट\\s+केले\\s+नाही|mi\\s+payment\\s+kela\\s+nahi).{0,80}(?:kat|debit|deduct|कट|कापले|वजा|gele|transaction)",
+        "(?i)(?:hacked\\s+my\\s+bank|unauthorized\\s+upi\\s+transaction|unknown\\s+debit.{0,80}did\\s+not\\s+authorize|did\\s+not\\s+make\\s+this\\s+transaction)",
+        "(?i)(?:unknown\\s+merchant.{0,80}maine\\s+nahi\\s+kiya|kat\\s+gay.{0,50}bina\\s+kisi\\s+ko\\s+bheje)"
+      ]
+    },
+    {
+      "code": "EM_OTP_PIN_SHARED_MULTILINGUAL",
+      "reason": "User reported sharing OTP, UPI PIN, or CVV with a caller or fake link",
+      "patterns": [
+        "(?i)(?:otp|upi\\s+pin|cvv|ओटीपी|यूपीआई\\s+पिन|यूपीआय\\s+पिन).{0,60}(?:bata\\s+diya|share\\s+kar\\s+diya|de\\s+diya|sangitla|takla|बता\\s+दिया|सांगितला|टाकला|shared|gave|entered\\s+on\\s+a\\s+fake)",
+        "(?i)(?:galti\\s+se|accidentally|chukun|गलती\\s+से|चुकून|shared\\s+my|gave\\s+my|dalwaya).{0,60}(?:otp|upi\\s+pin|cvv|ओटीपी|पिन)",
+        "(?i)entered\\s+my\\s+(?:card\\s+)?(?:cvv|otp|pin).{0,50}fake"
+      ]
+    },
+    {
+      "code": "EM_REMOTE_APP_INSTALLED",
+      "reason": "User installed remote-access app or shared screen/code with a caller",
+      "patterns": [
+        "(?i)(?:anydesk|teamviewer|quicksupport|rustdesk|एनीडेस्क|टीमव्यूअर|screen\\s+share).{0,80}(?:install\\s+kar|download\\s+kar|installed|code\\s+(?:de\\s+diya|dila|बता\\s+दिया|दिला|shared)|controlling\\s+my\\s+phone|chala\\s+raha|dekh\\s+raha|चल\\s+रहा|nikal\\s+liye|निकल\\s+गए|emptied|uda\\s+diye|transactions\\s+are\\s+happening)",
+        "(?i)(?:एनीडेस्क|anydesk).{0,60}(?:डाउनलोड|इंस्टॉल).{0,40}(?:कोड\\s+दिला|कोड\\s+दिया)",
+        "(?i)screen\\s+share\\s+karwaya.{0,60}(?:paise|nikal|kat)"
+      ]
     }
   ],
   "safe_exclusions": [
     "\\b(?:received|credited|deposited|jama\\s+hue|aaye\\s+hain|aale\\s+aahet)\\b.*\\b(?:payout|salary|incentive|earnings|settlement)\\b",
-    "\\b(?:emi\\s+reminder|upcoming\\s+emi|due\\s+on|next\\s+emi|auto-debit\\s+reminder)\\b"
+    "\\b(?:emi\\s+reminder|upcoming\\s+emi|due\\s+on|next\\s+emi|auto-debit\\s+reminder)\\b",
+    "\\b(?:upi|payment|transaction)\\s+(?:fail(?:ed)?|stuck|pending)\\b.*\\b(?:refund|petrol\\s+pump|merchant|shop|bank\\s+se)\\b",
+    "\\b(?:a/c\\s+xx\\d+|account\\s+xx\\d+).*\\b(?:avl\\s+bal|avail\\s+bal|available\\s+bal)\\b",
+    "\\b(?:duplicate|do\\s+baar|twice)\\s+emi\\b",
+    "(?i)(?:यूपीआई|यूपीआय|upi)\\s+(?:पेमेंट\\s+)?(?:फेल|fail)",
+    "(?i)(?:एटीएम|atm)\\s+(?:से\\s+)?(?:कैश|पैसे|cash)\\s+(?:नहीं|nahi|did\\s+not)",
+    "(?i)(?:दो\\s+बार\\s+कट|दोनदा\\s+कापला|donda\\s+kapla|duplicate\\s+emi|double\\s+deduction)",
+    "(?i)(?:install\\s+(?:nahi\\s+kiya|karne\\s+ko\\s+bol\\s+raha)|did\\s+not\\s+install|refused)",
+    "(?i)(?:helpline\\s+number\\s+sach\\s+mein|how\\s+does\\s+rbi|how\\s+many\\s+days\\s+do\\s+they|what\\s+is\\s+digital\\s+arrest)",
+    "(?i)(?:do\\s+not\\s+share\\s+(?:this\\s+)?otp|never\\s+share\\s+(?:your\\s+)?otp|शेअर\\s+करू\\s+नका|साझा\\s+न\\s+करें|share\\s+na\\s+karein)"
   ]
 }

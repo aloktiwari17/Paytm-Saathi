@@ -17,3 +17,6 @@
 - All 3 pillars (Loan KFS/Explain/What-If/Teach-Back, Accident Insurance Intake/Checklist/Summary, Fraud Suraksha Text/Screenshot/Emergency/Complaint/Quiz) + Digital Twin + Intent Router under `/api/v1/ai/...`: **Complete**
 - Flutter data layer (`frontend/lib/features/ai_services/`) + offline emergency assets (`frontend/assets/data/`): **Complete**
 - Benchmark harness (`backend/ai_eval/`), automatic selection (`backend/app/ai/selected_config.json`), and 357 offline tests (`backend/tests/test_ai_*.py`): **Complete**
+
+## AI/ML Completion Status
+- Modular AI routes (`backend/app/ai/routes/`), self-healing versioned ML artifacts (`backend/app/ai/models/loader.py`), multilingual embedding models (`fastembed` MiniLM-L12-v2), independent hard-set evaluation (`backend/ai_eval/hard_runner.py`), HTTP provider replay tests, and 13 dual-mode golden demo tests are complete and passing (`441 passed, 3 skipped`).

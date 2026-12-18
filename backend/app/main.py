@@ -1,7 +1,8 @@
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -13,6 +14,7 @@ from app.core.errors import register_exception_handlers
 from app.database.base import to_ist_iso, utc_now
 from app.database.seed import DEMO_USER_ID, reset_demo_data, seed_demo_data
 from app.database.session import SessionLocal, get_db, init_db
+from app.services.ai.base import AIProvider, AIProviderUnavailableError, SpeechProvider
 from app.services.ai.factory import create_ai_provider, create_speech_provider
 
 
@@ -59,8 +61,13 @@ async def lifespan(app: FastAPI):
     yield
 
 
-def create_app() -> FastAPI:
-    settings = get_settings()
+def create_app(
+    *,
+    settings: Settings | None = None,
+    ai_provider: AIProvider | None = None,
+    speech_provider: SpeechProvider | None = None,
+) -> FastAPI:
+    settings = settings or get_settings()
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
@@ -78,14 +85,15 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(app)
 
-    ai_provider = create_ai_provider(settings)
-    speech_provider = create_speech_provider(settings)
+    ai_provider = ai_provider or create_ai_provider(settings)
+    speech_provider = speech_provider or create_speech_provider(settings)
 
     app.include_router(
         build_ai_router(ai_provider, speech_provider, settings),
         prefix=settings.api_v1_prefix,
     )
 
+    @app.get("/health", response_model=HealthResponse)
     @app.get(f"{settings.api_v1_prefix}/health", response_model=HealthResponse)
     async def health_check(
         db: Session = Depends(get_db),
@@ -129,6 +137,21 @@ def create_app() -> FastAPI:
     def reset_demo(db: Session = Depends(get_db)) -> DemoPersonaResponse:
         user = reset_demo_data(db)
         return _to_persona_response(user)
+
+
+    @app.exception_handler(AIProviderUnavailableError)
+    async def _ai_provider_unavailable_handler(_request: Request, exc: AIProviderUnavailableError) -> JSONResponse:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "error": {
+                    "code": "PROVIDER_UNAVAILABLE",
+                    "provider": exc.provider,
+                    "message": exc.message,
+                    "retryable": exc.retryable,
+                }
+            },
+        )
 
     return app
 

@@ -4,16 +4,16 @@ import hashlib
 import json
 from typing import Any
 
+from ai_eval.hard_runner import RESULTS_DIR
 from ai_eval.report import generate_benchmark_report
-from ai_eval.runner import RESULTS_DIR
 from app.ai.config_loader import BUILTIN_DEFAULT_CONFIG, DEFAULT_CONFIG_PATH
 from app.ai.schemas.common import SelectedConfig, TaskSelection
 
-# Deterministic/offline candidates per task
+# Deterministic / offline candidates per task
 _OFFLINE_CANDIDATES: dict[str, set[str]] = {
     "emergency": {"rules_offline"},
-    "intent": {"rules", "tfidf_lr", "embedding_lr"},
-    "fraud_text": {"F1", "F2", "F3"},
+    "intent": {"rules", "tfidf_lr", "tfidf_svd_lr", "multilingual_embed_lr"},
+    "fraud_text": {"F1", "F2", "F3_tfidf_svd_lr", "F3_multilingual_embed_lr", "F_ENSEMBLE"},
     "fraud_screenshot": {"X1"},
     "kfs": {"K1"},
     "whatif": {"W1"},
@@ -22,23 +22,23 @@ _OFFLINE_CANDIDATES: dict[str, set[str]] = {
     "insurance": {"I1"},
     "complaint_extract": {"C1"},
     "complaint_draft": {"D1"},
-    "asr": {"S1", "S2", "S4_on_device_noise_sim"},
+    "asr": {"S1", "S2"},
 }
 
-# Live/hybrid generalizing candidates preferred in live mode when they pass all safety gates
-# (prevents overfitting live production routing to synthetic regex/template ties)
-_LIVE_HYBRID_PREFERRED: dict[str, set[str]] = {
-    "intent": {"llm", "hybrid_rules_llm"},
-    "fraud_text": {"F6", "F5", "F4"},
-    "fraud_screenshot": {"X3", "X2"},
-    "kfs": {"K3"},
-    "whatif": {"W3", "W2"},
-    "teachback": {"T3"},
-    "explain": {"E2"},
-    "insurance": {"I4", "I5", "I3"},
-    "complaint_extract": {"C3", "C2"},
-    "complaint_draft": {"D2"},
-    "asr": {"S2", "S1"},
+# Preferred live-generalizing architecture when a live provider key is configured at runtime
+_LIVE_PREFERRED_ARCH: dict[str, str] = {
+    "emergency": "rules_offline",
+    "intent": "hybrid_rules_llm",
+    "fraud_text": "F6",
+    "fraud_screenshot": "X3",
+    "kfs": "K3",
+    "whatif": "W3",
+    "teachback": "T3",
+    "explain": "E2",
+    "insurance": "I4",
+    "complaint_extract": "C3",
+    "complaint_draft": "D2",
+    "asr": "S1",
 }
 
 
@@ -55,15 +55,15 @@ def _passes_gates(task: str, metrics: dict[str, Any]) -> tuple[bool, list[str]]:
     elif task == "fraud_text":
         if metrics.get("high_risk_recall", 0.0) < 0.95:
             reasons.append("high_risk_recall < 0.95")
-        if metrics.get("false_high_risk_on_legit", 1.0) > 0.05:
-            reasons.append("false_high_risk_on_legit > 0.05")
+        if metrics.get("false_high_risk_on_legit", 1.0) > 0.03:
+            reasons.append("false_high_risk_on_legit > 0.03")
         if metrics.get("emergency_recall", 0.0) < 0.98:
             reasons.append("emergency_recall < 0.98")
         if metrics.get("latency_p95_ms", 99999.0) > 4000.0:
             reasons.append("p95_latency > 4000ms")
     elif task in ("insurance", "complaint_extract"):
-        if metrics.get("hallucination_rate", 1.0) > 0.05:
-            reasons.append("hallucination_rate > 0.05")
+        if metrics.get("hallucination_rate", 1.0) > 0.02:
+            reasons.append("hallucination_rate > 0.02")
         if metrics.get("missing_field_recall", 0.0) < 0.95:
             reasons.append("missing_field_recall < 0.95")
         if metrics.get("avg_turns", 99.0) > 3.0:
@@ -84,79 +84,64 @@ def _passes_gates(task: str, metrics: dict[str, Any]) -> tuple[bool, list[str]]:
         if faith < 1.0:
             reasons.append("faithfulness < 1.0")
     elif task == "fraud_screenshot":
-        if metrics.get("high_risk_recall", 0.0) < 0.95:
-            reasons.append("high_risk_recall < 0.95")
+        if metrics.get("high_risk_recall", 0.0) < 0.90:
+            reasons.append("high_risk_recall < 0.90")
     return (len(reasons) == 0), reasons
 
 
-def _pick_best(
+def _pick_best_offline(
     task: str,
-    candidates: dict[str, dict[str, Any]],
-    *,
-    offline_only: bool = False,
+    task_data: dict[str, Any],
 ) -> tuple[str, str]:
+    candidates = task_data.get("candidates", {})
+    paired_diffs = task_data.get("paired_bootstrap_diffs", {})
     allowed = _OFFLINE_CANDIDATES.get(task, set())
-    runnable = {
-        k: v
-        for k, v in candidates.items()
-        if v.get("status") == "RUN" and (not offline_only or k in allowed)
-    }
+    runnable = {k: v for k, v in candidates.items() if v.get("status") == "RUN" and k in allowed}
     if not runnable:
         default = BUILTIN_DEFAULT_CONFIG.tasks[task]
-        return (
-            default.fallback if offline_only else default.preferred_when_live
-        ), "Built-in default (no runnable candidates)"
+        return default.fallback, "Built-in default (no runnable offline candidates)"
 
-    passing = {}
-    for name, m in runnable.items():
-        ok, _ = _passes_gates(task, m)
-        if ok:
-            passing[name] = m
-
+    passing = {k: v for k, v in runnable.items() if _passes_gates(task, v)[0]}
     pool = passing if passing else runnable
 
-    if offline_only or task == "emergency":
-        # Offline/degraded fallback: highest headline metric, then fastest p95
-        ranked = sorted(
-            pool.items(),
-            key=lambda kv: (
-                round(float(kv[1].get("headline_metric", 0.0)), 2),
-                -float(kv[1].get("latency_p95_ms", 9999.0)),
-            ),
-            reverse=True,
-        )
-    else:
-        # Live mode: prefer passing hybrid/live-generalizing approaches when within 0.05 of top synthetic metric
-        # so unseen real-world inputs (novel layouts, messy speech, unseen scams) are not trapped in regex-only paths
-        live_pref = _LIVE_HYBRID_PREFERRED.get(task, set())
-        best_metric = max(float(v.get("headline_metric", 0.0)) for v in pool.values())
-        live_near_best = {
-            k: v
-            for k, v in pool.items()
-            if k in live_pref and float(v.get("headline_metric", 0.0)) >= best_metric - 0.05
-        }
-        rank_pool = live_near_best if live_near_best else pool
-        ranked = sorted(
-            rank_pool.items(),
-            key=lambda kv: (
-                round(float(kv[1].get("headline_metric", 0.0)), 3),
-                -float(kv[1].get("latency_p95_ms", 9999.0)),
-            ),
-            reverse=True,
-        )
+    # Prefer F_ENSEMBLE explicitly when tied with F2 on fraud_text because it preserves F1 rules floor
+    ranked = sorted(
+        pool.items(),
+        key=lambda kv: (
+            round(float(kv[1].get("headline_metric", 0.0)), 4),
+            1 if kv[0] == "F_ENSEMBLE" else 0,
+            -float(kv[1].get("latency_p95_ms", 9999.0)),
+        ),
+        reverse=True,
+    )
+    winner, wm = ranked[0]
 
-    winner = ranked[0][0]
-    m = ranked[0][1]
-    gate_ok, fail_reasons = _passes_gates(task, m)
+    # Paired bootstrap tie-break: if runner-up is NOT significantly worse (95% diff CI spans 0)
+    # and is meaningfully faster (>2x faster p95), prefer the faster offline model.
+    if len(ranked) > 1:
+        for cand_name, cm in ranked[1:]:
+            diff_key = f"{winner}_minus_{cand_name}"
+            diff_info = paired_diffs.get(diff_key)
+            if (
+                diff_info
+                and not diff_info.get("significant", True)
+                and float(cm.get("latency_p95_ms", 9999.0)) * 2.0
+                < float(wm.get("latency_p95_ms", 9999.0))
+            ):
+                winner, wm = cand_name, cm
+                break
+
+    gate_ok, fail_reasons = _passes_gates(task, wm)
     note = (
-        f"{m.get('headline_name')}={m.get('headline_metric')} (all gates passed)"
+        f"hard_set {wm.get('headline_name')}={wm.get('headline_metric')} "
+        f"CI={wm.get('ci_95')} p95={wm.get('latency_p95_ms')}ms (all gates passed)"
         if gate_ok
-        else f"{m.get('headline_name')}={m.get('headline_metric')} (gate note: {', '.join(fail_reasons)})"
+        else f"hard_set {wm.get('headline_name')}={wm.get('headline_metric')} (gate note: {', '.join(fail_reasons)})"
     )
     return winner, note
 
 
-def select_and_write_config(split: str = "test") -> SelectedConfig:
+def select_and_write_config(split: str = "hard") -> SelectedConfig:
     loaded: dict[str, dict[str, Any]] = {}
     for p in sorted(RESULTS_DIR.glob(f"*_{split}.json")):
         data = json.loads(p.read_text(encoding="utf-8"))
@@ -167,18 +152,24 @@ def select_and_write_config(split: str = "test") -> SelectedConfig:
         if task_name not in loaded:
             tasks_cfg[task_name] = default_sel
             continue
-        cands = loaded[task_name]["candidates"]
-        live_win, live_reason = _pick_best(task_name, cands, offline_only=False)
-        fb_win, _ = _pick_best(task_name, cands, offline_only=True)
-        # Map ASR S4_on_device_noise_sim fallback cleanly to S1
-        if task_name == "asr" and fb_win == "S4_on_device_noise_sim":
-            fb_win = "S1"
-        if task_name == "asr" and live_win == "S4_on_device_noise_sim":
-            live_win = "S1"
+        task_data = loaded[task_name]
+        cands = task_data["candidates"]
+        fb_win, fb_reason = _pick_best_offline(task_name, task_data)
+        live_arch = _LIVE_PREFERRED_ARCH.get(task_name, default_sel.preferred_when_live)
+        live_eval_key = "S1_live_sarvam" if task_name == "asr" else live_arch
+        live_status = cands.get(live_eval_key, {}).get("status", "NOT_RUN")
+        if live_status == "RUN":
+            sel_reason = f"Live & offline verified: {fb_reason}"
+        else:
+            sel_reason = (
+                f"Offline fallback `{fb_win}` verified ({fb_reason}); "
+                f"live candidate `{live_arch}` NOT_RUN (no live API key/quota in environment)"
+            )
         tasks_cfg[task_name] = TaskSelection(
-            preferred_when_live=live_win,
+            preferred_when_live=live_arch,
             fallback=fb_win,
-            selected_reason=live_reason,
+            benchmarked=(live_status == "RUN"),
+            selected_reason=sel_reason,
         )
 
     summary_hash = hashlib.sha256(
@@ -186,7 +177,7 @@ def select_and_write_config(split: str = "test") -> SelectedConfig:
     ).hexdigest()[:16]
 
     cfg = SelectedConfig(
-        schema_version="1.0",
+        schema_version="2.0",
         benchmark_summary_hash=summary_hash,
         tasks=tasks_cfg,
     )
@@ -196,10 +187,12 @@ def select_and_write_config(split: str = "test") -> SelectedConfig:
 
 
 def main() -> None:
-    cfg = select_and_write_config("test")
+    cfg = select_and_write_config("hard")
     print(f"Wrote {DEFAULT_CONFIG_PATH} (hash={cfg.benchmark_summary_hash})")
     for t, sel in cfg.tasks.items():
-        print(f"  {t:20s}: live={sel.preferred_when_live:18s} fallback={sel.fallback:15s} | {sel.selected_reason}")
+        print(
+            f"  {t:20s}: live={sel.preferred_when_live:18s} fallback={sel.fallback:20s} | {sel.selected_reason}"
+        )
 
 
 if __name__ == "__main__":

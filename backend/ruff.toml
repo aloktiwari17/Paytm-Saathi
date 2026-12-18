@@ -7,3 +7,8 @@ ignore = ["E501", "B008"]
 
 [lint.per-file-ignores]
 "tests/*" = ["E402"]
+# Frozen teammate-owned files (do not edit per repo ownership boundaries)
+"app/cases/models.py" = ["I001"]
+"app/database/base.py" = ["I001", "UP017"]
+"app/database/session.py" = ["I001"]
+"tests/conftest.py" = ["I001"]

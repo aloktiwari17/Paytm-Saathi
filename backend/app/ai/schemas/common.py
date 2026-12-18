@@ -31,6 +31,7 @@ class ExtractedField(BaseModel):
 class TaskSelection(BaseModel):
     preferred_when_live: str
     fallback: str
+    benchmarked: bool = False
     selected_reason: str = ""
 
 
@@ -48,5 +49,6 @@ class CapabilitiesResponse(BaseModel):
     supported_languages: list[str]
     selected_approaches: dict[str, TaskSelection]
     benchmark_summary_hash: str
+    independent_hard_set_summary: dict[str, Any] = Field(default_factory=dict)
     is_simulated: bool = True
     meta: ResponseMeta

@@ -1,0 +1,234 @@
+{
+  "ai_provider_mode": "mock",
+  "speech_provider_mode": "mock",
+  "ai_model": "mock-deterministic-v1",
+  "speech_model": "mock-speech-deterministic-v1",
+  "supported_languages": [
+    "en",
+    "hi",
+    "mr",
+    "hinglish",
+    "romanized_mr"
+  ],
+  "selected_approaches": {
+    "asr": {
+      "preferred_when_live": "S1",
+      "fallback": "S1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `S1` verified (hard_set 1_minus_wer=0.9807 CI=[0.9654, 0.9916] p95=0.07ms (all gates passed)); live candidate `S1` NOT_RUN (no live API key/quota in environment)"
+    },
+    "intent": {
+      "preferred_when_live": "hybrid_rules_llm",
+      "fallback": "tfidf_svd_lr",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `tfidf_svd_lr` verified (hard_set macro_f1=0.8668 CI=[0.803, 0.9215] p95=1.93ms (all gates passed)); live candidate `hybrid_rules_llm` NOT_RUN (no live API key/quota in environment)"
+    },
+    "kfs": {
+      "preferred_when_live": "K3",
+      "fallback": "K1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `K1` verified (hard_set field_f1=1.0 CI=[1.0, 1.0] p95=0.73ms (all gates passed)); live candidate `K3` NOT_RUN (no live API key/quota in environment)"
+    },
+    "explain": {
+      "preferred_when_live": "E2",
+      "fallback": "E1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `E1` verified (hard_set numeric_faithfulness=1.0 CI=[1.0, 1.0] p95=0.04ms (all gates passed)); live candidate `E2` NOT_RUN (no live API key/quota in environment)"
+    },
+    "whatif": {
+      "preferred_when_live": "W3",
+      "fallback": "W1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `W1` verified (hard_set scenario_delta_accuracy=0.9625 CI=[0.9125, 1.0] p95=0.08ms (all gates passed)); live candidate `W3` NOT_RUN (no live API key/quota in environment)"
+    },
+    "teachback": {
+      "preferred_when_live": "T3",
+      "fallback": "T1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `T1` verified (hard_set macro_f1=1.0 CI=[1.0, 1.0] p95=0.09ms (all gates passed)); live candidate `T3` NOT_RUN (no live API key/quota in environment)"
+    },
+    "insurance": {
+      "preferred_when_live": "I4",
+      "fallback": "I1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `I1` verified (hard_set field_f1=0.818 CI=[0.782, 0.8553] p95=0.25ms (all gates passed)); live candidate `I4` NOT_RUN (no live API key/quota in environment)"
+    },
+    "fraud_text": {
+      "preferred_when_live": "F6",
+      "fallback": "F_ENSEMBLE",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `F_ENSEMBLE` verified (hard_set macro_f1=0.8695 CI=[0.8087, 0.9169] p95=5.95ms (all gates passed)); live candidate `F6` NOT_RUN (no live API key/quota in environment)"
+    },
+    "fraud_screenshot": {
+      "preferred_when_live": "X3",
+      "fallback": "X1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `X1` verified (hard_set macro_f1=0.9499 CI=[0.8806, 1.0] p95=691.42ms (all gates passed)); live candidate `X3` NOT_RUN (no live API key/quota in environment)"
+    },
+    "complaint_extract": {
+      "preferred_when_live": "C3",
+      "fallback": "C1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `C1` verified (hard_set field_f1=0.9736 CI=[0.9602, 0.9852] p95=0.52ms (all gates passed)); live candidate `C3` NOT_RUN (no live API key/quota in environment)"
+    },
+    "complaint_draft": {
+      "preferred_when_live": "D2",
+      "fallback": "D1",
+      "benchmarked": false,
+      "selected_reason": "Offline fallback `D1` verified (hard_set faithfulness=1.0 CI=[1.0, 1.0] p95=0.36ms (all gates passed)); live candidate `D2` NOT_RUN (no live API key/quota in environment)"
+    },
+    "emergency": {
+      "preferred_when_live": "rules_offline",
+      "fallback": "rules_offline",
+      "benchmarked": true,
+      "selected_reason": "Live & offline verified: hard_set emergency_recall=1.0 CI=[1.0, 1.0] p95=0.11ms (all gates passed)"
+    }
+  },
+  "benchmark_summary_hash": "f68a32f0f28d50ed",
+  "independent_hard_set_summary": {
+    "asr": {
+      "n_samples": 60,
+      "best_offline_candidate": "S1",
+      "headline_name": "1_minus_wer",
+      "headline_metric": 0.9807,
+      "ci_95": [
+        0.9654,
+        0.9916
+      ],
+      "p95_ms": 0.07
+    },
+    "complaint_draft": {
+      "n_samples": 30,
+      "best_offline_candidate": "D1",
+      "headline_name": "faithfulness",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "p95_ms": 0.36
+    },
+    "complaint_extract": {
+      "n_samples": 60,
+      "best_offline_candidate": "C1",
+      "headline_name": "field_f1",
+      "headline_metric": 0.9736,
+      "ci_95": [
+        0.9602,
+        0.9852
+      ],
+      "p95_ms": 0.52
+    },
+    "emergency": {
+      "n_samples": 124,
+      "best_offline_candidate": "rules_offline",
+      "headline_name": "emergency_recall",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "p95_ms": 0.11
+    },
+    "explain": {
+      "n_samples": 32,
+      "best_offline_candidate": "E1",
+      "headline_name": "numeric_faithfulness",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "p95_ms": 0.04
+    },
+    "fraud_screenshot": {
+      "n_samples": 60,
+      "best_offline_candidate": "X1",
+      "headline_name": "macro_f1",
+      "headline_metric": 0.9499,
+      "ci_95": [
+        0.8806,
+        1.0
+      ],
+      "p95_ms": 691.42
+    },
+    "fraud_text": {
+      "n_samples": 212,
+      "best_offline_candidate": "F2",
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8695,
+      "ci_95": [
+        0.8087,
+        0.9169
+      ],
+      "p95_ms": 5.98
+    },
+    "insurance": {
+      "n_samples": 80,
+      "best_offline_candidate": "I1",
+      "headline_name": "field_f1",
+      "headline_metric": 0.818,
+      "ci_95": [
+        0.782,
+        0.8553
+      ],
+      "p95_ms": 0.25
+    },
+    "intent": {
+      "n_samples": 126,
+      "best_offline_candidate": "multilingual_embed_lr",
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8678,
+      "ci_95": [
+        0.807,
+        0.9173
+      ],
+      "p95_ms": 12.6
+    },
+    "kfs": {
+      "n_samples": 32,
+      "best_offline_candidate": "K1",
+      "headline_name": "field_f1",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "p95_ms": 0.73
+    },
+    "teachback": {
+      "n_samples": 100,
+      "best_offline_candidate": "T1",
+      "headline_name": "macro_f1",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "p95_ms": 0.09
+    },
+    "whatif": {
+      "n_samples": 80,
+      "best_offline_candidate": "W1",
+      "headline_name": "scenario_delta_accuracy",
+      "headline_metric": 0.9625,
+      "ci_95": [
+        0.9125,
+        1.0
+      ],
+      "p95_ms": 0.08
+    }
+  },
+  "is_simulated": true,
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "capabilities",
+    "degraded": false,
+    "latency_ms": 0.94,
+    "language": "en",
+    "redactions": [],
+    "request_id": "f13e2798a06d"
+  }
+}

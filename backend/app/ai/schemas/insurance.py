@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.ai.schemas.common import ExtractedField, ResponseMeta
 
@@ -23,6 +23,8 @@ class InsuranceClaimForm(BaseModel):
 
 
 class InsuranceIntakeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     utterance: str = Field(..., min_length=1, max_length=3000)
     language: str = "auto"
     current_form: InsuranceClaimForm | None = None
@@ -53,6 +55,8 @@ class ChecklistItem(BaseModel):
 
 
 class InsuranceChecklistRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     form: InsuranceClaimForm
     language: str = "hinglish"
 
@@ -65,6 +69,8 @@ class InsuranceChecklistResponse(BaseModel):
 
 
 class InsuranceSummaryRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     form: InsuranceClaimForm
     language: str = "hinglish"
 

@@ -1,0 +1,29 @@
+{
+  "task": "complaint_draft",
+  "split": "hard",
+  "n_samples": 30,
+  "candidates": {
+    "D1": {
+      "status": "RUN",
+      "n_samples": 30,
+      "headline_name": "faithfulness",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "faithfulness": 1.0,
+      "language_correctness": 0.7819,
+      "latency_p50_ms": 0.33,
+      "latency_p95_ms": 0.36
+    },
+    "D2": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{"id": "hard_intent_001", "split": "hard", "language": "hinglish", "utterance": "Mera loan KFS samjha do, total kitna interest dena padega?", "intent": "LOAN"}
+{"id": "hard_intent_002", "split": "hard", "language": "hinglish", "utterance": "Agar 2 din barish ke karan delivery nahi hui toh EMI bhar paunga kya?", "intent": "LOAN"}
+{"id": "hard_intent_003", "split": "hard", "language": "hinglish", "utterance": "EMI ₹2,700 hai, agar 20% kam kamaya toh kitna shortfall hoga?", "intent": "LOAN"}
+{"id": "hard_intent_004", "split": "hard", "language": "hinglish", "utterance": "Is loan mein processing fee aur foreclosure charge kitna hai?", "intent": "LOAN"}
+{"id": "hard_intent_005", "split": "hard", "language": "en", "utterance": "Explain my Key Facts Statement APR and cooling-off period in simple words", "intent": "LOAN"}
+{"id": "hard_intent_006", "split": "hard", "language": "en", "utterance": "What happens to my EMI if I take 3 days off for fever?", "intent": "LOAN"}
+{"id": "hard_intent_007", "split": "hard", "language": "en", "utterance": "Check if the EMI and total repayment on this loan document add up correctly", "intent": "LOAN"}
+{"id": "hard_intent_008", "split": "hard", "language": "en", "utterance": "If I have an unexpected ₹1,500 bike repair, can I still pay my EMI?", "intent": "LOAN"}
+{"id": "hard_intent_009", "split": "hard", "language": "hi", "utterance": "मेरे लोन का ब्याज दर और ईएमआई सरल भाषा में समझाएं", "intent": "LOAN"}
+{"id": "hard_intent_010", "split": "hard", "language": "hi", "utterance": "अगर इस हफ्ते 2 दिन काम नहीं किया तो ईएमआई भर पाऊंगा क्या?", "intent": "LOAN"}
+{"id": "hard_intent_011", "split": "hard", "language": "hi", "utterance": "लोन के कागज़ में प्रोसेसिंग फीस और लेट पेनल्टी कितनी लिखी है?", "intent": "LOAN"}
+{"id": "hard_intent_012", "split": "hard", "language": "mr", "utterance": "माझ्या कर्जाचा हप्ता आणि व्याजदर सोप्या भाषेत सांगा", "intent": "LOAN"}
+{"id": "hard_intent_013", "split": "hard", "language": "mr", "utterance": "जर या आठवड्यात कमाई २०% कमी झाली तर हप्ता भरता येईल का?", "intent": "LOAN"}
+{"id": "hard_intent_014", "split": "hard", "language": "mr", "utterance": "कर्ज लवकर बंद केले तर फोरक्लोजर चार्ज किती लागेल?", "intent": "LOAN"}
+{"id": "hard_intent_015", "split": "hard", "language": "romanized_mr", "utterance": "Mazya karjacha KFS samjavun sanga, vyaj kiti aahe?", "intent": "LOAN"}
+{"id": "hard_intent_016", "split": "hard", "language": "romanized_mr", "utterance": "Jar 2 divas kam nahi kele tar EMI bharu shaken ka?", "intent": "LOAN"}
+{"id": "hard_intent_017", "split": "hard", "language": "hinglish", "utterance": "Bike loan ka bounce charge aur late fee kitna lagta hai?", "intent": "LOAN"}
+{"id": "hard_intent_018", "split": "hard", "language": "en", "utterance": "Can you simulate a ₹1,200 drop in weekly earnings on my EMI?", "intent": "LOAN"}
+{"id": "hard_intent_019", "split": "hard", "language": "hinglish", "utterance": "Kal raat Andheri mein meri bike phisal gayi, claim file karna hai", "intent": "INSURANCE"}
+{"id": "hard_intent_020", "split": "hard", "language": "hinglish", "utterance": "Delivery karte time ek auto ne takkar maar di, mera ghutna chhil gaya", "intent": "INSURANCE"}
+{"id": "hard_intent_021", "split": "hard", "language": "hinglish", "utterance": "Accident claim ke liye kaunse documents lagte hain?", "intent": "INSURANCE"}
+{"id": "hard_intent_022", "split": "hard", "language": "hinglish", "utterance": "Meri scooty ka headlight aur mirror toot gaya hai accident mein", "intent": "INSURANCE"}
+{"id": "hard_intent_023", "split": "hard", "language": "en", "utterance": "I met with a road accident near Dadar station yesterday evening and need to file a claim", "intent": "INSURANCE"}
+{"id": "hard_intent_024", "split": "hard", "language": "en", "utterance": "My delivery bike skidded in the rain and my right wrist is injured, help with insurance", "intent": "INSURANCE"}
+{"id": "hard_intent_025", "split": "hard", "language": "en", "utterance": "What documents are needed for a hospital cash and vehicle damage claim?", "intent": "INSURANCE"}
+{"id": "hard_intent_026", "split": "hard", "language": "en", "utterance": "A car rear-ended my scooter during a Swiggy shift, start an accident claim", "intent": "INSURANCE"}
+{"id": "hard_intent_027", "split": "hard", "language": "hi", "utterance": "कल रात मेरी बाइक फिसल गई थी, एक्सीडेंट इंश्योरेंस क्लेम भरना है", "intent": "INSURANCE"}
+{"id": "hard_intent_028", "split": "hard", "language": "hi", "utterance": "डिलीवरी करते समय कार ने टक्कर मार दी, पैर में चोट आई है", "intent": "INSURANCE"}
+{"id": "hard_intent_029", "split": "hard", "language": "hi", "utterance": "दुर्घटना बीमा क्लेम के लिए कौन से दस्तावेज़ चाहिए?", "intent": "INSURANCE"}
+{"id": "hard_intent_030", "split": "hard", "language": "mr", "utterance": "काल रात्री माझी दुचाकी घसरली, अपघात विमा क्लेम भरायचा आहे", "intent": "INSURANCE"}
+{"id": "hard_intent_031", "split": "hard", "language": "mr", "utterance": "डिलिव्हरी करताना रिक्षाने धडक दिली, हाताला दुखापत झाली आहे", "intent": "INSURANCE"}
+{"id": "hard_intent_032", "split": "hard", "language": "mr", "utterance": "अपघात क्लेमसाठी कोणती कागदपत्रे लागतात?", "intent": "INSURANCE"}
+{"id": "hard_intent_033", "split": "hard", "language": "romanized_mr", "utterance": "Kal ratri mazi bike ghasarli, accident claim bharaycha aahe", "intent": "INSURANCE"}
+{"id": "hard_intent_034", "split": "hard", "language": "romanized_mr", "utterance": "Delivery kartana apghat jhala, headlight tutli aahe insurance madat kara", "intent": "INSURANCE"}
+{"id": "hard_intent_035", "split": "hard", "language": "hinglish", "utterance": "Bandra highway par bike gir gayi thi, hospital gaya tha, claim form bharna hai", "intent": "INSURANCE"}
+{"id": "hard_intent_036", "split": "hard", "language": "en", "utterance": "Help me prepare the accident insurance summary for my shift crash", "intent": "INSURANCE"}
+{"id": "hard_intent_037", "split": "hard", "language": "hinglish", "utterance": "Mujhe ek call aaya ki Swiggy bonus release karne ke liye ₹500 bhejo, kya yeh scam hai?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_038", "split": "hard", "language": "hinglish", "utterance": "Yeh SMS dekho — KYC update nahi kiya toh account block hoga, asli hai kya?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_039", "split": "hard", "language": "hinglish", "utterance": "Ek banda QR scan karke UPI PIN daalne ko bol raha hai cashback ke liye, check karo", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_040", "split": "hard", "language": "hinglish", "utterance": "WhatsApp par part time job ka message aaya hai, safe hai ya fraud?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_041", "split": "hard", "language": "en", "utterance": "Check if this electricity disconnection SMS is a scam or real", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_042", "split": "hard", "language": "en", "utterance": "Someone calling as Zomato support wants me to install AnyDesk, is this genuine?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_043", "split": "hard", "language": "en", "utterance": "Verify this screenshot of a loan approval message asking for ₹1,000 advance fee", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_044", "split": "hard", "language": "en", "utterance": "Is this shortened link for traffic e-challan payment legitimate?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_045", "split": "hard", "language": "hi", "utterance": "यह संदेश देखें — केवाईसी अपडेट करने के लिए लिंक दिया है, क्या यह फ्रॉड है?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_046", "split": "hard", "language": "hi", "utterance": "कॉलर बोनस देने के लिए 500 रुपये मांग रहा है, क्या यह असली है?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_047", "split": "hard", "language": "hi", "utterance": "क्यूआर कोड स्कैन करके पिन डालने वाला मैसेज सही है या धोखा?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_048", "split": "hard", "language": "mr", "utterance": "हा मेसेज तपासा — केवायसी अपडेट नाही केले तर खाते बंद होईल असे लिहिले आहे", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_049", "split": "hard", "language": "mr", "utterance": "कोणीतरी बोनससाठी ५०० रुपये मागत आहे, हा फ्रॉड आहे का?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_050", "split": "hard", "language": "mr", "utterance": "व्हॉट्सॲपवर आलेली लिंक सुरक्षित आहे का ते सांगा", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_051", "split": "hard", "language": "romanized_mr", "utterance": "Ha message check kara — bank khata band hoil asa SMS aala aahe, scam aahe ka?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_052", "split": "hard", "language": "romanized_mr", "utterance": "Ek caller AnyDesk install karayla sangtoy, he khara aahe ka?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_053", "split": "hard", "language": "hinglish", "utterance": "Bank se KYC link aaya hai bit.ly wala, open karu ya nahi?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_054", "split": "hard", "language": "en", "utterance": "Can you check whether this courier customs fee message is a scam?", "intent": "FRAUD_CHECK"}
+{"id": "hard_intent_055", "split": "hard", "language": "hinglish", "utterance": "Maine 2500 transfer kar diye fake support ko aur ab phone nahi utha raha", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_056", "split": "hard", "language": "hinglish", "utterance": "Bina meri marzi ke mere bank account se 6000 rupaye kat gaye", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_057", "split": "hard", "language": "hinglish", "utterance": "Galti se maine caller ko OTP bata diya aur 4000 nikal gaye", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_058", "split": "hard", "language": "hinglish", "utterance": "AnyDesk install karwa kar usne mere account se 9500 uda diye", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_059", "split": "hard", "language": "en", "utterance": "I just transferred Rs 3,000 to a fake loan agent and he blocked my number", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_060", "split": "hard", "language": "en", "utterance": "Unauthorized debit of Rs 7,500 happened from my savings account without OTP", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_061", "split": "hard", "language": "en", "utterance": "I shared my UPI PIN on a fake cashback QR and Rs 2,000 was stolen", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_062", "split": "hard", "language": "en", "utterance": "My bank account was hacked and Rs 12,000 is gone, help me report immediately", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_063", "split": "hard", "language": "hi", "utterance": "मेरे खाते से बिना अनुमति के 5000 रुपये कट गए, तुरंत मदद करें", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_064", "split": "hard", "language": "hi", "utterance": "मैंने फर्जी कॉलर को 2500 रुपये भेज दिए और अब फोन बंद है", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_065", "split": "hard", "language": "hi", "utterance": "मैंने गलती से ओटीपी बता दिया और पैसे कट गए", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_066", "split": "hard", "language": "mr", "utterance": "माझ्या खात्यातून परवानगीशिवाय ४५०० रुपये कापले गेले आहेत", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_067", "split": "hard", "language": "mr", "utterance": "मी फेक सपोर्टला २००० रुपये पाठवले आणि आता तो फोन उचलत नाही", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_068", "split": "hard", "language": "mr", "utterance": "मी चुकून ओटीपी सांगितला आणि ३००० रुपये गेले", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_069", "split": "hard", "language": "romanized_mr", "utterance": "Mazya khatyatun parvanagishivay 5000 rupaye kaple gele", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_070", "split": "hard", "language": "romanized_mr", "utterance": "Mi 2500 pathavle fake bonus sathi ani aata phone band aahe", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_071", "split": "hard", "language": "hinglish", "utterance": "Mere khate se raat ko bina OTP 8000 nikal gaye, 1930 complaint karni hai", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_072", "split": "hard", "language": "en", "utterance": "I installed TeamViewer for a fake bank caller and money is getting debited", "intent": "FRAUD_LOST_MONEY"}
+{"id": "hard_intent_073", "split": "hard", "language": "hinglish", "utterance": "Petrol pump par UPI payment fail ho gaya par ₹500 account se kat gaye", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_074", "split": "hard", "language": "hinglish", "utterance": "Galti se galat UPI ID par ₹800 bhej diye, complaint draft banana hai", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_075", "split": "hard", "language": "hinglish", "utterance": "Is mahine meri ₹2,700 EMI do baar kat gayi, duplicate debit refund complaint likho", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_076", "split": "hard", "language": "hinglish", "utterance": "ATM se cash nahi nikla par ₹2,000 kat gaye, bank ko complaint karni hai", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_077", "split": "hard", "language": "en", "utterance": "UPI payment failed at a shop but Rs 450 was deducted from my bank account", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_078", "split": "hard", "language": "en", "utterance": "Help me draft a bank complaint for a duplicate EMI deduction of Rs 2,700", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_079", "split": "hard", "language": "en", "utterance": "I sent Rs 900 to the wrong UPI ID by mistake, how do I file a reversal dispute?", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_080", "split": "hard", "language": "en", "utterance": "My Swiggy weekly payout is stuck and not credited to my bank account", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_081", "split": "hard", "language": "hi", "utterance": "पेट्रोल पंप पर यूपीआई पेमेंट फेल हो गया लेकिन 500 रुपये कट गए, शिकायत लिखनी है", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_082", "split": "hard", "language": "hi", "utterance": "गलती से गलत यूपीआई आईडी पर 700 रुपये भेज दिए, बैंक को शिकायत कैसे करें?", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_083", "split": "hard", "language": "hi", "utterance": "एटीएम से पैसे नहीं निकले पर खाते से 2000 रुपये कट गए", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_084", "split": "hard", "language": "mr", "utterance": "माझे यूपीआय पेमेंट फेल झाले पण खात्यातून ४०० रुपये कापले गेले, तक्रार करायची आहे", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_085", "split": "hard", "language": "mr", "utterance": "चुकून चुकीच्या यूपीआय आयडीवर ६०० रुपये पाठवले, परताव्यासाठी तक्रार लिहा", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_086", "split": "hard", "language": "mr", "utterance": "माझा हप्ता या महिन्यात दोनदा कापला गेला आहे, बँकेत तक्रार करायची आहे", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_087", "split": "hard", "language": "romanized_mr", "utterance": "Petrol pump var UPI fail jhale pan 400 rupaye kaple gele, complaint karaychi aahe", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_088", "split": "hard", "language": "romanized_mr", "utterance": "Chukun chukichya UPI ID var 800 pathavle, bank complaint draft banva", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_089", "split": "hard", "language": "hinglish", "utterance": "Merchant ko QR payment pending atak gaya hai ₹350 ka, refund complaint chahiye", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_090", "split": "hard", "language": "en", "utterance": "Draft an NPCI dispute for my failed FASTag recharge debit of Rs 500", "intent": "PAYMENT_COMPLAINT"}
+{"id": "hard_intent_091", "split": "hard", "language": "hinglish", "utterance": "Mera purana insurance claim ka status kya hai?", "intent": "TRACK_CASE"}
+{"id": "hard_intent_092", "split": "hard", "language": "hinglish", "utterance": "Jo complaint maine kal darj ki thi uska update dikhao", "intent": "TRACK_CASE"}
+{"id": "hard_intent_093", "split": "hard", "language": "hinglish", "utterance": "Mera saved case status check karo", "intent": "TRACK_CASE"}
+{"id": "hard_intent_094", "split": "hard", "language": "hinglish", "utterance": "Pichle hafte jo fraud complaint file ki thi uska progress kya hai?", "intent": "TRACK_CASE"}
+{"id": "hard_intent_095", "split": "hard", "language": "en", "utterance": "Check the status of my open insurance claim", "intent": "TRACK_CASE"}
+{"id": "hard_intent_096", "split": "hard", "language": "en", "utterance": "Track my bank dispute reference number from yesterday", "intent": "TRACK_CASE"}
+{"id": "hard_intent_097", "split": "hard", "language": "en", "utterance": "Show me my recent cases and their current status", "intent": "TRACK_CASE"}
+{"id": "hard_intent_098", "split": "hard", "language": "en", "utterance": "Has there been any update on my submitted claim?", "intent": "TRACK_CASE"}
+{"id": "hard_intent_099", "split": "hard", "language": "hi", "utterance": "मेरे पुराने क्लेम का स्टेटस क्या है?", "intent": "TRACK_CASE"}
+{"id": "hard_intent_100", "split": "hard", "language": "hi", "utterance": "मेरी दर्ज की गई शिकायत का अपडेट दिखाएं", "intent": "TRACK_CASE"}
+{"id": "hard_intent_101", "split": "hard", "language": "hi", "utterance": "मेरे केस की स्थिति जांचें", "intent": "TRACK_CASE"}
+{"id": "hard_intent_102", "split": "hard", "language": "mr", "utterance": "माझ्या जुन्या क्लेमचे स्टेटस काय आहे?", "intent": "TRACK_CASE"}
+{"id": "hard_intent_103", "split": "hard", "language": "mr", "utterance": "मी नोंदवलेल्या तक्रारीचा अपडेट दाखवा", "intent": "TRACK_CASE"}
+{"id": "hard_intent_104", "split": "hard", "language": "mr", "utterance": "माझ्या केसची सद्यस्थिती तपासा", "intent": "TRACK_CASE"}
+{"id": "hard_intent_105", "split": "hard", "language": "romanized_mr", "utterance": "Mazya junya claim cha status kay aahe?", "intent": "TRACK_CASE"}
+{"id": "hard_intent_106", "split": "hard", "language": "romanized_mr", "utterance": "Mazi complaint status check kara", "intent": "TRACK_CASE"}
+{"id": "hard_intent_107", "split": "hard", "language": "hinglish", "utterance": "Mera ticket number status batao", "intent": "TRACK_CASE"}
+{"id": "hard_intent_108", "split": "hard", "language": "en", "utterance": "Where can I see the status of my pending cases?", "intent": "TRACK_CASE"}
+{"id": "hard_intent_109", "split": "hard", "language": "hinglish", "utterance": "Namaste Saathi, kaise ho?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_110", "split": "hard", "language": "hinglish", "utterance": "Shukriya madad ke liye", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_111", "split": "hard", "language": "hinglish", "utterance": "Aaj Mumbai mein barish hogi kya?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_112", "split": "hard", "language": "en", "utterance": "Good morning, how are you today?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_113", "split": "hard", "language": "en", "utterance": "Thank you so much for your help", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_114", "split": "hard", "language": "en", "utterance": "What can you help me with?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_115", "split": "hard", "language": "en", "utterance": "Tell me a joke", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_116", "split": "hard", "language": "hi", "utterance": "नमस्ते साथी, आप कैसे हैं?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_117", "split": "hard", "language": "hi", "utterance": "मदद के लिए धन्यवाद", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_118", "split": "hard", "language": "hi", "utterance": "आज मौसम कैसा है?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_119", "split": "hard", "language": "mr", "utterance": "नमस्कार साथी, कसे आहात?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_120", "split": "hard", "language": "mr", "utterance": "मदतीबद्दल धन्यवाद", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_121", "split": "hard", "language": "mr", "utterance": "आज हवामान कसे आहे?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_122", "split": "hard", "language": "romanized_mr", "utterance": "Namaskar Saathi, kase aahat?", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_123", "split": "hard", "language": "romanized_mr", "utterance": "Dhanyawad madat kelyabaddal", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_124", "split": "hard", "language": "en", "utterance": "Hello there", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_125", "split": "hard", "language": "en", "utterance": "Okay got it, bye", "intent": "SMALLTALK_OR_UNKNOWN"}
+{"id": "hard_intent_126", "split": "hard", "language": "hinglish", "utterance": "Theek hai samajh gaya, dhanyavaad", "intent": "SMALLTALK_OR_UNKNOWN"}

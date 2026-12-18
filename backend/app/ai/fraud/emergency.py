@@ -23,7 +23,9 @@ class EmergencyDetectionResult:
 
 
 @lru_cache(maxsize=1)
-def _load_triggers() -> tuple[str, list[tuple[str, str, list[re.Pattern[str]]]], list[re.Pattern[str]]]:
+def _load_triggers() -> tuple[
+    str, list[tuple[str, str, list[re.Pattern[str]]]], list[re.Pattern[str]]
+]:
     data = json.loads(_TRIGGERS_PATH.read_text(encoding="utf-8"))
     version = str(data.get("version", "1.0"))
     rules: list[tuple[str, str, list[re.Pattern[str]]]] = []

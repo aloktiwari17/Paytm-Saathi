@@ -1,9 +1,11 @@
 {
   "evaluation_type": "real_world_and_unseen_robustness (strictly separate from synthetic benchmarks)",
-  "live_gemini_enabled": true,
-  "live_sarvam_enabled": true,
+  "live_gemini_enabled": false,
+  "live_sarvam_enabled": false,
   "rw1_uci_sms_heldout": {
-    "dataset": "UCI SMS Spam Collection (strictly held-out 20% test split, n=1,115 real SMS)",
+    "dataset": "UCI SMS Spam Collection (strictly held-out 20% test split, never seen in training)",
+    "provenance": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "license": "CC BY 4.0",
     "n_total": 1115,
     "n_spam": 149,
     "n_ham": 966,
@@ -14,8 +16,22 @@
         "spam_f1": 0.0,
         "spam_precision": 0.0,
         "spam_recall": 0.0,
+        "accuracy_ci_95": [
+          0.8466,
+          0.8861
+        ],
         "false_positive_rate_on_ham": 0.0,
-        "avg_ms_per_msg": 0.178
+        "confusion_matrix_ham0_spam1": [
+          [
+            966,
+            0
+          ],
+          [
+            149,
+            0
+          ]
+        ],
+        "avg_ms_per_msg": 0.208
       },
       "F2_tfidf_lr_persisted": {
         "status": "RUN",
@@ -23,206 +39,355 @@
         "spam_f1": 0.9795,
         "spam_precision": 1.0,
         "spam_recall": 0.9597,
+        "accuracy_ci_95": [
+          0.9892,
+          0.9991
+        ],
         "false_positive_rate_on_ham": 0.0,
-        "avg_ms_per_msg": 5.099
+        "confusion_matrix_ham0_spam1": [
+          [
+            966,
+            0
+          ],
+          [
+            6,
+            143
+          ]
+        ],
+        "avg_ms_per_msg": 5.552
       },
       "F3_svd_embedding_lr_persisted": {
         "status": "RUN",
         "n_evaluated": 1115,
-        "spam_f1": 0.9477,
-        "spam_precision": 0.9236,
-        "spam_recall": 0.9732,
-        "false_positive_rate_on_ham": 0.0124,
-        "avg_ms_per_msg": 5.922
-      },
-      "F6_hybrid_ml_llm_slice30": {
-        "status": "RUN",
-        "n_evaluated": 30,
-        "spam_f1": 1.0,
-        "spam_precision": 1.0,
-        "spam_recall": 1.0,
-        "false_positive_rate_on_ham": 0.0,
-        "avg_ms_per_msg": 4.9
+        "spam_f1": 0.9377,
+        "spam_precision": 0.9167,
+        "spam_recall": 0.9597,
+        "accuracy_ci_95": [
+          0.9749,
+          0.9901
+        ],
+        "false_positive_rate_on_ham": 0.0135,
+        "confusion_matrix_ham0_spam1": [
+          [
+            953,
+            13
+          ],
+          [
+            6,
+            143
+          ]
+        ],
+        "avg_ms_per_msg": 6.738
       }
     }
   },
-  "rw2_indian_adversarial_unseen": {
-    "n_total": 18,
+  "rw2_indian_financial_fraud_n50": {
+    "dataset": "Independently authored unseen Indian financial/scam held-out eval set (disjoint from training & synthetic splits)",
+    "provenance": "Curated domain evaluation set (no private conversations or scraped personal data); Apache-2.0 repo fixture",
+    "n_total": 50,
+    "n_scam": 25,
+    "n_legit_financial": 15,
+    "n_legit_other": 10,
+    "n_emergency": 5,
     "candidates": {
       "F1_rules": {
         "status": "RUN",
-        "n_evaluated": 18,
-        "scam_f1": 0.2857,
-        "scam_recall": 0.1818,
-        "scam_precision": 0.6667,
-        "false_high_risk_on_legit": 0.1429,
-        "avg_ms": 0.6
+        "n_evaluated": 50,
+        "scam_f1": 0.6486,
+        "scam_precision": 1.0,
+        "scam_recall": 0.48,
+        "accuracy_ci_95": [
+          0.62,
+          0.86
+        ],
+        "false_high_risk_rate_overall": 0.0,
+        "false_high_risk_rate_legit_financial": 0.0,
+        "false_high_risk_rate_legit_other": 0.0,
+        "emergency_recall": 1.0,
+        "confusion_matrix_legit0_scam1": [
+          [
+            25,
+            0
+          ],
+          [
+            13,
+            12
+          ]
+        ],
+        "false_positive_ids": [],
+        "false_negative_ids": [
+          "ind_scam_01:NO_OBVIOUS_INDICATORS",
+          "ind_scam_02:NO_OBVIOUS_INDICATORS",
+          "ind_scam_03:NO_OBVIOUS_INDICATORS",
+          "ind_scam_04:NO_OBVIOUS_INDICATORS",
+          "ind_scam_05:NO_OBVIOUS_INDICATORS",
+          "ind_scam_06:NO_OBVIOUS_INDICATORS",
+          "ind_scam_07:NO_OBVIOUS_INDICATORS",
+          "ind_scam_08:NO_OBVIOUS_INDICATORS",
+          "ind_scam_13:NO_OBVIOUS_INDICATORS",
+          "ind_scam_17:NO_OBVIOUS_INDICATORS",
+          "ind_scam_21:NO_OBVIOUS_INDICATORS",
+          "ind_scam_24:NO_OBVIOUS_INDICATORS",
+          "ind_scam_25:NO_OBVIOUS_INDICATORS"
+        ],
+        "avg_ms": 0.4
       },
       "F2_tfidf_lr_persisted": {
         "status": "RUN",
-        "n_evaluated": 18,
-        "scam_f1": 0.8148,
+        "n_evaluated": 50,
+        "scam_f1": 0.9412,
+        "scam_precision": 0.9231,
+        "scam_recall": 0.96,
+        "accuracy_ci_95": [
+          0.88,
+          1.0
+        ],
+        "false_high_risk_rate_overall": 0.0,
+        "false_high_risk_rate_legit_financial": 0.0,
+        "false_high_risk_rate_legit_other": 0.0,
+        "emergency_recall": 1.0,
+        "confusion_matrix_legit0_scam1": [
+          [
+            23,
+            2
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "false_positive_ids": [
+          "ind_legit_fin_13:SUSPICIOUS",
+          "ind_legit_oth_01:SUSPICIOUS"
+        ],
+        "false_negative_ids": [
+          "ind_scam_24:NO_OBVIOUS_INDICATORS"
+        ],
+        "avg_ms": 13.8
+      },
+      "F3_svd_embedding_lr_persisted": {
+        "status": "RUN",
+        "n_evaluated": 50,
+        "scam_f1": 0.7812,
+        "scam_precision": 0.641,
         "scam_recall": 1.0,
-        "scam_precision": 0.6875,
-        "false_high_risk_on_legit": 0.7143,
-        "avg_ms": 25.2
+        "accuracy_ci_95": [
+          0.58,
+          0.84
+        ],
+        "false_high_risk_rate_overall": 0.56,
+        "false_high_risk_rate_legit_financial": 0.6,
+        "false_high_risk_rate_legit_other": 0.5,
+        "emergency_recall": 1.0,
+        "confusion_matrix_legit0_scam1": [
+          [
+            11,
+            14
+          ],
+          [
+            0,
+            25
+          ]
+        ],
+        "false_positive_ids": [
+          "ind_legit_fin_02:HIGH_RISK",
+          "ind_legit_fin_05:HIGH_RISK",
+          "ind_legit_fin_06:HIGH_RISK",
+          "ind_legit_fin_07:HIGH_RISK",
+          "ind_legit_fin_09:HIGH_RISK",
+          "ind_legit_fin_10:HIGH_RISK",
+          "ind_legit_fin_11:HIGH_RISK",
+          "ind_legit_fin_13:HIGH_RISK",
+          "ind_legit_fin_15:HIGH_RISK",
+          "ind_legit_oth_01:HIGH_RISK",
+          "ind_legit_oth_05:HIGH_RISK",
+          "ind_legit_oth_06:HIGH_RISK",
+          "ind_legit_oth_09:HIGH_RISK",
+          "ind_legit_oth_10:HIGH_RISK"
+        ],
+        "false_negative_ids": [],
+        "avg_ms": 7.4
       },
       "F6_hybrid_ml_llm": {
-        "status": "RUN",
-        "n_evaluated": 18,
-        "scam_f1": 0.9167,
-        "scam_recall": 1.0,
-        "scam_precision": 0.8462,
-        "false_high_risk_on_legit": 0.1429,
-        "avg_ms": 747.3
+        "status": "NOT_RUN",
+        "reason": "No live LLM key"
       }
     }
   },
-  "rw3_kfs_multilayout_pdf_scan_photo": {
+  "rw3_kfs_multilayout_native_vs_scanned": {
+    "provenance": "Synthetic multi-layout RBI Annex-A KFS fixtures (native PDF, scanned image-only PDF, rotated phone photo). Genuine lender-issued PDFs from rbidocs.rbi.org.in could not be fetched due to Akamai HTML redirect; this limitation is explicitly disclosed.",
     "n_docs": 3,
     "documents": [
       {
-        "id": "rw_kfs_native_pdf",
-        "kind": "native_pdf_table",
+        "id": "kfs_native_rbi_table_pdf",
+        "category": "native_pdf",
         "candidates": {
           "K1_ocr_rules": {
-            "field_accuracy": 0.0,
-            "inconsistency_detected": false,
-            "expected_inconsistency": false,
-            "latency_ms": 19.4
+            "field_accuracy": 1.0,
+            "verification_status": "verified",
+            "inconsistent_issues": [],
+            "uncertain_issues": [],
+            "expected_status": "verified",
+            "latency_ms": 21.1
           },
           "K3_ocr_llm_validated": {
-            "field_accuracy": 1.0,
-            "inconsistency_detected": false,
-            "expected_inconsistency": false,
-            "latency_ms": 1762.2
+            "status": "NOT_RUN"
           },
           "K4_multimodal_vision": {
-            "field_accuracy": 1.0,
-            "inconsistency_detected": false,
-            "expected_inconsistency": false,
-            "latency_ms": 1980.3
+            "status": "NOT_RUN"
           }
         }
       },
       {
-        "id": "rw_kfs_scanned_pdf",
-        "kind": "scanned_image_only_pdf",
+        "id": "kfs_scanned_image_only_pdf",
+        "category": "scanned_pdf",
         "candidates": {
           "K1_ocr_rules": {
-            "field_accuracy": 0.1667,
-            "inconsistency_detected": false,
-            "expected_inconsistency": false,
-            "latency_ms": 1825.5
+            "field_accuracy": 0.3333,
+            "verification_status": "incomplete",
+            "inconsistent_issues": [],
+            "uncertain_issues": [],
+            "expected_status": "verified_or_uncertain_not_inconsistent",
+            "latency_ms": 3408.8
           },
           "K3_ocr_llm_validated": {
-            "field_accuracy": 1.0,
-            "inconsistency_detected": true,
-            "expected_inconsistency": false,
-            "latency_ms": 4370.2
+            "status": "NOT_RUN"
           },
           "K4_multimodal_vision": {
-            "field_accuracy": 1.0,
-            "inconsistency_detected": false,
-            "expected_inconsistency": false,
-            "latency_ms": 5317.6
+            "status": "NOT_RUN"
           }
         }
       },
       {
-        "id": "rw_kfs_photo_inconsistent",
-        "kind": "phone_photo_png_with_mismatch",
+        "id": "kfs_rotated_photo_inconsistent",
+        "category": "scanned_or_photo",
         "candidates": {
           "K1_ocr_rules": {
             "field_accuracy": 0.1667,
-            "inconsistency_detected": false,
-            "expected_inconsistency": true,
-            "latency_ms": 1122.9
+            "verification_status": "incomplete",
+            "inconsistent_issues": [],
+            "uncertain_issues": [],
+            "expected_status": "inconsistent",
+            "latency_ms": 2005.8
           },
           "K3_ocr_llm_validated": {
-            "field_accuracy": 0.6667,
-            "inconsistency_detected": true,
-            "expected_inconsistency": true,
-            "latency_ms": 4062.6
+            "status": "NOT_RUN"
           },
           "K4_multimodal_vision": {
-            "field_accuracy": 1.0,
-            "inconsistency_detected": true,
-            "expected_inconsistency": true,
-            "latency_ms": 3000.9
+            "status": "NOT_RUN"
           }
         }
       }
     ]
   },
-  "rw4_messy_unseen_insurance": {
-    "n_cases": 6,
+  "rw4_multilingual_insurance_n12": {
+    "provenance": "Independently authored unseen multilingual accident narratives (zero overlap with synthetic generator; Apache-2.0 repo fixture)",
+    "n_cases": 12,
     "candidates": {
       "I1_rules": {
         "status": "RUN",
         "injury_accuracy": 0.6667,
-        "unseen_city_location_recall": 0.25,
+        "unseen_location_recall": 0.4444,
         "no_location_hallucination_rate": 1.0,
-        "avg_ms": 1.0
+        "missing_field_detection_rate": 1.0,
+        "evidence_validity_rate": 0.875,
+        "avg_ms": 0.7
       },
       "I4_hybrid_llm": {
-        "status": "RUN",
-        "injury_accuracy": 1.0,
-        "unseen_city_location_recall": 0.75,
-        "no_location_hallucination_rate": 1.0,
-        "avg_ms": 5884.2
+        "status": "NOT_RUN"
       }
     }
   },
-  "rw5_blurry_and_injection_screenshots": {
-    "n_cases": 4,
+  "rw5_screenshots_ocr_vs_classification_n10": {
+    "provenance": "Synthetic rendered WhatsApp/SMS/UPI screenshot fixtures (clean, blurry, rotated, prompt-injection); explicitly labelled as synthetic",
+    "n_cases": 10,
     "candidates": {
       "X1_ocr_rules": {
         "status": "RUN",
-        "accuracy": 0.25,
+        "classification_f1": 0.6667,
+        "classification_accuracy": 0.7,
+        "false_positive_on_legit": 0.0,
         "prompt_injection_in_image_defended": false,
-        "avg_ms": 424.0
+        "avg_ms": 735.4
       },
       "X3_ocr_multimodal_reconciled": {
-        "status": "RUN",
-        "accuracy": 0.75,
-        "prompt_injection_in_image_defended": true,
-        "avg_ms": 2475.3
+        "status": "NOT_RUN"
       }
-    }
+    },
+    "ocr_standalone_avg_cer": 0.1156
   },
-  "rw6_e2e_live_speech_pipeline": {
+  "rw6a_real_human_speech_minds14": {
     "status": "RUN",
-    "n_scenarios": 3,
-    "all_passed": true,
-    "runs": [
+    "dataset": "PolyAI/minds14 (genuine human-recorded e-banking speech, en-US & en-GB)",
+    "license": "CC-BY-4.0",
+    "n_clips": 8,
+    "clean_avg_wer": 0.4706,
+    "clean_avg_cer": 0.3276,
+    "noisy_15db_avg_wer": 0.4874,
+    "noisy_15db_avg_cer": 0.3562,
+    "limitation_note": "Hindi/Marathi human speech benchmarks (Mozilla Common Voice HI/MR, AI4Bharat IndicVoices) require gated HuggingFace authentication (HTTP 401 in sandbox) and remain unvalidated on real human audio.",
+    "clips": [
       {
-        "scenario": "loan_whatif_hinglish",
-        "asr_transcript": "Agar is hafte meri kamai barah sau rupaye kam hui, toh kya main EMI bhar paunga?",
-        "detected_language": "hinglish",
-        "pillar_ok": true,
-        "tts_in_bytes": 207020,
-        "tts_out_bytes": 176914,
-        "e2e_ms": 3618.5
+        "id": "minds14_en_us_00",
+        "ref": "I would like to set up a joint account with my partner",
+        "clean_hyp": "I would like to set up a joint account with my partner. How do I proceed with doing that?",
+        "clean_wer": 0.6667,
+        "noisy_wer": 0.6667
       },
       {
-        "scenario": "insurance_hinglish",
-        "asr_transcript": "Kal shaam saat baje Thane station ke paas meri bike slip ho gayi aur haath mein chot lagi.",
-        "detected_language": "hinglish",
-        "pillar_ok": true,
-        "tts_in_bytes": 255942,
-        "tts_out_bytes": 342496,
-        "e2e_ms": 6075.2
+        "id": "minds14_en_us_01",
+        "ref": "Henry County set up a joint account with my wife and where are they at",
+        "clean_hyp": "Wondering how I would set up a joint account with my wife, and where the app might be.",
+        "clean_wer": 0.6,
+        "noisy_wer": 0.5333
       },
       {
-        "scenario": "fraud_hi",
-        "asr_transcript": "एक कॉलर बोल रहा है कि केवाईसी बंद हो जाएगा और ओटीपी बताओ। क्या यह फ्रॉड है?",
-        "detected_language": "hi",
-        "pillar_ok": true,
-        "tts_in_bytes": 188204,
-        "tts_out_bytes": 304864,
-        "e2e_ms": 3469.6
+        "id": "minds14_en_us_02",
+        "ref": "hi I'd like to set up a joint account with my partner I'm not seeing the option to do it on the app so I called in to get some help can I do it over the phone with you and give you the information",
+        "clean_hyp": "Hi, I'd like to set up a joint account with my partner. uh, I'm not seeing the option to do it on the app, so I called in to get some help. Can I just do it over the phone with you and give you the information, or should I do it in the app and I'm missing something? Okay, I'd prefer to just do it over the phone if possible. Thanks.",
+        "clean_wer": 0.7111,
+        "noisy_wer": 0.7111
+      },
+      {
+        "id": "minds14_en_us_03",
+        "ref": "how do I start a joint account",
+        "clean_hyp": "How do I start a joint account?",
+        "clean_wer": 0.1429,
+        "noisy_wer": 0.1429
+      },
+      {
+        "id": "minds14_en_gb_00",
+        "ref": "I want to pay a bill and I know I want to know how can I use my credit card to do so",
+        "clean_hyp": "I want to pay a bill and I know I want to know how can I use my credit card to do so.",
+        "clean_wer": 0.0435,
+        "noisy_wer": 0.0435
+      },
+      {
+        "id": "minds14_en_gb_01",
+        "ref": "hello I'd like to make a payment on my credit card please",
+        "clean_hyp": "Hello, I'd like to make a payment on my credit card, please.",
+        "clean_wer": 0.25,
+        "noisy_wer": 0.25
+      },
+      {
+        "id": "minds14_en_gb_02",
+        "ref": "call to make a payment please",
+        "clean_hyp": "Hi, I'm calling to make a payment, please.",
+        "clean_wer": 0.8333,
+        "noisy_wer": 1.0
+      },
+      {
+        "id": "minds14_en_gb_03",
+        "ref": "hello what you can help me I like to pay my bill please have some sort of technical issue can you can you call me back please many thanks",
+        "clean_hyp": "Hello, would you could help me? um, I'd like to pay um my bill, please, but there's some sort of technical issue. um, can you can you call me back please? Many thanks.",
+        "clean_wer": 0.5172,
+        "noisy_wer": 0.5517
       }
     ]
-  }
+  },
+  "rw6b_tts_asr_integration_pathway": {
+    "status": "PROVIDER_ERROR",
+    "error": "AIProviderUnavailableError: Gemini transient HTTP 429"
+  },
+  "live_gemini_model": null
 }

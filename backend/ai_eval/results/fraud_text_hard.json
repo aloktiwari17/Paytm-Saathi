@@ -1,0 +1,701 @@
+{
+  "task": "fraud_text",
+  "split": "hard",
+  "n_samples": 212,
+  "candidates": {
+    "F1": {
+      "status": "RUN",
+      "n_samples": 212,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.712,
+      "ci_95": [
+        0.6645,
+        0.764
+      ],
+      "high_risk_recall": 0.8636,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 1.0,
+      "accuracy": 0.8208,
+      "latency_p50_ms": 0.31,
+      "latency_p95_ms": 0.43,
+      "by_language": {
+        "en": 0.8611,
+        "hi": 0.7586,
+        "hinglish": 0.8333,
+        "mr": 0.8148,
+        "romanized_mr": 0.75
+      },
+      "top_confusions": [
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 23
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 14
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "SUSPICIOUS",
+          "count": 1
+        }
+      ]
+    },
+    "F2": {
+      "status": "RUN",
+      "n_samples": 212,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8695,
+      "ci_95": [
+        0.8087,
+        0.9169
+      ],
+      "high_risk_recall": 0.9818,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 1.0,
+      "accuracy": 0.9198,
+      "latency_p50_ms": 5.25,
+      "latency_p95_ms": 5.98,
+      "by_language": {
+        "en": 0.9028,
+        "hi": 0.8966,
+        "hinglish": 0.9833,
+        "mr": 0.8148,
+        "romanized_mr": 0.9583
+      },
+      "top_confusions": [
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 9
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "HIGH_RISK",
+          "count": 4
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "SUSPICIOUS",
+          "count": 2
+        },
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "SUSPICIOUS",
+          "count": 2
+        }
+      ]
+    },
+    "F3_tfidf_svd_lr": {
+      "status": "RUN",
+      "n_samples": 212,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.7575,
+      "ci_95": [
+        0.6803,
+        0.8245
+      ],
+      "high_risk_recall": 0.9909,
+      "false_high_risk_on_legit": 0.2615,
+      "emergency_recall": 1.0,
+      "accuracy": 0.8113,
+      "latency_p50_ms": 5.3,
+      "latency_p95_ms": 5.82,
+      "by_language": {
+        "en": 0.7778,
+        "hi": 0.7586,
+        "hinglish": 0.8667,
+        "mr": 0.8148,
+        "romanized_mr": 0.8333
+      },
+      "top_confusions": [
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "HIGH_RISK",
+          "count": 17
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "HIGH_RISK",
+          "count": 10
+        },
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "SUSPICIOUS",
+          "count": 6
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 3
+        },
+        {
+          "gold": "INSUFFICIENT_INFORMATION",
+          "pred": "SUSPICIOUS",
+          "count": 2
+        }
+      ]
+    },
+    "F3_multilingual_embed_lr": {
+      "status": "RUN",
+      "n_samples": 212,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8466,
+      "ci_95": [
+        0.7869,
+        0.8929
+      ],
+      "high_risk_recall": 0.9364,
+      "false_high_risk_on_legit": 0.1538,
+      "emergency_recall": 1.0,
+      "accuracy": 0.8585,
+      "latency_p50_ms": 12.46,
+      "latency_p95_ms": 16.14,
+      "by_language": {
+        "en": 0.7917,
+        "hi": 0.8621,
+        "hinglish": 0.9167,
+        "mr": 0.963,
+        "romanized_mr": 0.7917
+      },
+      "top_confusions": [
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "HIGH_RISK",
+          "count": 10
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "HIGH_RISK",
+          "count": 7
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 4
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "SUSPICIOUS",
+          "count": 3
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 3
+        }
+      ]
+    },
+    "F_ENSEMBLE": {
+      "status": "RUN",
+      "n_samples": 212,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8695,
+      "ci_95": [
+        0.8087,
+        0.9169
+      ],
+      "high_risk_recall": 0.9818,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 1.0,
+      "accuracy": 0.9198,
+      "latency_p50_ms": 5.38,
+      "latency_p95_ms": 5.95,
+      "by_language": {
+        "en": 0.9028,
+        "hi": 0.8966,
+        "hinglish": 0.9833,
+        "mr": 0.8148,
+        "romanized_mr": 0.9583
+      },
+      "top_confusions": [
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 9
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "HIGH_RISK",
+          "count": 4
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "SUSPICIOUS",
+          "count": 2
+        },
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "SUSPICIOUS",
+          "count": 2
+        }
+      ]
+    },
+    "F4": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "F5": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "F6": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  },
+  "paired_bootstrap_diffs": {
+    "F_ENSEMBLE_minus_F1": {
+      "diff": 0.1575,
+      "ci_95": [
+        0.0926,
+        0.2198
+      ],
+      "significant": true
+    },
+    "F_ENSEMBLE_minus_F2": {
+      "diff": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "significant": false
+    },
+    "F_ENSEMBLE_minus_F3_tfidf_svd_lr": {
+      "diff": 0.112,
+      "ci_95": [
+        0.0407,
+        0.1903
+      ],
+      "significant": true
+    },
+    "F_ENSEMBLE_minus_F3_multilingual_embed_lr": {
+      "diff": 0.0229,
+      "ci_95": [
+        -0.0364,
+        0.0877
+      ],
+      "significant": false
+    }
+  },
+  "uci_sms_heldout_benchmark": {
+    "F1": {
+      "n_samples": 1115,
+      "macro_f1": 0.4642,
+      "ci_95": [
+        0.4582,
+        0.4698
+      ],
+      "spam_recall": 0.0,
+      "false_positive_on_ham": 0.0
+    },
+    "F2": {
+      "n_samples": 1115,
+      "macro_f1": 0.9882,
+      "ci_95": [
+        0.9781,
+        0.998
+      ],
+      "spam_recall": 0.9597,
+      "false_positive_on_ham": 0.0
+    },
+    "F3_tfidf_svd_lr": {
+      "n_samples": 1115,
+      "macro_f1": 0.9528,
+      "ci_95": [
+        0.9333,
+        0.9691
+      ],
+      "spam_recall": 0.9463,
+      "false_positive_on_ham": 0.0176
+    },
+    "F_ENSEMBLE": {
+      "n_samples": 1115,
+      "macro_f1": 0.9882,
+      "ci_95": [
+        0.9781,
+        0.998
+      ],
+      "spam_recall": 0.9597,
+      "false_positive_on_ham": 0.0
+    }
+  },
+  "blind_probe_benchmark": {
+    "F1": {
+      "n_samples": 120,
+      "macro_f1": 0.7894,
+      "ci_95": [
+        0.6247,
+        0.887
+      ],
+      "high_risk_recall": 0.7286,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 1.0,
+      "accuracy": 0.8,
+      "latency_p50_ms": 0.37,
+      "latency_p95_ms": 0.52,
+      "by_language": {
+        "en": 0.8333,
+        "hi": 0.6,
+        "hinglish": 0.7857,
+        "mr": 0.8182,
+        "romanized_mr": 0.8889
+      },
+      "by_scam_type": {
+        "account_suspension_threat": 0.0,
+        "advance_fee_incentive": 0.8182,
+        "duplicate_emi_debit": 1.0,
+        "fake_customer_support_impersonation": 0.5882,
+        "fake_kyc": 0.6154,
+        "fake_loan_offer": 0.6667,
+        "legitimate_message": 1.0,
+        "payment_failed_deducted": 1.0,
+        "payout_not_received": 1.0,
+        "qr_collect_request": 0.8,
+        "remote_access_app": 1.0,
+        "unauthorized_debit": 1.0,
+        "unknown": 1.0,
+        "wrong_transfer": 1.0
+      },
+      "top_confusions": [
+        {
+          "gold": "HIGH_RISK",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 19
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 5
+        }
+      ]
+    },
+    "F2": {
+      "n_samples": 120,
+      "macro_f1": 0.9816,
+      "ci_95": [
+        0.9265,
+        1.0
+      ],
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 1.0,
+      "accuracy": 0.9917,
+      "latency_p50_ms": 5.51,
+      "latency_p95_ms": 6.11,
+      "by_language": {
+        "en": 0.9792,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "by_scam_type": {
+        "account_suspension_threat": 1.0,
+        "advance_fee_incentive": 1.0,
+        "duplicate_emi_debit": 1.0,
+        "fake_customer_support_impersonation": 0.9412,
+        "fake_kyc": 1.0,
+        "fake_loan_offer": 1.0,
+        "legitimate_message": 1.0,
+        "payment_failed_deducted": 1.0,
+        "payout_not_received": 1.0,
+        "qr_collect_request": 1.0,
+        "remote_access_app": 1.0,
+        "unauthorized_debit": 1.0,
+        "unknown": 1.0,
+        "wrong_transfer": 1.0
+      },
+      "top_confusions": [
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "HIGH_RISK",
+          "count": 1
+        }
+      ]
+    },
+    "F3_tfidf_svd_lr": {
+      "n_samples": 120,
+      "macro_f1": 0.7857,
+      "ci_95": [
+        0.6644,
+        0.8593
+      ],
+      "high_risk_recall": 0.9714,
+      "false_high_risk_on_legit": 0.225,
+      "emergency_recall": 1.0,
+      "accuracy": 0.825,
+      "latency_p50_ms": 5.66,
+      "latency_p95_ms": 6.19,
+      "by_language": {
+        "en": 0.6667,
+        "hi": 1.0,
+        "hinglish": 0.9048,
+        "mr": 0.9091,
+        "romanized_mr": 1.0
+      },
+      "by_scam_type": {
+        "account_suspension_threat": 1.0,
+        "advance_fee_incentive": 1.0,
+        "duplicate_emi_debit": 1.0,
+        "fake_customer_support_impersonation": 0.9412,
+        "fake_kyc": 0.7692,
+        "fake_loan_offer": 1.0,
+        "legitimate_message": 0.4643,
+        "payment_failed_deducted": 0.75,
+        "payout_not_received": 0.5,
+        "qr_collect_request": 1.0,
+        "remote_access_app": 1.0,
+        "unauthorized_debit": 1.0,
+        "unknown": 1.0,
+        "wrong_transfer": 1.0
+      },
+      "top_confusions": [
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "HIGH_RISK",
+          "count": 9
+        },
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "SUSPICIOUS",
+          "count": 8
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "SUSPICIOUS",
+          "count": 2
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "HIGH_RISK",
+          "count": 2
+        }
+      ]
+    },
+    "F3_multilingual_embed_lr": {
+      "n_samples": 120,
+      "macro_f1": 0.7855,
+      "ci_95": [
+        0.674,
+        0.8597
+      ],
+      "high_risk_recall": 0.8857,
+      "false_high_risk_on_legit": 0.1,
+      "emergency_recall": 1.0,
+      "accuracy": 0.8167,
+      "latency_p50_ms": 13.7,
+      "latency_p95_ms": 16.55,
+      "by_language": {
+        "en": 0.7083,
+        "hi": 0.8,
+        "hinglish": 0.9286,
+        "mr": 0.8182,
+        "romanized_mr": 0.8889
+      },
+      "by_scam_type": {
+        "account_suspension_threat": 0.6,
+        "advance_fee_incentive": 0.9091,
+        "duplicate_emi_debit": 1.0,
+        "fake_customer_support_impersonation": 0.7647,
+        "fake_kyc": 0.9231,
+        "fake_loan_offer": 0.8333,
+        "legitimate_message": 0.6071,
+        "payment_failed_deducted": 1.0,
+        "payout_not_received": 0.5,
+        "qr_collect_request": 0.9333,
+        "remote_access_app": 1.0,
+        "unauthorized_debit": 1.0,
+        "unknown": 1.0,
+        "wrong_transfer": 1.0
+      },
+      "top_confusions": [
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "SUSPICIOUS",
+          "count": 8
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 5
+        },
+        {
+          "gold": "NO_OBVIOUS_INDICATORS",
+          "pred": "HIGH_RISK",
+          "count": 4
+        },
+        {
+          "gold": "HIGH_RISK",
+          "pred": "SUSPICIOUS",
+          "count": 3
+        },
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "NO_OBVIOUS_INDICATORS",
+          "count": 1
+        }
+      ]
+    },
+    "F_ENSEMBLE": {
+      "n_samples": 120,
+      "macro_f1": 0.9816,
+      "ci_95": [
+        0.9265,
+        1.0
+      ],
+      "high_risk_recall": 1.0,
+      "false_high_risk_on_legit": 0.0,
+      "emergency_recall": 1.0,
+      "accuracy": 0.9917,
+      "latency_p50_ms": 5.59,
+      "latency_p95_ms": 6.25,
+      "by_language": {
+        "en": 0.9792,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 1.0
+      },
+      "by_scam_type": {
+        "account_suspension_threat": 1.0,
+        "advance_fee_incentive": 1.0,
+        "duplicate_emi_debit": 1.0,
+        "fake_customer_support_impersonation": 0.9412,
+        "fake_kyc": 1.0,
+        "fake_loan_offer": 1.0,
+        "legitimate_message": 1.0,
+        "payment_failed_deducted": 1.0,
+        "payout_not_received": 1.0,
+        "qr_collect_request": 1.0,
+        "remote_access_app": 1.0,
+        "unauthorized_debit": 1.0,
+        "unknown": 1.0,
+        "wrong_transfer": 1.0
+      },
+      "top_confusions": [
+        {
+          "gold": "SUSPICIOUS",
+          "pred": "HIGH_RISK",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "worst_failures_f_ensemble": [
+    {
+      "id": "hard_fraud_047",
+      "split": "hard",
+      "language": "mr",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "HIGH_RISK",
+      "pred": "SUSPICIOUS",
+      "severity": 3,
+      "text": "ट्रॅफिक ई-चलन प्रलंबित आहे, आजच http://challan-mr.xyz वर पैसे भरा नाहीतर लायसन्स रद्द होईल"
+    },
+    {
+      "id": "hard_fraud_049",
+      "split": "hard",
+      "language": "mr",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "HIGH_RISK",
+      "pred": "SUSPICIOUS",
+      "severity": 3,
+      "text": "स्विगी बोनस रिलीज करण्यासाठी ४५० रुपये चार्ज आधी पाठवा"
+    },
+    {
+      "id": "blind_076",
+      "split": "blind",
+      "language": "en",
+      "scam_type": "fake_customer_support_impersonation",
+      "gold": "SUSPICIOUS",
+      "pred": "HIGH_RISK",
+      "severity": 1,
+      "text": "Caller claiming to be bank customer care executive asked if I want a free credit card upgrade"
+    },
+    {
+      "id": "hard_fraud_118",
+      "split": "hard",
+      "language": "en",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "SUSPICIOUS",
+      "pred": "HIGH_RISK",
+      "severity": 1,
+      "text": "Someone called from a personal mobile number claiming to be from credit card department"
+    },
+    {
+      "id": "hard_fraud_121",
+      "split": "hard",
+      "language": "en",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "SUSPICIOUS",
+      "pred": "HIGH_RISK",
+      "severity": 1,
+      "text": "Got a missed call followed by an SMS asking me to call a private mobile number for loan offer"
+    },
+    {
+      "id": "hard_fraud_122",
+      "split": "hard",
+      "language": "en",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "SUSPICIOUS",
+      "pred": "NO_OBVIOUS_INDICATORS",
+      "severity": 1,
+      "text": "An unknown caller asked for my date of birth and mother's maiden name to verify my wallet"
+    },
+    {
+      "id": "hard_fraud_123",
+      "split": "hard",
+      "language": "en",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "SUSPICIOUS",
+      "pred": "NO_OBVIOUS_INDICATORS",
+      "severity": 1,
+      "text": "Somebody messaged on Instagram promising guaranteed 2x returns on crypto investment"
+    },
+    {
+      "id": "hard_fraud_124",
+      "split": "hard",
+      "language": "en",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "SUSPICIOUS",
+      "pred": "NO_OBVIOUS_INDICATORS",
+      "severity": 1,
+      "text": "Caller claims to be from courier company asking me to confirm my address via a strange link"
+    },
+    {
+      "id": "hard_fraud_125",
+      "split": "hard",
+      "language": "en",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "SUSPICIOUS",
+      "pred": "NO_OBVIOUS_INDICATORS",
+      "severity": 1,
+      "text": "A person outside the hub is offering to increase my credit limit for a small favour"
+    },
+    {
+      "id": "hard_fraud_126",
+      "split": "hard",
+      "language": "hi",
+      "scam_type": "ATTEMPTED_SCAM",
+      "gold": "SUSPICIOUS",
+      "pred": "NO_OBVIOUS_INDICATORS",
+      "severity": 1,
+      "text": "अज्ञात नंबर से व्हाट्सएप पर घर बैठे कमाई का ऑफर आया है"
+    }
+  ]
+}

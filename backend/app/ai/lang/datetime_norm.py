@@ -10,9 +10,9 @@ DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789"
 
 @dataclass
 class NormalizedDateTime:
-    date_iso: str | None = None          # YYYY-MM-DD
-    time_24h: str | None = None          # HH:MM
-    iso_value: str | None = None         # YYYY-MM-DDTHH:MM:00+05:30 or YYYY-MM-DD
+    date_iso: str | None = None  # YYYY-MM-DD
+    time_24h: str | None = None  # HH:MM
+    iso_value: str | None = None  # YYYY-MM-DDTHH:MM:00+05:30 or YYYY-MM-DD
     confidence: float = 0.0
     needs_confirmation: bool = False
     ambiguity_reason: str | None = None
@@ -20,28 +20,91 @@ class NormalizedDateTime:
 
 
 _WEEKDAYS: dict[str, int] = {
-    "monday": 0, "mon": 0, "somvar": 0, "somvaar": 0, "सोमवार": 0,
-    "tuesday": 1, "tue": 1, "mangalvar": 1, "mangalvaar": 1, "मंगलवार": 1, "मंगळवार": 1,
-    "wednesday": 2, "wed": 2, "budhvar": 2, "budhvaar": 2, "बुधवार": 2,
-    "thursday": 3, "thu": 3, "guruvar": 3, "guruvaar": 3, "गुरुवार": 3,
-    "friday": 4, "fri": 4, "shukravar": 4, "shukravaar": 4, "शुक्रवार": 4,
-    "saturday": 5, "sat": 5, "shanivar": 5, "shanivaar": 5, "शनिवार": 5,
-    "sunday": 6, "sun": 6, "ravivar": 6, "ravivaar": 6, "रविवार": 6,
+    "monday": 0,
+    "mon": 0,
+    "somvar": 0,
+    "somvaar": 0,
+    "सोमवार": 0,
+    "tuesday": 1,
+    "tue": 1,
+    "mangalvar": 1,
+    "mangalvaar": 1,
+    "मंगलवार": 1,
+    "मंगळवार": 1,
+    "wednesday": 2,
+    "wed": 2,
+    "budhvar": 2,
+    "budhvaar": 2,
+    "बुधवार": 2,
+    "thursday": 3,
+    "thu": 3,
+    "guruvar": 3,
+    "guruvaar": 3,
+    "गुरुवार": 3,
+    "friday": 4,
+    "fri": 4,
+    "shukravar": 4,
+    "shukravaar": 4,
+    "शुक्रवार": 4,
+    "saturday": 5,
+    "sat": 5,
+    "shanivar": 5,
+    "shanivaar": 5,
+    "शनिवार": 5,
+    "sunday": 6,
+    "sun": 6,
+    "ravivar": 6,
+    "ravivaar": 6,
+    "रविवार": 6,
 }
 
 _MONTHS: dict[str, int] = {
-    "jan": 1, "january": 1, "जनवरी": 1, "जानेवारी": 1,
-    "feb": 2, "february": 2, "फरवरी": 2, "फेब्रुवारी": 2,
-    "mar": 3, "march": 3, "मार्च": 3,
-    "apr": 4, "april": 4, "अप्रैल": 4, "एप्रिल": 4,
-    "may": 5, "मई": 5, "मे": 5,
-    "jun": 6, "june": 6, "जून": 6,
-    "jul": 7, "july": 7, "जुलाई": 7, "जुलै": 7,
-    "aug": 8, "august": 8, "अगस्त": 8, "ऑगस्ट": 8,
-    "sep": 9, "sept": 9, "september": 9, "सितंबर": 9, "सप्टेंबर": 9,
-    "oct": 10, "october": 10, "अक्टूबर": 10, "ऑक्टोबर": 10,
-    "nov": 11, "november": 11, "नवंबर": 11, "नोव्हेंबर": 11,
-    "dec": 12, "december": 12, "दिसंबर": 12, "डिसेंबर": 12,
+    "jan": 1,
+    "january": 1,
+    "जनवरी": 1,
+    "जानेवारी": 1,
+    "feb": 2,
+    "february": 2,
+    "फरवरी": 2,
+    "फेब्रुवारी": 2,
+    "mar": 3,
+    "march": 3,
+    "मार्च": 3,
+    "apr": 4,
+    "april": 4,
+    "अप्रैल": 4,
+    "एप्रिल": 4,
+    "may": 5,
+    "मई": 5,
+    "मे": 5,
+    "jun": 6,
+    "june": 6,
+    "जून": 6,
+    "jul": 7,
+    "july": 7,
+    "जुलाई": 7,
+    "जुलै": 7,
+    "aug": 8,
+    "august": 8,
+    "अगस्त": 8,
+    "ऑगस्ट": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "सितंबर": 9,
+    "सप्टेंबर": 9,
+    "oct": 10,
+    "october": 10,
+    "अक्टूबर": 10,
+    "ऑक्टोबर": 10,
+    "nov": 11,
+    "november": 11,
+    "नवंबर": 11,
+    "नोव्हेंबर": 11,
+    "dec": 12,
+    "december": 12,
+    "दिसंबर": 12,
+    "डिसेंबर": 12,
 }
 
 # Period of day cues for resolving 12h clock times
@@ -50,9 +113,7 @@ _AFTERNOON_CUES = ("dopahar", "afternoon", "दोपहर", "दुपार�
 _EVENING_CUES = ("shaam", "sham", "evening", "शाम", "संध्याकाळी", "sandhyakali")
 _NIGHT_CUES = ("raat", "rat", "night", "रात", "रात्री", "ratri")
 
-_EXPLICIT_DMY_RE = re.compile(
-    r"\b([0-3]?[0-9])[/.-]([01]?[0-9])[/.-](20[0-9]{2}|[0-9]{2})\b"
-)
+_EXPLICIT_DMY_RE = re.compile(r"\b([0-3]?[0-9])[/.-]([01]?[0-9])[/.-](20[0-9]{2}|[0-9]{2})\b")
 _EXPLICIT_ISO_RE = re.compile(r"\b(20[0-9]{2})-([01][0-9])-([0-3][0-9])\b")
 _DAY_MONTH_RE = re.compile(
     r"(?i)\b([0-3]?[0-9])(?:st|nd|rd|th)?\s+"
@@ -63,15 +124,13 @@ _DAY_MONTH_RE = re.compile(
     r"(?:\s*,?\s*(20[0-9]{2}))?\b"
 )
 
-_TIME_AMPM_RE = re.compile(
-    r"(?i)\b([01]?[0-9])(?::([0-5][0-9]))?\s*(a\.?m\.?|p\.?m\.?)\b"
-)
+_TIME_AMPM_RE = re.compile(r"(?i)\b([01]?[0-9])(?::([0-5][0-9]))?\s*(a\.?m\.?|p\.?m\.?)\b")
 _TIME_24H_RE = re.compile(r"\b([01]?[0-9]|2[0-3]):([0-5][0-9])\b")
 _TIME_BAJE_RE = re.compile(
     r"(?i)(?:(?P<period>subah|savere|morning|dopahar|afternoon|shaam|sham|evening|raat|rat|night|"
     r"sakali|dupari|sandhyakali|ratri|सुबह|दोपहर|शाम|रात|सकाळी|दुपारी|संध्याकाळी|रात्री)\s*(?:ke|ko|la|च्या|ला)?\s*)?"
     r"(?P<hour>[01]?[0-9]|2[0-3])(?::(?P<minute>[0-5][0-9]))?\s*"
-    r"(?:baje|baja|बजे|वाजता|vajta|wajta)\b"
+    r"(?:(?:baje|baja|vajta|wajta)\b|बजे|वाजता)"
 )
 
 
@@ -184,7 +243,9 @@ def normalize_datetime(
 
     # 1d0. "N days ago" / "N din pehle" / "N दिवसांपूर्वी"
     if date_iso is None:
-        m_ago = re.search(r"(?i)\b(\d{1,2})\s*(?:days?\s+ago|din\s+pehle|din\s+pahle|दिवसांपूर्वी)\b", ascii_text)
+        m_ago = re.search(
+            r"(?i)\b(\d{1,2})\s*(?:days?\s+ago|din\s+pehle|din\s+pahle|दिवसांपूर्वी)\b", ascii_text
+        )
         if m_ago:
             n_days = int(m_ago.group(1))
             date_iso = (ref - timedelta(days=n_days)).strftime("%Y-%m-%d")
@@ -196,13 +257,19 @@ def normalize_datetime(
     # 1d. Relative day words (aaj/kal/parso/yesterday/today/परसों/काल/परवा)
     if date_iso is None:
         rel_patterns: list[tuple[str, int, str]] = [
-            (r"(?i)\b(day\s+before\s+yesterday|parso|parson|parva|parwa)\b|(परसों|परवा)", -2, "relative_date"),
+            (
+                r"(?i)\b(day\s+before\s+yesterday|parso|parson|parva|parwa)\b|(परसों|परवा)",
+                -2,
+                "relative_date",
+            ),
             (r"(?i)\b(yesterday|kal|kaal)\b|(कल|काल)", -1, "relative_date"),
             (r"(?i)\b(today|aaj)\b|(आज)", 0, "relative_date"),
             (r"(?i)\b(tomorrow)\b|(उद्या)", 1, "relative_date"),
         ]
         # Note: in Hindi "kal" can mean yesterday or tomorrow; past tense defaults to -1 and always flags needs_confirmation
-        future_cue = bool(re.search(r"(?i)\b(hoga|hogi|aayega|bharna|dena|due|next|tomorrow|उद्या)\b", low))
+        future_cue = bool(
+            re.search(r"(?i)\b(hoga|hogi|aayega|bharna|dena|due|next|tomorrow|उद्या)\b", low)
+        )
         for pat, delta, reason in rel_patterns:
             m_rel = re.search(pat, ascii_text)
             if m_rel:
@@ -261,7 +328,11 @@ def normalize_datetime(
         if m_baje:
             h = int(m_baje.group("hour"))
             mi = int(m_baje.group("minute") or 0)
-            local_period = _detect_period(m_baje.group("period").lower()) if m_baje.group("period") else _detect_period(low)
+            local_period = (
+                _detect_period(m_baje.group("period").lower())
+                if m_baje.group("period")
+                else _detect_period(low)
+            )
             h24, is_ambig = _apply_period(h, local_period)
             time_24h = f"{h24:02d}:{mi:02d}"
             spans.append(m_baje.group(0))

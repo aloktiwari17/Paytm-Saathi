@@ -1,0 +1,62 @@
+{
+  "task": "insurance",
+  "split": "hard",
+  "n_samples": 80,
+  "candidates": {
+    "I1": {
+      "status": "RUN",
+      "n_samples": 80,
+      "headline_name": "field_f1",
+      "headline_metric": 0.818,
+      "ci_95": [
+        0.782,
+        0.8553
+      ],
+      "hallucination_rate": 0.0,
+      "missing_field_recall": 1.0,
+      "marathi_field_f1": 0.7067,
+      "avg_turns": 1.0,
+      "latency_p50_ms": 0.19,
+      "latency_p95_ms": 0.25,
+      "by_language": {
+        "en": 0.9124,
+        "hi": 0.7333,
+        "hinglish": 0.9268,
+        "mr": 0.7067,
+        "romanized_mr": 0.8306
+      }
+    },
+    "I2": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "I3": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "I4": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "I5": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

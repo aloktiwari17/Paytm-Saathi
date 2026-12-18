@@ -119,12 +119,10 @@ class AIProvider(ABC):
     supports_audio: bool = False
 
     @abstractmethod
-    def metadata(self) -> ProviderMetadata:
-        ...
+    def metadata(self) -> ProviderMetadata: ...
 
     @abstractmethod
-    async def health_check(self) -> bool:
-        ...
+    async def health_check(self) -> bool: ...
 
     @abstractmethod
     async def generate_structured(
@@ -138,8 +136,7 @@ class AIProvider(ABC):
         temperature: float = 0.0,
         max_tokens: int = 1024,
         timeout: float | None = None,
-    ) -> ParsedResult[T]:
-        ...
+    ) -> ParsedResult[T]: ...
 
     @abstractmethod
     async def generate_text(
@@ -152,16 +149,14 @@ class AIProvider(ABC):
         temperature: float = 0.2,
         max_tokens: int = 1024,
         timeout: float | None = None,
-    ) -> TextResult:
-        ...
+    ) -> TextResult: ...
 
 
 class SpeechProvider(ABC):
     """Provider-independent interface for Sarvam AI or Mock speech services."""
 
     @abstractmethod
-    def metadata(self) -> ProviderMetadata:
-        ...
+    def metadata(self) -> ProviderMetadata: ...
 
     async def health_check(self) -> bool:
         return True
@@ -172,13 +167,11 @@ class SpeechProvider(ABC):
         audio_bytes: bytes,
         mime: str,
         language_hint: str = "auto",
-    ) -> Transcript:
-        ...
+    ) -> Transcript: ...
 
     @abstractmethod
     async def synthesize(
         self,
         text: str,
         language: str = "hinglish",
-    ) -> SynthesizedAudio:
-        ...
+    ) -> SynthesizedAudio: ...

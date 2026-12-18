@@ -62,7 +62,9 @@ _LANG_CASES: list[tuple[str, set[str]]] = [
 _LANG_CASES_EXPANDED = (
     _LANG_CASES
     + [
-        (f"{txt} Please help.", expected | {"en"}) if "en" not in expected else (txt.upper(), expected)
+        (f"{txt} Please help.", expected | {"en"})
+        if "en" not in expected
+        else (txt.upper(), expected)
         for txt, expected in _LANG_CASES[:30]
     ]
     + [(txt.strip("."), expected) for txt, expected in _LANG_CASES[15:40]]

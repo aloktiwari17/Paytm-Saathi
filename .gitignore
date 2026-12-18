@@ -16,6 +16,7 @@ backend/ai_eval/datasets/screenshots/*.png
 backend/ai_eval/datasets/kfs_docs/*.pdf
 backend/ai_eval/datasets/kfs_docs/*.png
 *.joblib
+!backend/app/ai/models/artifacts/*.joblib
 *.onnx
 *.safetensors
 *.pt

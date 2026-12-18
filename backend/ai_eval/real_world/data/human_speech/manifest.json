@@ -1,0 +1,74 @@
+[
+  {
+    "id": "minds14_en_us_00",
+    "file": "minds14_en_us_00.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-US",
+    "transcription": "I would like to set up a joint account with my partner",
+    "bytes": 86758
+  },
+  {
+    "id": "minds14_en_us_01",
+    "file": "minds14_en_us_01.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-US",
+    "transcription": "Henry County set up a joint account with my wife and where are they at",
+    "bytes": 53306
+  },
+  {
+    "id": "minds14_en_us_02",
+    "file": "minds14_en_us_02.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-US",
+    "transcription": "hi I'd like to set up a joint account with my partner I'm not seeing the option to do it on the app so I called in to get some help can I do it over the phone with you and give you the information",
+    "bytes": 193936
+  },
+  {
+    "id": "minds14_en_us_03",
+    "file": "minds14_en_us_03.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-US",
+    "transcription": "how do I start a joint account",
+    "bytes": 26000
+  },
+  {
+    "id": "minds14_en_gb_00",
+    "file": "minds14_en_gb_00.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-GB",
+    "transcription": "I want to pay a bill and I know I want to know how can I use my credit card to do so",
+    "bytes": 66960
+  },
+  {
+    "id": "minds14_en_gb_01",
+    "file": "minds14_en_gb_01.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-GB",
+    "transcription": "hello I'd like to make a payment on my credit card please",
+    "bytes": 40336
+  },
+  {
+    "id": "minds14_en_gb_02",
+    "file": "minds14_en_gb_02.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-GB",
+    "transcription": "call to make a payment please",
+    "bytes": 32144
+  },
+  {
+    "id": "minds14_en_gb_03",
+    "file": "minds14_en_gb_03.wav",
+    "dataset": "PolyAI/minds14",
+    "license": "CC-BY-4.0",
+    "config": "en-GB",
+    "transcription": "hello what you can help me I like to pay my bill please have some sort of technical issue can you can you call me back please many thanks",
+    "bytes": 120890
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "risk_tier": "HIGH_RISK",
+  "incident_category": "AMBIGUOUS",
+  "scam_type": "qr_collect_request",
+  "emergency": false,
+  "emergency_reasons": [],
+  "emergency_guidance": null,
+  "red_flags": [
+    {
+      "code": "QR_FOR_RECEIVING_MONEY",
+      "explanation": "Paise receive karne ke liye kabhi QR code scan ya UPI PIN dalne ki zaroorat nahi hoti.",
+      "start_char": 15,
+      "end_char": 38,
+      "matched_text": "bonus aaya hai, QR scan"
+    }
+  ],
+  "money_already_lost": false,
+  "payment_authorized_by_user": null,
+  "amount_requested_paise": null,
+  "promised_amount_paise": null,
+  "impersonated_entity": "Rapido",
+  "channel": "UPI/QR",
+  "recommended_actions": [
+    "Kisi link par click mat karein, QR code scan mat karein, fees mat bhejein aur OTP/UPI PIN mat batayein.",
+    "Agar paise kat chuke hain ya OTP/PIN bata diya hai, toh turant 1930 par call karein aur https://cybercrime.gov.in par report karein.",
+    "Kisi bhi jaankari ko sirf official app ke andar verify karein."
+  ],
+  "needs_more_info": false,
+  "clarifying_question": null,
+  "injection_detected": false,
+  "is_simulated": true,
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "F_ENSEMBLE",
+    "degraded": false,
+    "latency_ms": 315.25,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "d30a521a4f48"
+  }
+}

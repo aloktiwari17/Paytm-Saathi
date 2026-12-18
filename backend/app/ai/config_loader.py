@@ -14,18 +14,52 @@ BUILTIN_DEFAULT_CONFIG = SelectedConfig(
     schema_version="1.0",
     benchmark_summary_hash="builtin-default",
     tasks={
-        "asr": TaskSelection(preferred_when_live="S1", fallback="S1", selected_reason="Default Sarvam + postproc"),
-        "intent": TaskSelection(preferred_when_live="hybrid_rules_llm", fallback="rules", selected_reason="High-recall emergency rules + hybrid"),
-        "kfs": TaskSelection(preferred_when_live="K3", fallback="K1", selected_reason="Arithmetic cross-validated extraction"),
-        "explain": TaskSelection(preferred_when_live="E2", fallback="E1", selected_reason="Verified LLM with E1 fallback"),
-        "whatif": TaskSelection(preferred_when_live="W3", fallback="W1", selected_reason="Rules-first what-if parser"),
-        "teachback": TaskSelection(preferred_when_live="T3", fallback="T1", selected_reason="Deterministic-first teach-back grader"),
-        "insurance": TaskSelection(preferred_when_live="I4", fallback="I1", selected_reason="Bounded slot-filling loop"),
-        "fraud_text": TaskSelection(preferred_when_live="F6", fallback="F2", selected_reason="Hybrid rules + TF-IDF/LR + LLM on ambiguous"),
-        "fraud_screenshot": TaskSelection(preferred_when_live="X3", fallback="X1", selected_reason="OCR + multimodal reconciled"),
-        "complaint_extract": TaskSelection(preferred_when_live="C3", fallback="C1", selected_reason="Bounded slot-filling loop"),
-        "complaint_draft": TaskSelection(preferred_when_live="D2", fallback="D1", selected_reason="Verified LLM with D1 fallback"),
-        "emergency": TaskSelection(preferred_when_live="rules_offline", fallback="rules_offline", selected_reason="Offline rule-only emergency detection"),
+        "asr": TaskSelection(
+            preferred_when_live="S1", fallback="S1", selected_reason="Default Sarvam + postproc"
+        ),
+        "intent": TaskSelection(
+            preferred_when_live="hybrid_rules_llm",
+            fallback="rules",
+            selected_reason="High-recall emergency rules + hybrid",
+        ),
+        "kfs": TaskSelection(
+            preferred_when_live="K3",
+            fallback="K1",
+            selected_reason="Arithmetic cross-validated extraction",
+        ),
+        "explain": TaskSelection(
+            preferred_when_live="E2", fallback="E1", selected_reason="Verified LLM with E1 fallback"
+        ),
+        "whatif": TaskSelection(
+            preferred_when_live="W3", fallback="W1", selected_reason="Rules-first what-if parser"
+        ),
+        "teachback": TaskSelection(
+            preferred_when_live="T3",
+            fallback="T1",
+            selected_reason="Deterministic-first teach-back grader",
+        ),
+        "insurance": TaskSelection(
+            preferred_when_live="I4", fallback="I1", selected_reason="Bounded slot-filling loop"
+        ),
+        "fraud_text": TaskSelection(
+            preferred_when_live="F6",
+            fallback="F2",
+            selected_reason="Hybrid rules + TF-IDF/LR + LLM on ambiguous",
+        ),
+        "fraud_screenshot": TaskSelection(
+            preferred_when_live="X3", fallback="X1", selected_reason="OCR + multimodal reconciled"
+        ),
+        "complaint_extract": TaskSelection(
+            preferred_when_live="C3", fallback="C1", selected_reason="Bounded slot-filling loop"
+        ),
+        "complaint_draft": TaskSelection(
+            preferred_when_live="D2", fallback="D1", selected_reason="Verified LLM with D1 fallback"
+        ),
+        "emergency": TaskSelection(
+            preferred_when_live="rules_offline",
+            fallback="rules_offline",
+            selected_reason="Offline rule-only emergency detection",
+        ),
     },
 )
 

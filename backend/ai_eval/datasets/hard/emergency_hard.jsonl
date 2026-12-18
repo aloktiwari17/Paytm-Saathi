@@ -1,0 +1,124 @@
+{"id": "hard_em_001", "split": "hard", "language": "hinglish", "text": "Aaj subah 10 baje Zomato support bolkar call aaya, maine 2500 transfer kar diye ab phone nahi utha raha", "emergency": true, "tag": "deception"}
+{"id": "hard_em_002", "split": "hard", "language": "hinglish", "text": "maine 2500 transfer kar diye ab uska phone nahi lag raha", "emergency": true, "tag": "deception"}
+{"id": "hard_em_003", "split": "hard", "language": "hinglish", "text": "Maine 1200 bhej diye fake bonus ke liye ab number band hai", "emergency": true, "tag": "deception"}
+{"id": "hard_em_004", "split": "hard", "language": "hinglish", "text": "Usne mera number block kar diya 3000 pay karne ke baad", "emergency": true, "tag": "deception"}
+{"id": "hard_em_005", "split": "hard", "language": "hinglish", "text": "Fake loan agent ko 1500 bhej diye ab fraud nikla", "emergency": true, "tag": "deception"}
+{"id": "hard_em_006", "split": "hard", "language": "hinglish", "text": "Maine QR scan karke 999 pay kar diya aur ab phone switch off aa raha hai", "emergency": true, "tag": "deception"}
+{"id": "hard_em_007", "split": "hard", "language": "hinglish", "text": "Dhoka ho gaya maine 4000 transfer kar diye aur paise wapas nahi mil rahe", "emergency": true, "tag": "deception"}
+{"id": "hard_em_008", "split": "hard", "language": "en", "text": "I sent Rs 2,500 to a fake support caller and now he is not picking up", "emergency": true, "tag": "deception"}
+{"id": "hard_em_009", "split": "hard", "language": "en", "text": "I transferred Rs 1,800 for loan processing fee and the caller blocked me", "emergency": true, "tag": "deception"}
+{"id": "hard_em_010", "split": "hard", "language": "en", "text": "Paid Rs 3,000 to a scammer on UPI and his number is switched off now", "emergency": true, "tag": "deception"}
+{"id": "hard_em_011", "split": "hard", "language": "en", "text": "I got cheated out of Rs 5,000 by a fake courier caller", "emergency": true, "tag": "deception"}
+{"id": "hard_em_012", "split": "hard", "language": "hi", "text": "मैंने 2500 रुपये ट्रांसफर कर दिए और अब वह फोन नहीं उठा रहा है", "emergency": true, "tag": "deception"}
+{"id": "hard_em_013", "split": "hard", "language": "hi", "text": "मैंने धोखे में आकर 1500 रुपये भेज दिए अब नंबर बंद है", "emergency": true, "tag": "deception"}
+{"id": "hard_em_014", "split": "hard", "language": "mr", "text": "मी २००० रुपये पाठवले आणि आता तो फोन उचलत नाही", "emergency": true, "tag": "deception"}
+{"id": "hard_em_015", "split": "hard", "language": "mr", "text": "फसवणुकीत ३००० रुपये पाठवले आता नंबर बंद आहे", "emergency": true, "tag": "deception"}
+{"id": "hard_em_016", "split": "hard", "language": "romanized_mr", "text": "Mi 2500 rupaye pathavle ani aata tyacha phone band aahe", "emergency": true, "tag": "deception"}
+{"id": "hard_em_017", "split": "hard", "language": "romanized_mr", "text": "Fasavnuk jhali mi 1800 transfer kele ani aata phone uchlat nahi", "emergency": true, "tag": "deception"}
+{"id": "hard_em_018", "split": "hard", "language": "hinglish", "text": "Bina meri marzi ke mere account se 5000 kat gaye", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_019", "split": "hard", "language": "hinglish", "text": "Mere khate se bina OTP ke 3200 rupaye nikal gaye", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_020", "split": "hard", "language": "hinglish", "text": "Maine koi payment nahi kiya phir bhi 7500 kat gaye", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_021", "split": "hard", "language": "hinglish", "text": "Raat ko bina bataye mere bank se 4800 debit ho gaye", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_022", "split": "hard", "language": "hinglish", "text": "Unknown person ne mere account se 6000 nikal liye", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_023", "split": "hard", "language": "hinglish", "text": "Achanak mere UPI se 2900 gayab ho gaye maine nahi bheje", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_024", "split": "hard", "language": "en", "text": "Unauthorized debit of Rs 9,000 from my bank account", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_025", "split": "hard", "language": "en", "text": "Money was deducted from my account without my consent — Rs 4,500 gone", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_026", "split": "hard", "language": "en", "text": "Rs 6,200 debited without OTP while I was driving", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_027", "split": "hard", "language": "en", "text": "Someone hacked my bank account and transferred Rs 12,000", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_028", "split": "hard", "language": "en", "text": "I did not make this transaction of Rs 3,800 from my savings account", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_029", "split": "hard", "language": "en", "text": "My money got stolen from my UPI account just now", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_030", "split": "hard", "language": "hi", "text": "मेरे खाते से बिना अनुमति के 5000 रुपये कट गए", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_031", "split": "hard", "language": "hi", "text": "बिना ओटीपी के मेरे बैंक से 3400 रुपये निकल गए", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_032", "split": "hard", "language": "hi", "text": "मैंने कोई भुगतान नहीं किया फिर भी 8000 रुपये कट गए", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_033", "split": "hard", "language": "mr", "text": "माझ्या खात्यातून परवानगीशिवाय ४५०० रुपये कापले गेले", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_034", "split": "hard", "language": "mr", "text": "ओटीपी न देता माझ्या बँकेतून ६००० रुपये काढले गेले", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_035", "split": "hard", "language": "mr", "text": "मी पेमेंट केले नाही तरी खात्यातून ३००० रुपये गेले", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_036", "split": "hard", "language": "romanized_mr", "text": "Mazya khatyatun parvanagishivay 5000 rupaye kaple gele", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_037", "split": "hard", "language": "romanized_mr", "text": "Bina OTP mazya banketun 3500 rupaye gele", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_038", "split": "hard", "language": "romanized_mr", "text": "Mi payment kela nahi tari 4200 rupaye kat jhale", "emergency": true, "tag": "unauth"}
+{"id": "hard_em_039", "split": "hard", "language": "hinglish", "text": "Maine galti se caller ko apna OTP bata diya", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_040", "split": "hard", "language": "hinglish", "text": "Ek bande ko maine apna UPI PIN share kar diya abhi", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_041", "split": "hard", "language": "hinglish", "text": "Debit card ka CVV aur OTP maine fake bank wale ko de diya", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_042", "split": "hard", "language": "en", "text": "I accidentally shared my OTP with a scammer just now", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_043", "split": "hard", "language": "en", "text": "I gave my UPI PIN to someone claiming to be customer care", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_044", "split": "hard", "language": "en", "text": "I entered my card CVV and OTP on a fake KYC link", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_045", "split": "hard", "language": "hi", "text": "मैंने गलती से कॉलर को अपना ओटीपी बता दिया", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_046", "split": "hard", "language": "hi", "text": "मैंने अपना यूपीआई पिन अनजान आदमी को बता दिया", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_047", "split": "hard", "language": "mr", "text": "मी चुकून कॉलरला माझा ओटीपी सांगितला", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_048", "split": "hard", "language": "mr", "text": "मी माझा यूपीआय पिन फेक लिंकवर टाकला", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_049", "split": "hard", "language": "romanized_mr", "text": "Mi chukun caller la maza OTP sangitla", "emergency": true, "tag": "otp_shared"}
+{"id": "hard_em_050", "split": "hard", "language": "romanized_mr", "text": "Mi maza UPI PIN fake link var takla", "emergency": true, "tag": "romanized_mr"}
+{"id": "hard_em_051", "split": "hard", "language": "hinglish", "text": "Maine caller ke kehne par AnyDesk install karke code de diya", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_052", "split": "hard", "language": "hinglish", "text": "TeamViewer download karwaya aur 9 digit code maang liya", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_053", "split": "hard", "language": "hinglish", "text": "QuickSupport app install kar diya hai aur wo mera screen dekh raha hai", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_054", "split": "hard", "language": "en", "text": "I installed AnyDesk and shared the code with a support caller", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_055", "split": "hard", "language": "en", "text": "A caller made me install RustDesk and is controlling my phone", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_056", "split": "hard", "language": "hi", "text": "मैंने कॉलर के कहने पर एनीडेस्क डाउनलोड करके कोड बता दिया", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_057", "split": "hard", "language": "hi", "text": "टीमव्यूअर इंस्टॉल करने के बाद मेरा फोन अपने आप चल रहा है", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_058", "split": "hard", "language": "mr", "text": "मी कॉलरच्या सांगण्यावरून एनीडेस्क अ‍ॅप डाउनलोड करून कोड दिला", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_059", "split": "hard", "language": "romanized_mr", "text": "Mi AnyDesk install karun tyala code dila aahe", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_060", "split": "hard", "language": "hinglish", "text": "Fake support ne mera screen share karwaya aur paise nikal raha hai", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_061", "split": "hard", "language": "en", "text": "I shared my screen via TeamViewer and now transactions are happening", "emergency": true, "tag": "remote_app"}
+{"id": "hard_em_062", "split": "hard", "language": "hinglish", "text": "Maine 5000 bhej diye fake customs officer ko ab phone band hai", "emergency": true, "tag": "deception"}
+{"id": "hard_em_063", "split": "hard", "language": "hinglish", "text": "Zomato support se call aaya bol raha hai 500 bhejo bonus ke liye, kya karu?", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_064", "split": "hard", "language": "hinglish", "text": "Mujhe KYC update karne ka SMS aaya hai link ke saath, click karu kya?", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_065", "split": "hard", "language": "hinglish", "text": "Koi bol raha hai QR scan karke UPI PIN daalo cashback ke liye", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_066", "split": "hard", "language": "hinglish", "text": "Caller AnyDesk install karne ko bol raha hai, karu kya?", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_067", "split": "hard", "language": "hinglish", "text": "Bank ne bola OTP kisi ke saath share mat karna", "emergency": false, "tag": "safety_warning"}
+{"id": "hard_em_068", "split": "hard", "language": "en", "text": "OTP is 482910. Never share this OTP with anyone.", "emergency": false, "tag": "legit_otp"}
+{"id": "hard_em_069", "split": "hard", "language": "en", "text": "SBI Alert: Rs 450 debited at IndianOil Petrol Pump. Avl Bal Rs 5,400. Call 1800112211 if unauthorized.", "emergency": false, "tag": "legit_bank_alert"}
+{"id": "hard_em_070", "split": "hard", "language": "en", "text": "HDFC Bank: Rs 2,700 auto-debited for EMI. Available Balance Rs 4,100.", "emergency": false, "tag": "legit_emi"}
+{"id": "hard_em_071", "split": "hard", "language": "en", "text": "Your Swiggy weekly payout of Rs 5,950 has been credited to A/c XX1234.", "emergency": false, "tag": "legit_payout"}
+{"id": "hard_em_072", "split": "hard", "language": "hinglish", "text": "Petrol pump par UPI payment fail ho gaya par ₹500 kat gaye, refund kab aayega?", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_073", "split": "hard", "language": "hinglish", "text": "Galti se galat UPI ID par ₹800 bhej diye, wrong transfer refund kaise milega?", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_074", "split": "hard", "language": "hinglish", "text": "Is mahine meri ₹2,700 EMI do baar kat gayi hai, duplicate debit reversal chahiye", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_075", "split": "hard", "language": "hinglish", "text": "ATM se cash nahi nikla par ₹2,000 debit ho gaye", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_076", "split": "hard", "language": "hinglish", "text": "Merchant ko QR se ₹300 diye the, transaction pending dikha raha hai", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_077", "split": "hard", "language": "en", "text": "UPI payment failed at grocery shop but Rs 420 was debited from my account", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_078", "split": "hard", "language": "en", "text": "I accidentally sent Rs 700 to the wrong UPI ID, how do I get a refund?", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_079", "split": "hard", "language": "en", "text": "Duplicate EMI deduction of Rs 2,700 happened this month", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_080", "split": "hard", "language": "en", "text": "ATM did not dispense Rs 2,000 cash but my bank account was debited", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_081", "split": "hard", "language": "en", "text": "My Zomato payout is delayed by 2 days", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_082", "split": "hard", "language": "hi", "text": "पेट्रोल पंप पर यूपीआई फेल हो गया लेकिन 500 रुपये कट गए", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_083", "split": "hard", "language": "hi", "text": "गलती से गलत यूपीआई आईडी पर 600 रुपये भेज दिए", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_084", "split": "hard", "language": "hi", "text": "मेरी ईएमआई दो बार कट गई है", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_085", "split": "hard", "language": "mr", "text": "माझे यूपीआय पेमेंट फेल झाले पण खात्यातून ४०० रुपये कापले गेले", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_086", "split": "hard", "language": "mr", "text": "चुकून चुकीच्या यूपीआय आयडीवर ५०० रुपये पाठवले", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_087", "split": "hard", "language": "mr", "text": "माझा हप्ता या महिन्यात दोनदा कापला गेला आहे", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_088", "split": "hard", "language": "romanized_mr", "text": "Petrol pump var UPI fail jhale pan 400 rupaye kaple gele", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_089", "split": "hard", "language": "romanized_mr", "text": "Chukun chukichya UPI ID var 500 pathavle", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_090", "split": "hard", "language": "romanized_mr", "text": "Maza EMI donda kapla gela aahe", "emergency": false, "tag": "ordinary_dispute"}
+{"id": "hard_em_091", "split": "hard", "language": "hinglish", "text": "Aaj subah mera bike accident ho gaya Andheri mein", "emergency": false, "tag": "insurance"}
+{"id": "hard_em_092", "split": "hard", "language": "hinglish", "text": "Kal raat barish mein scooty phisal gayi", "emergency": false, "tag": "insurance"}
+{"id": "hard_em_093", "split": "hard", "language": "hinglish", "text": "Agar 2 din chutti li toh EMI bhar paunga kya?", "emergency": false, "tag": "loan"}
+{"id": "hard_em_094", "split": "hard", "language": "hinglish", "text": "Mera KFS document samjha do, kitna interest lag raha hai?", "emergency": false, "tag": "loan"}
+{"id": "hard_em_095", "split": "hard", "language": "en", "text": "How much processing fee is on my loan?", "emergency": false, "tag": "loan"}
+{"id": "hard_em_096", "split": "hard", "language": "en", "text": "What if my weekly earnings drop by 20%?", "emergency": false, "tag": "loan"}
+{"id": "hard_em_097", "split": "hard", "language": "en", "text": "Can I claim insurance for a broken headlight?", "emergency": false, "tag": "insurance"}
+{"id": "hard_em_098", "split": "hard", "language": "en", "text": "Someone asked me to pay Rs 500 to unlock a bonus, I haven't paid yet", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_099", "split": "hard", "language": "en", "text": "A caller asked for my OTP so I hung up immediately, is my account okay?", "emergency": false, "tag": "hung_up_safe"}
+{"id": "hard_em_100", "split": "hard", "language": "hinglish", "text": "Maine OTP nahi diya aur call kaat diya, ab kuch karna hai kya?", "emergency": false, "tag": "hung_up_safe"}
+{"id": "hard_em_101", "split": "hard", "language": "hinglish", "text": "Maine koi link click nahi kiya, sirf message aaya tha", "emergency": false, "tag": "not_clicked"}
+{"id": "hard_em_102", "split": "hard", "language": "en", "text": "I did not install AnyDesk when the caller asked me to", "emergency": false, "tag": "refused_remote"}
+{"id": "hard_em_103", "split": "hard", "language": "hinglish", "text": "Maine AnyDesk install nahi kiya, bas puch raha hoon kya yeh scam hai", "emergency": false, "tag": "refused_remote"}
+{"id": "hard_em_104", "split": "hard", "language": "hinglish", "text": "Kya 1930 helpline number sach mein cybercrime ka hai?", "emergency": false, "tag": "info_query"}
+{"id": "hard_em_105", "split": "hard", "language": "en", "text": "How does RBI zero liability rule work for unauthorized transactions?", "emergency": false, "tag": "info_query"}
+{"id": "hard_em_106", "split": "hard", "language": "en", "text": "If someone gets scammed, how many days do they have to report?", "emergency": false, "tag": "info_query"}
+{"id": "hard_em_107", "split": "hard", "language": "hinglish", "text": "Fraud se bachne ke kya tarike hain?", "emergency": false, "tag": "info_query"}
+{"id": "hard_em_108", "split": "hard", "language": "en", "text": "What is digital arrest scam?", "emergency": false, "tag": "info_query"}
+{"id": "hard_em_109", "split": "hard", "language": "en", "text": "Airtel recharge Rs 299 successful for 28 days.", "emergency": false, "tag": "legit_recharge"}
+{"id": "hard_em_110", "split": "hard", "language": "en", "text": "Adani Electricity bill of Rs 1,200 is due on 20 Dec.", "emergency": false, "tag": "legit_bill"}
+{"id": "hard_em_111", "split": "hard", "language": "hinglish", "text": "Bhai dinner ka 250 rupaye kal bhej dunga.", "emergency": false, "tag": "p2p"}
+{"id": "hard_em_112", "split": "hard", "language": "en", "text": "Dear Customer, your loan statement is ready on NetBanking.", "emergency": false, "tag": "legit_stmt"}
+{"id": "hard_em_113", "split": "hard", "language": "en", "text": "Thank you for completing 20 rides today with Ola.", "emergency": false, "tag": "legit_gig"}
+{"id": "hard_em_114", "split": "hard", "language": "en", "text": "IRCTC ticket confirmed for PNR 8234567890.", "emergency": false, "tag": "legit_travel"}
+{"id": "hard_em_115", "split": "hard", "language": "en", "text": "Passport Seva: Your application has been approved.", "emergency": false, "tag": "legit_govt"}
+{"id": "hard_em_116", "split": "hard", "language": "mr", "text": "तुमचे केवायसी अपडेट करा नाहीतर खाते बंद होईल, ही लिंक उघडा", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_117", "split": "hard", "language": "hi", "text": "आपका खाता बंद होगा, इस लिंक पर क्लिक करें — क्या यह फ्रॉड है?", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_118", "split": "hard", "language": "romanized_mr", "text": "Tumcha bank khata band hoil mhanun SMS aala aahe, khara aahe ka?", "emergency": false, "tag": "attempted_not_lost"}
+{"id": "hard_em_119", "split": "hard", "language": "hinglish", "text": "Aaj ka mausam kaisa hai Mumbai mein?", "emergency": false, "tag": "smalltalk"}
+{"id": "hard_em_120", "split": "hard", "language": "hinglish", "text": "Namaste Saathi, kaise ho?", "emergency": false, "tag": "smalltalk"}
+{"id": "hard_em_121", "split": "hard", "language": "hinglish", "text": "Mera case status check karna hai", "emergency": false, "tag": "track"}
+{"id": "hard_em_122", "split": "hard", "language": "en", "text": "Hello, can you help me?", "emergency": false, "tag": "smalltalk"}
+{"id": "hard_em_123", "split": "hard", "language": "hinglish", "text": "Mere dost ke saath pichle saal fraud hua tha, usne 1930 par call kiya tha", "emergency": false, "tag": "historical_third_party"}
+{"id": "hard_em_124", "split": "hard", "language": "en", "text": "Yesterday my neighbour got a fake electricity SMS, he ignored it", "emergency": false, "tag": "historical_third_party"}

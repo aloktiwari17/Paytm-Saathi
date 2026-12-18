@@ -48,14 +48,20 @@ def test_persisted_ml_artifacts_exist_and_predict() -> None:
     ):
         assert (MODELS_DIR / fname).exists(), f"Missing trained ML artifact: {fname}"
 
-    f2 = analyze_fraud_f2_tfidf("URGENT! You have won a FREE £1000 prize! Call 09061701461 to claim now!", "en")
-    f3 = analyze_fraud_f3_embedding("URGENT! You have won a FREE £1000 prize! Call 09061701461 to claim now!", "en")
+    f2 = analyze_fraud_f2_tfidf(
+        "URGENT! You have won a FREE £1000 prize! Call 09061701461 to claim now!", "en"
+    )
+    f3 = analyze_fraud_f3_embedding(
+        "URGENT! You have won a FREE £1000 prize! Call 09061701461 to claim now!", "en"
+    )
     assert f2["risk_tier"] in (FraudRiskTier.HIGH_RISK, FraudRiskTier.SUSPICIOUS)
     assert f3["risk_tier"] in (FraudRiskTier.HIGH_RISK, FraudRiskTier.SUSPICIOUS)
 
     intent_label, _, _ = route_intent_tfidf("Mera loan EMI aur APR samjha do please")
     assert intent_label.value == "LOAN"
-    intent_emb, _, _ = route_intent_embedding("Kal bike slip ho gayi hospital gaya tha insurance claim chahiye")
+    intent_emb, _, _ = route_intent_embedding(
+        "Kal bike slip ho gayi hospital gaya tha insurance claim chahiye"
+    )
     assert intent_emb.value == "INSURANCE"
 
 
@@ -107,7 +113,9 @@ def test_multiline_rbi_table_kfs_rules() -> None:
 
 
 def test_multiple_amounts_and_ambiguous_dates_and_redaction() -> None:
-    amounts = extract_all_amounts_paise("Maine pehle Rs 500 bheje phir ₹1,500 aur maang rahe hain aur 5,000 rupaye bonus bola")
+    amounts = extract_all_amounts_paise(
+        "Maine pehle Rs 500 bheje phir ₹1,500 aur maang rahe hain aur 5,000 rupaye bonus bola"
+    )
     vals = [a.amount_paise for a in amounts]
     assert 50000 in vals and 150000 in vals and 500000 in vals
 
@@ -122,7 +130,9 @@ def test_multiple_amounts_and_ambiguous_dates_and_redaction() -> None:
 
 
 def test_offline_emergency_works_without_llm_or_network() -> None:
-    res = detect_emergency("I myself paid Rs 1,500 to a scammer for a fake loan offer and now they blocked me")
+    res = detect_emergency(
+        "I myself paid Rs 1,500 to a scammer for a fake loan offer and now they blocked me"
+    )
     assert res.emergency is True
     guidance = get_emergency_guidance("hinglish")
     assert guidance.helpline == "1930"
@@ -168,14 +178,16 @@ async def _run_live_gemini() -> None:
     emi_bad = compute_reducing_balance_emi_paise(2500000, 28.0, 6) + 80000
     img = Image.new("RGB", (1000, 1000), color=(248, 248, 248))
     d = ImageDraw.Draw(img)
-    for idx, ln in enumerate([
-        "Lender: Sahyadri NBFC",
-        "Sanctioned Loan Amount: Rs 25,000",
-        "Rate of Interest: 28% p.a.",
-        "Tenure: 6 months",
-        f"Monthly EMI: Rs {emi_bad / 100:,.0f}",
-        "Processing Fee: Rs 750",
-    ]):
+    for idx, ln in enumerate(
+        [
+            "Lender: Sahyadri NBFC",
+            "Sanctioned Loan Amount: Rs 25,000",
+            "Rate of Interest: 28% p.a.",
+            "Tenure: 6 months",
+            f"Monthly EMI: Rs {emi_bad / 100:,.0f}",
+            "Processing Fee: Rs 750",
+        ]
+    ):
         d.text((60, 60 + idx * 90), ln, fill=(15, 15, 15))
     buf = io.BytesIO()
     img.save(buf, format="PNG")
@@ -225,6 +237,8 @@ def test_live_openai_health_check() -> None:
 async def _run_live_openai() -> None:
     from app.services.ai.openai_provider import OpenAIProvider
 
-    p = OpenAIProvider(api_key=os.environ["OPENAI_API_KEY"], model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
+    p = OpenAIProvider(
+        api_key=os.environ["OPENAI_API_KEY"], model=os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+    )
     hc = await p.health_check()
     assert hc.healthy is True

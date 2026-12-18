@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "item_id": "emi",
+      "field": "emi_paise",
+      "status": "correct",
+      "feedback": "Bilkul sahi! Aapne ₹2,700 sahi samjha.",
+      "reexplain_hint": null
+    }
+  ],
+  "overall_passed": true,
+  "summary_feedback": "Bilkul sahi! Aapne ₹2,700 sahi samjha.",
+  "is_simulated": true,
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "T1",
+    "degraded": false,
+    "latency_ms": 1.22,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "7466e209f055"
+  }
+}

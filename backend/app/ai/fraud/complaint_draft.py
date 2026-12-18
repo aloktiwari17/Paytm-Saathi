@@ -18,7 +18,9 @@ def build_evidence_checklist(
     lang = normalize_lang_code(language)
     ev_text = str(form.evidence_available.value or "").lower()
 
-    def _item(code: str, labels: dict[str, str], done: bool, hints: dict[str, str]) -> EvidenceChecklistItem:
+    def _item(
+        code: str, labels: dict[str, str], done: bool, hints: dict[str, str]
+    ) -> EvidenceChecklistItem:
         return EvidenceChecklistItem(
             code=code,
             label=get_localized_string(labels, lang),

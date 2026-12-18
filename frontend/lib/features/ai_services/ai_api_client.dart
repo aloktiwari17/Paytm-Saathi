@@ -26,11 +26,13 @@ class AiApiClient {
   Future<Map<String, dynamic>> getJson(
     String path, {
     Map<String, dynamic>? queryParameters,
+    Map<String, dynamic>? headers,
   }) async {
     try {
       final response = await _dio.get<dynamic>(
         path,
         queryParameters: queryParameters,
+        options: headers != null ? Options(headers: headers) : null,
       );
       return _asJsonMap(response.data);
     } on DioException catch (e) {
@@ -42,13 +44,17 @@ class AiApiClient {
     String path, {
     required Map<String, dynamic> body,
     Map<String, dynamic>? queryParameters,
+    Map<String, dynamic>? headers,
   }) async {
     try {
       final response = await _dio.post<dynamic>(
         path,
         data: body,
         queryParameters: queryParameters,
-        options: Options(contentType: Headers.jsonContentType),
+        options: Options(
+          contentType: Headers.jsonContentType,
+          headers: headers,
+        ),
       );
       return _asJsonMap(response.data);
     } on DioException catch (e) {
@@ -62,6 +68,7 @@ class AiApiClient {
     required Uint8List bytes,
     required String filename,
     Map<String, dynamic>? fields,
+    Map<String, dynamic>? headers,
   }) async {
     try {
       final formMap = <String, dynamic>{
@@ -71,7 +78,10 @@ class AiApiClient {
       final response = await _dio.post<dynamic>(
         path,
         data: FormData.fromMap(formMap),
-        options: Options(contentType: Headers.multipartFormDataContentType),
+        options: Options(
+          contentType: Headers.multipartFormDataContentType,
+          headers: headers,
+        ),
       );
       return _asJsonMap(response.data);
     } on DioException catch (e) {
@@ -82,6 +92,7 @@ class AiApiClient {
   Future<Uint8List> postForBytes(
     String path, {
     required Map<String, dynamic> body,
+    Map<String, dynamic>? headers,
   }) async {
     try {
       final response = await _dio.post<List<int>>(
@@ -90,6 +101,7 @@ class AiApiClient {
         options: Options(
           contentType: Headers.jsonContentType,
           responseType: ResponseType.bytes,
+          headers: headers,
         ),
       );
       final data = response.data;

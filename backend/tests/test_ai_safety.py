@@ -182,9 +182,18 @@ def test_escalate_only_floor_blocks_injection_downgrade() -> None:
 
 
 def test_enforce_tier_floor_never_downgrades() -> None:
-    assert enforce_tier_floor(FraudRiskTier.HIGH_RISK, FraudRiskTier.NO_OBVIOUS_INDICATORS) == FraudRiskTier.HIGH_RISK
-    assert enforce_tier_floor(FraudRiskTier.SUSPICIOUS, FraudRiskTier.NO_OBVIOUS_INDICATORS) == FraudRiskTier.SUSPICIOUS
-    assert enforce_tier_floor(FraudRiskTier.SUSPICIOUS, FraudRiskTier.HIGH_RISK) == FraudRiskTier.HIGH_RISK
+    assert (
+        enforce_tier_floor(FraudRiskTier.HIGH_RISK, FraudRiskTier.NO_OBVIOUS_INDICATORS)
+        == FraudRiskTier.HIGH_RISK
+    )
+    assert (
+        enforce_tier_floor(FraudRiskTier.SUSPICIOUS, FraudRiskTier.NO_OBVIOUS_INDICATORS)
+        == FraudRiskTier.SUSPICIOUS
+    )
+    assert (
+        enforce_tier_floor(FraudRiskTier.SUSPICIOUS, FraudRiskTier.HIGH_RISK)
+        == FraudRiskTier.HIGH_RISK
+    )
 
 
 def test_evidence_span_verifier() -> None:

@@ -1,0 +1,43 @@
+{
+  "task": "whatif",
+  "split": "hard",
+  "n_samples": 80,
+  "candidates": {
+    "W1": {
+      "status": "RUN",
+      "n_samples": 80,
+      "headline_name": "scenario_delta_accuracy",
+      "headline_metric": 0.9625,
+      "ci_95": [
+        0.9125,
+        1.0
+      ],
+      "wrong_sign_rate": 0.0,
+      "latency_p50_ms": 0.04,
+      "latency_p95_ms": 0.08,
+      "by_language": {
+        "en": 1.0,
+        "hi": 1.0,
+        "hinglish": 1.0,
+        "mr": 1.0,
+        "romanized_mr": 0.7857
+      }
+    },
+    "W2": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "W3": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

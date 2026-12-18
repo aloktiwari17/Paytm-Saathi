@@ -1,0 +1,25 @@
+{
+  "avg_daily_earnings_paise": 85000,
+  "cash_before_emi_paise": 340000,
+  "upcoming_emi_paise": 270000,
+  "fraud_loss_paise": 150000,
+  "downtime_earnings_lost_paise": 170000,
+  "total_impact_paise": 320000,
+  "projected_cash_after_impact_paise": 360000,
+  "emi_shortfall_paise": 0,
+  "days_of_earnings_lost": 3.76,
+  "explanation": "₹1,500 ke fraud nuksaan aur 2 din kaam band rehne (₹1,700 kamai ka nuksaan) se kul asar ₹3,200 hai. ₹2,700 ki EMI se pehle aapke paas ₹3,600 bachenge, yani ₹0 ka shortfall (3.8 din ki kamai ke barabar).",
+  "numbers_verified": true,
+  "is_simulated": true,
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "twin_deterministic",
+    "degraded": false,
+    "latency_ms": 0.74,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "ff70fb91bab6"
+  }
+}

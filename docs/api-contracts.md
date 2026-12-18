@@ -68,3 +68,32 @@ All AI endpoints return a `meta` object (`provider`, `model`, `approach`, `degra
 | `POST` | `/api/v1/ai/fraud/complaint/draft` | Localized + English complaint draft with dynamic evidence checklist |
 | `GET`/`POST` | `/api/v1/ai/fraud/quiz` | Localized scam-awareness micro-quiz |
 | `POST` | `/api/v1/ai/twin/impact` | Consented deterministic financial digital-twin impact calculator |
+
+## v2.0 Additive Contract Notes
+- `GET /health` is mounted alongside `GET /api/v1/health` with identical `HealthResponse`.
+- `GET /api/v1/ai/capabilities` includes additive field `independent_hard_set_summary` (per-task hard-set sample count, selected offline/live approaches, and headline metric).
+- `POST /api/v1/ai/fraud/analyze` offline default approach is `F_ENSEMBLE` (live preferred: `F6`); `POST /api/v1/ai/intent/route` offline fallback is `tfidf_svd_lr` (live preferred: `hybrid_rules_llm`).
+
+<!-- BEGIN_SELECTED_CONFIG_SYNC -->
+<!-- Auto-generated from backend/app/ai/selected_config.json (v2.0, hash=f68a32f0f28d50ed) by backend/scripts/sync_docs_from_config.py -->
+
+**Selected AI Approaches (`selected_config.json` v2.0, hash `f68a32f0f28d50ed`)**
+
+> **Live Benchmark Status:** 11 live-only `preferred_when_live` entries are currently marked `"benchmarked": false` (`NOT_RUN` — no live API keys in container). Export `GEMINI_API_KEY` (and optionally `SARVAM_API_KEY`) and run `./backend/scripts/run_live_benchmark.sh` to benchmark live candidates and regenerate this table.
+
+| Task | Preferred (Live) | Live Benchmarked | Verified Offline Fallback |
+|---|---|---|---|
+| `asr` | `S1` | No (`NOT_RUN`) | `S1` |
+| `intent` | `hybrid_rules_llm` | No (`NOT_RUN`) | `tfidf_svd_lr` |
+| `kfs` | `K3` | No (`NOT_RUN`) | `K1` |
+| `explain` | `E2` | No (`NOT_RUN`) | `E1` |
+| `whatif` | `W3` | No (`NOT_RUN`) | `W1` |
+| `teachback` | `T3` | No (`NOT_RUN`) | `T1` |
+| `insurance` | `I4` | No (`NOT_RUN`) | `I1` |
+| `fraud_text` | `F6` | No (`NOT_RUN`) | `F_ENSEMBLE` |
+| `fraud_screenshot` | `X3` | No (`NOT_RUN`) | `X1` |
+| `complaint_extract` | `C3` | No (`NOT_RUN`) | `C1` |
+| `complaint_draft` | `D2` | No (`NOT_RUN`) | `D1` |
+| `emergency` | `rules_offline` | Yes | `rules_offline` |
+
+<!-- END_SELECTED_CONFIG_SYNC -->

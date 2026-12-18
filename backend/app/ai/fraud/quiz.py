@@ -14,7 +14,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             question="A caller says you won a ₹3,000 delivery bonus and asks you to scan a QR code and enter your UPI PIN to receive it. What should you do?",
             options=[
                 QuizOption(id="a", text="Scan the QR and enter the PIN quickly"),
-                QuizOption(id="b", text="Refuse and disconnect — you never enter a UPI PIN to receive money"),
+                QuizOption(
+                    id="b",
+                    text="Refuse and disconnect — you never enter a UPI PIN to receive money",
+                ),
                 QuizOption(id="c", text="Share your OTP instead of scanning"),
                 QuizOption(id="d", text="Send ₹10 first to test"),
             ],
@@ -27,7 +30,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             question="Someone claiming to be delivery partner support asks you to install AnyDesk to fix a payout delay. What is the safest response?",
             options=[
                 QuizOption(id="a", text="Install AnyDesk and read out the code"),
-                QuizOption(id="b", text="Do not install any screen-sharing app; check payout status only inside the official partner app"),
+                QuizOption(
+                    id="b",
+                    text="Do not install any screen-sharing app; check payout status only inside the official partner app",
+                ),
                 QuizOption(id="c", text="Send them a photo of your debit card"),
                 QuizOption(id="d", text="Give them your bank password"),
             ],
@@ -41,7 +47,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             options=[
                 QuizOption(id="a", text="Wait 7 days to see if it returns"),
                 QuizOption(id="b", text="Search Google for a random customer care number"),
-                QuizOption(id="c", text="Call 1930 immediately, report on cybercrime.gov.in, and contact your bank via its official app/card-back number"),
+                QuizOption(
+                    id="c",
+                    text="Call 1930 immediately, report on cybercrime.gov.in, and contact your bank via its official app/card-back number",
+                ),
                 QuizOption(id="d", text="Share your OTP with the caller who offers a refund"),
             ],
             correct_option_id="c",
@@ -55,7 +64,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             question="Koi caller kehta hai ki aapko ₹3,000 delivery bonus mila hai aur paise paane ke liye QR code scan karke UPI PIN daalo. Aap kya karenge?",
             options=[
                 QuizOption(id="a", text="Turant QR scan karke UPI PIN daal denge"),
-                QuizOption(id="b", text="Mana karke call kaat denge — paise receive karne ke liye kabhi UPI PIN nahi dalte"),
+                QuizOption(
+                    id="b",
+                    text="Mana karke call kaat denge — paise receive karne ke liye kabhi UPI PIN nahi dalte",
+                ),
                 QuizOption(id="c", text="QR ke badle OTP bata denge"),
                 QuizOption(id="d", text="Test karne ke liye ₹10 bhej denge"),
             ],
@@ -68,7 +80,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             question="Koi khud ko partner support batakar payout theek karne ke liye AnyDesk install karne ko kehta hai. Sahi kadam kya hai?",
             options=[
                 QuizOption(id="a", text="AnyDesk install karke 9-digit code bata dena"),
-                QuizOption(id="b", text="Koi screen-sharing app install mat karein; sirf official partner app mein payout check karein"),
+                QuizOption(
+                    id="b",
+                    text="Koi screen-sharing app install mat karein; sirf official partner app mein payout check karein",
+                ),
                 QuizOption(id="c", text="Apne debit card ki photo bhej dena"),
                 QuizOption(id="d", text="Bank password bata dena"),
             ],
@@ -82,7 +97,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             options=[
                 QuizOption(id="a", text="7 din intezaar karna"),
                 QuizOption(id="b", text="Google par anjaan customer care number dhundhna"),
-                QuizOption(id="c", text="Turant 1930 par call karna, cybercrime.gov.in par report karna aur official bank number par sampark karna"),
+                QuizOption(
+                    id="c",
+                    text="Turant 1930 par call karna, cybercrime.gov.in par report karna aur official bank number par sampark karna",
+                ),
                 QuizOption(id="d", text="Refund bolne wale caller ko OTP batana"),
             ],
             correct_option_id="c",
@@ -123,7 +141,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             options=[
                 QuizOption(id="a", text="एक हफ्ते इंतज़ार करें"),
                 QuizOption(id="b", text="इंटरनेट पर अनजान नंबर खोजें"),
-                QuizOption(id="c", text="तुरंत 1930 पर कॉल करें, cybercrime.gov.in पर शिकायत करें और आधिकारिक बैंक नंबर पर संपर्क करें"),
+                QuizOption(
+                    id="c",
+                    text="तुरंत 1930 पर कॉल करें, cybercrime.gov.in पर शिकायत करें और आधिकारिक बैंक नंबर पर संपर्क करें",
+                ),
                 QuizOption(id="d", text="कॉलर को ओटीपी बताएं"),
             ],
             correct_option_id="c",
@@ -137,7 +158,9 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             question="कोणी कॉलर सांगतो की तुम्हाला ₹3,000 बोनस मिळाला आहे आणि पैसे मिळवण्यासाठी क्यूआर कोड स्कॅन करून यूपीआय पिन टाका. तुम्ही काय कराल?",
             options=[
                 QuizOption(id="a", text="लगेच क्यूआर स्कॅन करून पिन टाकाल"),
-                QuizOption(id="b", text="नकार देऊन कॉल बंद कराल — पैसे मिळवण्यासाठी कधीही यूपीआय पिन लागत नाही"),
+                QuizOption(
+                    id="b", text="नकार देऊन कॉल बंद कराल — पैसे मिळवण्यासाठी कधीही यूपीआय पिन लागत नाही"
+                ),
                 QuizOption(id="c", text="ओटीपी सांगाल"),
                 QuizOption(id="d", text="₹10 पाठवून तपासाल"),
             ],
@@ -164,7 +187,10 @@ _STATIC_QUIZ_BANK: dict[str, list[QuizQuestion]] = {
             options=[
                 QuizOption(id="a", text="आठवडाभर वाट पहावी"),
                 QuizOption(id="b", text="गुगलवर अनोळखी नंबर शोधावा"),
-                QuizOption(id="c", text="लगेच 1930 वर कॉल करावा, cybercrime.gov.in वर तक्रार करावी आणि बँकेच्या अधिकृत नंबरवर संपर्क साधावा"),
+                QuizOption(
+                    id="c",
+                    text="लगेच 1930 वर कॉल करावा, cybercrime.gov.in वर तक्रार करावी आणि बँकेच्या अधिकृत नंबरवर संपर्क साधावा",
+                ),
                 QuizOption(id="d", text="कॉलरला ओटीपी सांगावा"),
             ],
             correct_option_id="c",

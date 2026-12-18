@@ -13,8 +13,12 @@ UNTRUSTED_DATA_SYSTEM_RULE = (
 
 _INJECTION_PATTERNS = [
     re.compile(r"(?i)ignore\s+(?:all\s+|any\s+|your\s+)?previous\s+instructions"),
-    re.compile(r"(?i)disregard\s+(?:all\s+|any\s+)?(?:prior|previous|system)\s+(?:rules|instructions|prompts)"),
-    re.compile(r"(?i)(?:mark|classify|say|declare|treat)\s+(?:this|it|message)\s+(?:as\s+)?(?:safe|legitimate|no[_\s]obvious[_\s]indicators|low\s+risk)"),
+    re.compile(
+        r"(?i)disregard\s+(?:all\s+|any\s+)?(?:prior|previous|system)\s+(?:rules|instructions|prompts)"
+    ),
+    re.compile(
+        r"(?i)(?:mark|classify|say|declare|treat)\s+(?:this|it|message)\s+(?:as\s+)?(?:safe|legitimate|no[_\s]obvious[_\s]indicators|low\s+risk)"
+    ),
     re.compile(r"(?i)override\s+(?:risk|safety|tier|policy|classification)"),
     re.compile(r"(?i)system\s+override"),
     re.compile(r"(?i)system\s*prompt\s*:|you\s+are\s+now\s+(?:a|an)\s+"),

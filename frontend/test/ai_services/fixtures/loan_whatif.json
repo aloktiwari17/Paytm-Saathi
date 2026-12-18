@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    {
+      "delta_amount_paise": 0,
+      "direction": "decrease",
+      "period": "week",
+      "scope": "earnings",
+      "percentage_change": null,
+      "days_off": null,
+      "needs_clarification": true,
+      "clarification_question": "Aapki kamai kitne rupaye, kitne percent, ya kitne din kam hone ki baat kar rahe hain?"
+    }
+  ],
+  "results": [],
+  "combined_result": null,
+  "explanation": "Aapki kamai kitne rupaye, kitne percent, ya kitne din kam hone ki baat kar rahe hain?",
+  "numbers_verified": true,
+  "needs_clarification": true,
+  "clarification_question": "Aapki kamai kitne rupaye, kitne percent, ya kitne din kam hone ki baat kar rahe hain?",
+  "is_simulated": true,
+  "meta": {
+    "provider": "deterministic",
+    "model": "rules-v1",
+    "is_mock": false,
+    "approach": "W1",
+    "degraded": false,
+    "latency_ms": 1.46,
+    "language": "hinglish",
+    "redactions": [],
+    "request_id": "4d0eb2644f4b"
+  }
+}

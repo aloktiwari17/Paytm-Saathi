@@ -1,22 +1,23 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "sklearn_version": "1.9.1",
   "trained_models": {
     "fraud_tfidf_lr": {
       "path": "fraud_tfidf_lr.joblib",
-      "sha256_prefix": "e69a2b5dafd37a17",
-      "size_bytes": 2284554,
-      "n_train_samples": 4754,
+      "sha256_prefix": "02a6c19c8cf17043",
+      "size_bytes": 2230151,
+      "n_train_samples": 5247,
       "uci_sms_train_count": 4459,
       "uci_sms_heldout_test_count": 1115,
       "features": "FeatureUnion(word TF-IDF 1-2g + char_wb TF-IDF 2-5g) + balanced LogisticRegression"
     },
     "fraud_svd_embedding_lr": {
       "path": "fraud_svd_embedding_lr.joblib",
-      "sha256_prefix": "a562ebc81cdfd90a",
-      "size_bytes": 10814308,
-      "n_train_samples": 4754,
-      "embedding_dim": 96,
-      "features": "char_wb TF-IDF (2-5g) -> TruncatedSVD(96d) -> L2 Normalizer + balanced LogisticRegression"
+      "sha256_prefix": "4a97fc71c8c312db",
+      "size_bytes": 3743551,
+      "n_train_samples": 5247,
+      "embedding_dim": 64,
+      "features": "char_wb TF-IDF (2-5g, 4k vocab) -> TruncatedSVD(64d) -> L2 Normalizer + balanced LogisticRegression"
     },
     "intent_tfidf_lr": {
       "path": "intent_tfidf_lr.joblib",
@@ -27,11 +28,29 @@
     },
     "intent_svd_embedding_lr": {
       "path": "intent_svd_embedding_lr.joblib",
-      "sha256_prefix": "38df3d7ca3b1df59",
-      "size_bytes": 833032,
+      "sha256_prefix": "a6a29f4610103642",
+      "size_bytes": 833030,
       "n_train_samples": 142,
       "embedding_dim": 96,
       "features": "char_wb TF-IDF (2-5g) -> TruncatedSVD(96d) -> L2 Normalizer + balanced LogisticRegression"
+    },
+    "fraud_multilingual_embed_lr": {
+      "path": "fraud_multilingual_embed_lr.joblib",
+      "sha256_prefix": "686973d081ddfb14",
+      "size_bytes": 27740,
+      "n_train_samples": 1878,
+      "embedding_dim": 384,
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "features": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (384d ONNX) + balanced LogisticRegression"
+    },
+    "intent_multilingual_embed_lr": {
+      "path": "intent_multilingual_embed_lr.joblib",
+      "sha256_prefix": "e5af0d5413411f12",
+      "size_bytes": 21601,
+      "n_train_samples": 142,
+      "embedding_dim": 384,
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "features": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (384d ONNX) + balanced LogisticRegression"
     }
   },
   "leakage_guarantee": "Held-out UCI SMS 20% test split (uci_sms_test_heldout.jsonl) and synthetic test splits (split=='test') are strictly excluded from all model training."

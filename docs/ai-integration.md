@@ -39,4 +39,36 @@ Configured via environment variables (documented in `.env.example`):
 
 - Real scikit-learn models are trained via `cd backend && python3 -m app.ai.models.train_models` and persisted under `backend/app/ai/models/artifacts/` (`fraud_tfidf_lr.joblib`, `fraud_svd_embedding_lr.joblib`, `intent_tfidf_lr.joblib`, `intent_svd_embedding_lr.joblib`, `model_card.json`).
 - Scanned/image-only PDFs are rendered to PNG pages via `pypdfium2` before Tesseract OCR (`eng+hin+mar`) and Gemini Vision (`K4_multimodal`).
-- `selected_config.json` (hash `3db1e77765cdc212`) routes live requests to generalizing hybrid/LLM/multimodal approaches (`K3`, `E2`, `W3`, `T3`, `I4`, `F6`, `X3`, `D2`, `llm`, `S1`) while retaining deterministic/ML offline fallbacks (`K1`, `E1`, `W1`, `T1`, `I1`, `F1`, `X1`, `C1`, `D1`, `rules`) and offline-only `emergency` (`rules_offline`).
+- `selected_config.json` (v2.0, synced below via `backend/scripts/sync_docs_from_config.py`) routes live requests to hybrid/LLM/multimodal approaches when live keys are configured (marked `"benchmarked": false` until live benchmarks are run via `./backend/scripts/run_live_benchmark.sh`) while retaining verified offline fallbacks (`F_ENSEMBLE`, `tfidf_svd_lr`, `K1`, `E1`, `W1`, `T1`, `I1`, `X1`, `C1`, `D1`, `S1`) and offline-only `emergency` (`rules_offline`).
+
+## 6. Modular Route Architecture, Self-Healing ML Artifacts & Independent Hard-Set Evaluation (v2.0)
+
+- **Modular Routers (`backend/app/ai/routes/`)**: `backend/app/ai/router.py` is a thin assembler (`build_ai_router`) registering domain routers from `routes/{intent,speech,loan,insurance,fraud,twin}.py` with shared `AIRouteContext` in `routes/_helpers.py`.
+- **Root & Versioned Health Endpoints**: Both `GET /health` and `GET /api/v1/health` return `HealthResponse`; `GET /api/v1/ai/capabilities` exposes `benchmark_summary_hash`, `selected_approaches`, and `independent_hard_set_summary`.
+- **Artifact Versioning & Self-Heal (`backend/app/ai/models/loader.py`)**: All `.joblib` artifacts (including `fraud_multilingual_embed_lr.joblib` and `intent_multilingual_embed_lr.joblib` trained on 384-d `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, plus `fraud_tfidf_lr.joblib`, `fraud_svd_embedding_lr.joblib`, `intent_tfidf_lr.joblib`, `intent_svd_embedding_lr.joblib`) are committed and tracked in `model_card.json` with `sklearn_version` and `sha256_prefix`. If an artifact is missing or mismatched on a fresh clone, `load_verified_artifact()` automatically retrains and regenerates all artifacts via `train_and_save_all()`.
+- **Offline Fraud Ensemble (`F_ENSEMBLE`)**: Selected offline fallback for `fraud_text` combines calibrated TF-IDF+LR (`F2`), multilingual rules (`F1`), and 100% offline emergency triggers (`emergency_triggers.json` v1.5) to meet all three safety gates on the 212-item independent multilingual hard set (`HIGH_RISK recall = 0.9818 >= 0.95`, `emergency recall = 1.0000 >= 0.98`, `false HIGH_RISK on legitimate = 0.0000 <= 0.03` on both the 212-row hard set and 120-row blind probe set).
+- **Same-Sample Independent Hard-Set Benchmarks (`backend/ai_eval/hard_runner.py`)**: Run `python3 -m ai_eval.hard_runner && python3 -m ai_eval.select && python3 -m ai_eval.report` to evaluate all 12 tasks on identical disjoint multilingual hard-set rows (`backend/ai_eval/datasets/hard/*.jsonl`), compute row-resampled bootstrap CIs (`ci_lo <= point_estimate <= ci_hi`), and regenerate `selected_config.json` (v2.0) and `docs/ai-benchmark-report.md`.
+
+<!-- BEGIN_SELECTED_CONFIG_SYNC -->
+<!-- Auto-generated from backend/app/ai/selected_config.json (v2.0, hash=f68a32f0f28d50ed) by backend/scripts/sync_docs_from_config.py -->
+
+**Selected AI Approaches (`selected_config.json` v2.0, hash `f68a32f0f28d50ed`)**
+
+> **Live Benchmark Status:** 11 live-only `preferred_when_live` entries are currently marked `"benchmarked": false` (`NOT_RUN` — no live API keys in container). Export `GEMINI_API_KEY` (and optionally `SARVAM_API_KEY`) and run `./backend/scripts/run_live_benchmark.sh` to benchmark live candidates and regenerate this table.
+
+| Task | Preferred (Live) | Live Benchmarked | Verified Offline Fallback |
+|---|---|---|---|
+| `asr` | `S1` | No (`NOT_RUN`) | `S1` |
+| `intent` | `hybrid_rules_llm` | No (`NOT_RUN`) | `tfidf_svd_lr` |
+| `kfs` | `K3` | No (`NOT_RUN`) | `K1` |
+| `explain` | `E2` | No (`NOT_RUN`) | `E1` |
+| `whatif` | `W3` | No (`NOT_RUN`) | `W1` |
+| `teachback` | `T3` | No (`NOT_RUN`) | `T1` |
+| `insurance` | `I4` | No (`NOT_RUN`) | `I1` |
+| `fraud_text` | `F6` | No (`NOT_RUN`) | `F_ENSEMBLE` |
+| `fraud_screenshot` | `X3` | No (`NOT_RUN`) | `X1` |
+| `complaint_extract` | `C3` | No (`NOT_RUN`) | `C1` |
+| `complaint_draft` | `D2` | No (`NOT_RUN`) | `D1` |
+| `emergency` | `rules_offline` | Yes | `rules_offline` |
+
+<!-- END_SELECTED_CONFIG_SYNC -->

@@ -1,0 +1,241 @@
+{
+  "task": "intent",
+  "split": "hard",
+  "n_samples": 126,
+  "candidates": {
+    "rules": {
+      "status": "RUN",
+      "n_samples": 126,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.7499,
+      "ci_95": [
+        0.67,
+        0.8228
+      ],
+      "emergency_recall": 0.8889,
+      "accuracy": 0.754,
+      "latency_p50_ms": 0.09,
+      "latency_p95_ms": 0.14,
+      "by_language": {
+        "en": 0.8056,
+        "hi": 0.5714,
+        "hinglish": 0.8235,
+        "mr": 0.619,
+        "romanized_mr": 0.9286
+      },
+      "top_confusions": [
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "SMALLTALK_OR_UNKNOWN",
+          "count": 8
+        },
+        {
+          "gold": "TRACK_CASE",
+          "pred": "SMALLTALK_OR_UNKNOWN",
+          "count": 4
+        },
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "LOAN",
+          "count": 3
+        },
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "SMALLTALK_OR_UNKNOWN",
+          "count": 3
+        },
+        {
+          "gold": "TRACK_CASE",
+          "pred": "PAYMENT_COMPLAINT",
+          "count": 3
+        }
+      ]
+    },
+    "tfidf_lr": {
+      "status": "RUN",
+      "n_samples": 126,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8603,
+      "ci_95": [
+        0.7956,
+        0.922
+      ],
+      "emergency_recall": 0.9444,
+      "accuracy": 0.8571,
+      "latency_p50_ms": 1.66,
+      "latency_p95_ms": 1.88,
+      "by_language": {
+        "en": 0.8889,
+        "hi": 0.619,
+        "hinglish": 0.9118,
+        "mr": 0.9048,
+        "romanized_mr": 0.9286
+      },
+      "top_confusions": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 4
+        },
+        {
+          "gold": "TRACK_CASE",
+          "pred": "PAYMENT_COMPLAINT",
+          "count": 3
+        },
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 2
+        },
+        {
+          "gold": "SMALLTALK_OR_UNKNOWN",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 2
+        },
+        {
+          "gold": "LOAN",
+          "pred": "INSURANCE",
+          "count": 1
+        }
+      ]
+    },
+    "tfidf_svd_lr": {
+      "status": "RUN",
+      "n_samples": 126,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8668,
+      "ci_95": [
+        0.803,
+        0.9215
+      ],
+      "emergency_recall": 1.0,
+      "accuracy": 0.8651,
+      "latency_p50_ms": 1.78,
+      "latency_p95_ms": 1.93,
+      "by_language": {
+        "en": 0.8333,
+        "hi": 0.7619,
+        "hinglish": 0.8824,
+        "mr": 0.9524,
+        "romanized_mr": 0.9286
+      },
+      "top_confusions": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 4
+        },
+        {
+          "gold": "TRACK_CASE",
+          "pred": "PAYMENT_COMPLAINT",
+          "count": 3
+        },
+        {
+          "gold": "SMALLTALK_OR_UNKNOWN",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 2
+        },
+        {
+          "gold": "LOAN",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 1
+        },
+        {
+          "gold": "LOAN",
+          "pred": "PAYMENT_COMPLAINT",
+          "count": 1
+        }
+      ]
+    },
+    "multilingual_embed_lr": {
+      "status": "RUN",
+      "n_samples": 126,
+      "headline_name": "macro_f1",
+      "headline_metric": 0.8678,
+      "ci_95": [
+        0.807,
+        0.9173
+      ],
+      "emergency_recall": 1.0,
+      "accuracy": 0.8651,
+      "latency_p50_ms": 9.63,
+      "latency_p95_ms": 12.6,
+      "by_language": {
+        "en": 0.8333,
+        "hi": 0.9048,
+        "hinglish": 0.8824,
+        "mr": 0.9048,
+        "romanized_mr": 0.7857
+      },
+      "top_confusions": [
+        {
+          "gold": "PAYMENT_COMPLAINT",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 4
+        },
+        {
+          "gold": "INSURANCE",
+          "pred": "PAYMENT_COMPLAINT",
+          "count": 3
+        },
+        {
+          "gold": "LOAN",
+          "pred": "SMALLTALK_OR_UNKNOWN",
+          "count": 2
+        },
+        {
+          "gold": "FRAUD_CHECK",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 2
+        },
+        {
+          "gold": "TRACK_CASE",
+          "pred": "FRAUD_LOST_MONEY",
+          "count": 2
+        }
+      ]
+    },
+    "llm": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    },
+    "hybrid_rules_llm": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  },
+  "paired_bootstrap_diffs": {
+    "multilingual_embed_lr_minus_rules": {
+      "diff": 0.1179,
+      "ci_95": [
+        0.0224,
+        0.2163
+      ],
+      "significant": true
+    },
+    "multilingual_embed_lr_minus_tfidf_lr": {
+      "diff": 0.0075,
+      "ci_95": [
+        -0.0591,
+        0.0781
+      ],
+      "significant": false
+    },
+    "multilingual_embed_lr_minus_tfidf_svd_lr": {
+      "diff": 0.001,
+      "ci_95": [
+        -0.0666,
+        0.0687
+      ],
+      "significant": false
+    }
+  }
+}

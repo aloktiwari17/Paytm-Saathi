@@ -1,0 +1,30 @@
+{
+  "task": "explain",
+  "split": "hard",
+  "n_samples": 32,
+  "candidates": {
+    "E1": {
+      "status": "RUN",
+      "n_samples": 32,
+      "headline_name": "numeric_faithfulness",
+      "headline_metric": 1.0,
+      "ci_95": [
+        1.0,
+        1.0
+      ],
+      "numeric_faithfulness": 1.0,
+      "language_correctness": 0.8481,
+      "avg_sentence_len": 8.2,
+      "latency_p50_ms": 0.02,
+      "latency_p95_ms": 0.04
+    },
+    "E2": {
+      "status": "NOT_RUN",
+      "reason": "Live LLM API key/quota unavailable in environment; never evaluated with mock.",
+      "headline_name": null,
+      "headline_metric": null,
+      "ci_95": null,
+      "n_samples": 0
+    }
+  }
+}

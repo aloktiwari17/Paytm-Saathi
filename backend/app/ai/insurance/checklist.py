@@ -20,7 +20,18 @@ def _is_major_damage(form: InsuranceClaimForm) -> bool:
     dmg = str(form.vehicle_damage.value or "").lower()
     return any(
         w in dmg
-        for w in ("major", "total", "heavy", "engine", "chassis", "frame", "badly", "bada", "zyada", "मोठे")
+        for w in (
+            "major",
+            "total",
+            "heavy",
+            "engine",
+            "chassis",
+            "frame",
+            "badly",
+            "bada",
+            "zyada",
+            "मोठे",
+        )
     )
 
 

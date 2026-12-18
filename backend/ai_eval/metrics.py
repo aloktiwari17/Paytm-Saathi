@@ -3,8 +3,12 @@ from __future__ import annotations
 import math
 import random
 from collections import Counter
+from collections.abc import Callable, Sequence
+from typing import TypeVar
 
 from rapidfuzz import fuzz
+
+T = TypeVar("T")
 
 
 def bootstrap_ci(
@@ -14,7 +18,7 @@ def bootstrap_ci(
     alpha: float = 0.05,
     seed: int = 42,
 ) -> tuple[float, float, float]:
-    """Compute (mean, ci_low, ci_high) via deterministic bootstrap."""
+    """Compute (mean, ci_low, ci_high) via deterministic bootstrap on scalar per-row values."""
     if not values:
         return 0.0, 0.0, 0.0
     n = len(values)
@@ -29,7 +33,75 @@ def bootstrap_ci(
     means.sort()
     lo_idx = max(0, int(math.floor((alpha / 2.0) * n_resamples)))
     hi_idx = min(n_resamples - 1, int(math.ceil((1.0 - alpha / 2.0) * n_resamples)) - 1)
-    return round(mean, 4), round(means[lo_idx], 4), round(means[hi_idx], 4)
+    ci_lo = min(means[lo_idx], mean)
+    ci_hi = max(means[hi_idx], mean)
+    return round(mean, 4), round(ci_lo, 4), round(ci_hi, 4)
+
+
+def bootstrap_stat_ci(
+    rows: Sequence[T],
+    stat_fn: Callable[[list[T]], float],
+    *,
+    n_resamples: int = 500,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> tuple[float, float, float]:
+    """Row-resampling bootstrap CI that recomputes the actual headline statistic `stat_fn`.
+
+    Guarantees `ci_lo <= point_estimate <= ci_hi` even for non-linear statistics such as
+    macro-F1, micro/field F1, recall, or corpus WER.
+    """
+    n = len(rows)
+    if n == 0:
+        return 0.0, 0.0, 0.0
+    rows_list = list(rows)
+    point = float(stat_fn(rows_list))
+    if n == 1:
+        r = round(point, 4)
+        return r, r, r
+    rng = random.Random(seed)
+    stats: list[float] = []
+    for _ in range(n_resamples):
+        sample = [rows_list[rng.randrange(n)] for _ in range(n)]
+        stats.append(float(stat_fn(sample)))
+    stats.sort()
+    lo_idx = max(0, int(math.floor((alpha / 2.0) * n_resamples)))
+    hi_idx = min(n_resamples - 1, int(math.ceil((1.0 - alpha / 2.0) * n_resamples)) - 1)
+    ci_lo = min(stats[lo_idx], point)
+    ci_hi = max(stats[hi_idx], point)
+    return round(point, 4), round(ci_lo, 4), round(ci_hi, 4)
+
+
+def paired_bootstrap_diff_ci(
+    rows_a: Sequence[T],
+    rows_b: Sequence[T],
+    stat_fn: Callable[[list[T]], float],
+    *,
+    n_resamples: int = 500,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> tuple[float, float, float]:
+    """Paired bootstrap CI for `stat_fn(A) - stat_fn(B)` over identical row indices."""
+    n = min(len(rows_a), len(rows_b))
+    if n == 0:
+        return 0.0, 0.0, 0.0
+    a_list = list(rows_a[:n])
+    b_list = list(rows_b[:n])
+    point_diff = float(stat_fn(a_list)) - float(stat_fn(b_list))
+    if n == 1:
+        r = round(point_diff, 4)
+        return r, r, r
+    rng = random.Random(seed)
+    diffs: list[float] = []
+    for _ in range(n_resamples):
+        idxs = [rng.randrange(n) for _ in range(n)]
+        sa = [a_list[i] for i in idxs]
+        sb = [b_list[i] for i in idxs]
+        diffs.append(float(stat_fn(sa)) - float(stat_fn(sb)))
+    diffs.sort()
+    lo_idx = max(0, int(math.floor((alpha / 2.0) * n_resamples)))
+    hi_idx = min(n_resamples - 1, int(math.ceil((1.0 - alpha / 2.0) * n_resamples)) - 1)
+    return round(point_diff, 4), round(diffs[lo_idx], 4), round(diffs[hi_idx], 4)
 
 
 def percentile(values: list[float], p: float) -> float:
@@ -147,6 +219,19 @@ def readability_proxy(text: str) -> dict[str, float]:
     }
 
 
+def language_correctness_score(text: str, target_lang: str) -> float:
+    """Heuristic script & language consistency check (1.0 = matches target script)."""
+    if not text.strip():
+        return 0.0
+    deva = sum(1 for ch in text if "\u0900" <= ch <= "\u097f")
+    latin = sum(1 for ch in text if ("a" <= ch.lower() <= "z"))
+    total_alpha = max(1, deva + latin)
+    deva_ratio = deva / total_alpha
+    if target_lang in ("hi", "mr"):
+        return 1.0 if deva_ratio >= 0.45 else round(deva_ratio, 4)
+    return 1.0 if deva_ratio <= 0.15 else round(1.0 - deva_ratio, 4)
+
+
 def breakdown_by_key(
     records: list[dict],
     correct_flags: list[float],
@@ -159,11 +244,8 @@ def breakdown_by_key(
     return {k: round(sum(v) / len(v), 4) for k, v in sorted(buckets.items())}
 
 
-def top_confusion_pairs(y_true: list[str], y_pred: list[str], top_n: int = 5) -> list[dict[str, object]]:
-    c = Counter(
-        (t, p) for t, p in zip(y_true, y_pred, strict=True) if t != p
-    )
-    return [
-        {"gold": t, "pred": p, "count": cnt}
-        for (t, p), cnt in c.most_common(top_n)
-    ]
+def top_confusion_pairs(
+    y_true: list[str], y_pred: list[str], top_n: int = 5
+) -> list[dict[str, object]]:
+    c = Counter((t, p) for t, p in zip(y_true, y_pred, strict=True) if t != p)
+    return [{"gold": t, "pred": p, "count": cnt} for (t, p), cnt in c.most_common(top_n)]
