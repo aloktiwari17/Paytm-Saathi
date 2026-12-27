@@ -5,7 +5,7 @@
   "candidates": {
     "D1": {
       "status": "RUN",
-      "n_samples": 30,
+      "n_samples": 60,
       "headline_name": "faithfulness",
       "headline_metric": 1.0,
       "ci_95": [
@@ -13,9 +13,10 @@
         1.0
       ],
       "faithfulness": 1.0,
-      "language_correctness": 0.7819,
-      "latency_p50_ms": 0.33,
-      "latency_p95_ms": 0.36
+      "language_correctness": 0.8991,
+      "latency_p50_ms": 0.41,
+      "latency_p95_ms": 0.67,
+      "validator": "literal_fields_v1"
     },
     "D2": {
       "status": "NOT_RUN",

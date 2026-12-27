@@ -15,8 +15,9 @@
       "numeric_faithfulness": 1.0,
       "language_correctness": 0.8481,
       "avg_sentence_len": 8.2,
-      "latency_p50_ms": 0.02,
-      "latency_p95_ms": 0.04
+      "latency_p50_ms": 0.14,
+      "latency_p95_ms": 0.25,
+      "validator": "literal_fields_v1"
     },
     "E2": {
       "status": "NOT_RUN",

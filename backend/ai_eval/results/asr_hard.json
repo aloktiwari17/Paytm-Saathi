@@ -7,7 +7,7 @@
       "status": "RUN",
       "mode": "noise_sim_with_postproc",
       "n_samples": 60,
-      "headline_name": "1_minus_wer",
+      "headline_name": "simulated_text_1_minus_wer",
       "headline_metric": 0.9807,
       "ci_95": [
         0.9654,
@@ -23,7 +23,7 @@
       "status": "RUN",
       "mode": "noise_sim_raw_no_postproc",
       "n_samples": 60,
-      "headline_name": "1_minus_wer",
+      "headline_name": "simulated_text_1_minus_wer",
       "headline_metric": 0.9558,
       "ci_95": [
         0.9361,
