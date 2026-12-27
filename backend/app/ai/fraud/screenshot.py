@@ -1,37 +1,33 @@
 from __future__ import annotations
 
+import asyncio
 import io
 from typing import Any
 
-from PIL import Image, ImageOps
+from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
 from app.ai.fraud.analyze import (
     analyze_fraud_f1_rules,
     analyze_fraud_f5_hybrid_rules_llm,
 )
+from app.ai.ocr import recognize, UnreadableImage
 from app.ai.safety.injection import UNTRUSTED_DATA_SYSTEM_RULE, enforce_tier_floor
 from app.ai.safety.redact import redact_sensitive_text
 from app.ai.schemas.fraud import RedFlagSpan, ScamType
 from app.services.ai.base import AIProvider, FraudIncidentCategory, FraudRiskTier, MediaInput
 
-try:
-    import pytesseract
-except ImportError:  # pragma: no cover
-    pytesseract = None  # type: ignore[assignment]
+
+def _read_screenshot(image_bytes: bytes, language: str):
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as img:
+            return recognize(img, language)
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as exc:
+        raise UnreadableImage("Invalid screenshot") from exc
 
 
 def run_ocr_on_screenshot(image_bytes: bytes) -> str:
-    """Run Tesseract OCR (eng+hin+mar) with light grayscale/autocontrast preprocessing."""
-    if pytesseract is None:
-        return ""
-    img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    gray = ImageOps.autocontrast(ImageOps.grayscale(img))
-    try:
-        text = pytesseract.image_to_string(gray, lang="eng+hin+mar")
-    except Exception:
-        text = pytesseract.image_to_string(gray, lang="eng")
-    return text.strip()
+    return _read_screenshot(image_bytes, "auto")[0]
 
 
 def _map_phrases_to_spans(
@@ -65,12 +61,12 @@ async def analyze_screenshot_x1_ocr(
     image_bytes: bytes,
     language: str = "auto",
 ) -> dict[str, Any]:
-    """X1: Tesseract OCR (eng+hin+mar) -> F1 deterministic text pipeline."""
-    raw_ocr = run_ocr_on_screenshot(image_bytes)
+    """X1: local OCR -> F1 deterministic text pipeline."""
+    raw_ocr, engine = await asyncio.to_thread(_read_screenshot, image_bytes, language)
     red = redact_sensitive_text(raw_ocr)
     res = analyze_fraud_f1_rules(red.text, language)
     res["extracted_text"] = red.text
-    res["ocr_engine"] = "tesseract-eng+hin+mar"
+    res["ocr_engine"] = engine
     res["redactions"] = red.categories
     return res
 
@@ -166,7 +162,7 @@ async def analyze_screenshot_x3_reconciled(
     out["risk_tier"] = final_tier
     out["red_flags"] = combined_flags
     out["extracted_text"] = canonical_text
-    out["ocr_engine"] = f"tesseract+multimodal-{provider.metadata().model_name}"
+    out["ocr_engine"] = f"{ocr_res['ocr_engine']}+multimodal-{provider.metadata().model_name}"
     if out["scam_type"] == ScamType.UNKNOWN:
         out["scam_type"] = mm_res["scam_type"]
     if out["incident_category"] == FraudIncidentCategory.AMBIGUOUS:
