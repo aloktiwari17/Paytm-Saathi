@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, FastAPI
 
 from app.ai.config_loader import load_selected_config
 from app.ai.routes._helpers import AIRouteContext
@@ -19,6 +19,7 @@ def build_ai_router(
     ai_provider: AIProvider,
     speech_provider: SpeechProvider,
     settings: Settings,
+    app: FastAPI | None = None,
 ) -> APIRouter:
     """Assemble all 6 modular AI domain sub-routers under `/api/v1/ai`."""
     router = APIRouter(prefix="/ai", tags=["ai"])
@@ -31,6 +32,10 @@ def build_ai_router(
         selected_cfg=selected_cfg,
         allow_override=allow_override,
     )
+    if app is not None:
+        app.state.fraud_context = ctx
+        app.state.speech_provider = speech_provider
+        app.state.speech_limit = settings.speech_daily_request_limit
     register_intent_routes(router, ctx)
     register_speech_routes(router, ctx)
     register_loan_routes(router, ctx)
