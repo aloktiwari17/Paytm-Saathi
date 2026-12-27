@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from .tokens import Transcript
 
 from rapidfuzz import fuzz, process
 
@@ -215,7 +216,7 @@ def postprocess_asr_text(text: str) -> str:
     """Fix common Hinglish/Marathi ASR errors for times, finance acronyms, amounts, and Mumbai localities."""
     if not text:
         return text
-    out = text
+    out = Transcript(text).text
     for pattern, repl in _ASR_REPLACEMENTS:
         out = pattern.sub(repl, out)
     # Collapse duplicate spaces

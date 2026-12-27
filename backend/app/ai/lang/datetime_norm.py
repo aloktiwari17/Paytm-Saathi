@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from .tokens import Transcript
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
@@ -256,32 +257,30 @@ def normalize_datetime(
 
     # 1d. Relative day words (aaj/kal/parso/yesterday/today/परसों/काल/परवा)
     if date_iso is None:
-        rel_patterns: list[tuple[str, int, str]] = [
-            (
-                r"(?i)\b(day\s+before\s+yesterday|parso|parson|parva|parwa)\b|(परसों|परवा)",
-                -2,
-                "relative_date",
-            ),
-            (r"(?i)\b(yesterday|kal|kaal)\b|(कल|काल)", -1, "relative_date"),
-            (r"(?i)\b(today|aaj)\b|(आज)", 0, "relative_date"),
-            (r"(?i)\b(tomorrow)\b|(उद्या)", 1, "relative_date"),
-        ]
-        # Note: in Hindi "kal" can mean yesterday or tomorrow; past tense defaults to -1 and always flags needs_confirmation
-        future_cue = bool(
-            re.search(r"(?i)\b(hoga|hogi|aayega|bharna|dena|due|next|tomorrow|उद्या)\b", low)
-        )
-        for pat, delta, reason in rel_patterns:
-            m_rel = re.search(pat, ascii_text)
-            if m_rel:
-                if delta == -1 and m_rel.group(0).lower() in ("kal", "कल") and future_cue:
-                    delta = 1
-                target = ref + timedelta(days=delta)
-                date_iso = target.strftime("%Y-%m-%d")
-                spans.append(m_rel.group(0))
-                needs_confirmation = True
-                ambiguity_reason = reason
-                confidence = 0.88
-                break
+        tokens = Transcript(ascii_text)
+        future = tokens.has_any(("hoga","hogi","aayega","bharna","dena","due","next","tomorrow","उद्या"))
+        relative = {
+            -2: ("day before yesterday","parso","parson","parva","parwa","परसों","परवा"),
+            -1: ("yesterday","kal","kaal","कल","काल"),
+            0: ("today","aaj","आज"),
+            1: ("tomorrow","उद्या"),
+        }
+        for delta, phrases in relative.items():
+            if not tokens.has_any(phrases):
+                continue
+            if delta == -2 and tokens.has_any(("day before yesterday",)):
+                start = next(i for i in range(len(tokens.keys)) if tokens.keys[i:i+3] == ("day","before","yesterday"))
+                span = ascii_text[tokens.tokens[start].start:tokens.tokens[start+2].end]
+            else:
+                span = next(t.raw for t in tokens.tokens if t.key in phrases)
+            if span.casefold() in ("kal", "कल") and future:
+                delta = 1
+            date_iso = (ref + timedelta(days=delta)).strftime("%Y-%m-%d")
+            spans.append(span)
+            needs_confirmation = True
+            ambiguity_reason = "relative_date"
+            confidence = 0.88
+            break
 
     # 1e. "last Monday" / "pichle somvar" / "गेल्या सोमवारी"
     if date_iso is None:
