@@ -1354,15 +1354,17 @@ async def eval_rw6b_tts_asr_integration(
         norm_text = asr_res.transcript
         if sid.startswith("loan_"):
             params_list = await parse_whatif_w3_hybrid(norm_text, det_lang, ai_provider)
-            sim = simulate_emi_shortfall_deterministic(
-                params_list[0],
-                avg_daily_earnings_paise=85000,
-                weekly_earnings_paise=595000,
-                upcoming_emi_paise=270000,
-                cash_before_emi_paise=340000,
-            )
-            pillar_ok = sim.shortfall_paise >= 0 and sim.projected_cash_paise > 0
-            reply_text = f"Shortfall Rs {sim.shortfall_paise / 100:.0f}, projected cash Rs {sim.projected_cash_paise / 100:.0f}."
+            from ai_eval.projection_fixture import example_budget, simulation_args
+            from app.ai.loan.cashflow import MissingPlan
+            try:
+                budget=example_budget()
+                sim=simulate_emi_shortfall_deterministic(params_list[0],**simulation_args(budget))
+                pillar_ok=sim.scenario_difference_paise==-120000
+                reply_text=(f"Demo shortfall Rs {sim.shortfall_paise/100:.2f}, "
+                            f"projected balance Rs {sim.projected_balance_paise/100:.2f}.")
+            except (MissingPlan,IndexError):
+                pillar_ok=False
+                reply_text="Please clarify the expected change in income."
         elif sid.startswith("insurance_"):
             ins = await run_insurance_intake_i4_slot_loop(
                 norm_text,

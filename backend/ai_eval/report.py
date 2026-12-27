@@ -19,19 +19,19 @@ def generate_benchmark_report(
 ) -> str:
     """Render reproducible benchmark report with CIs, paired diffs, UCI SMS held-out, and error analysis."""
     lines: list[str] = [
-        "# Saathi AI/ML Benchmark Report (Independent Hard Sets)",
+        "# Saathi AI/ML Benchmark Report (Curated Evaluation Sets)",
         "",
-        f"- **Evaluation split**: `{split}` (independent hand-authored multilingual hard sets, strictly disjoint from training/dev data)",
+        f"- **Evaluation split**: `{split}` (curated multilingual cases)",
         f"- **Benchmark summary hash**: `{cfg.benchmark_summary_hash}`",
         "- **Methodology**:",
         "  - Identical sample comparison across all evaluated candidates (no asymmetric `live_cap`).",
-        "  - Row-resampling bootstrap 95% CIs (`bootstrap_stat_ci`) recomputing the actual headline statistic (`macro_f1`, `field_f1`, `emergency_recall`, `1_minus_wer`, etc.) so `ci_lo <= point_estimate <= ci_hi` always holds.",
+        "  - Row-resampling bootstrap 95% CIs (`bootstrap_stat_ci`) recomputing the actual headline statistic (`macro_f1`, `field_f1`, `emergency_recall`, `simulated_text_1_minus_wer`, etc.) so `ci_lo <= point_estimate <= ci_hi` always holds.",
         "  - Paired bootstrap difference CIs (`paired_bootstrap_diff_ci`) for tie-breaking statistically indistinguishable offline candidates on p95 latency.",
         "  - Live-only LLM/Vision/ASR candidates are honestly marked `NOT_RUN` whenever live API keys/quota are absent — mock outputs are **never** labeled `RUN`.",
         "",
         "## Selected Approaches (`backend/app/ai/selected_config.json`)",
         "",
-        "| Task | Preferred (Live) | Live Benchmarked | Verified Fallback (Offline) | Selection Rationale |",
+        "| Task | Preferred (Live) | Live Benchmarked | Configured Fallback (Offline) | Selection Rationale |",
         "|---|---|---|---|---|",
     ]
     for task_name, sel in cfg.tasks.items():
@@ -41,12 +41,16 @@ def generate_benchmark_report(
         )
 
     lines.append("")
-    lines.append("## Per-Task Independent Hard-Set Results")
+    lines.append("## Per-task results")
     lines.append("")
 
     for task_name, data in sorted(loaded_results.items()):
         n = data.get("n_samples", 0)
         lines.append(f"### `{task_name}` (`n={n}`)")
+        if task_name == "asr" and split == "hard":
+            lines.append("Offline S1/S2 are text simulations only. Live speech WER remains unmeasured.")
+        if task_name == "fraud_text":
+            lines.append("F_ENSEMBLE calls F2 directly and shares its safety rules.")
         lines.append("")
         lines.append(
             "| Candidate | Status | Headline Metric | 95% CI | p50 (ms) | p95 (ms) | Safety / Diagnostic Metrics |"
@@ -171,25 +175,16 @@ def generate_benchmark_report(
             lines.append("**Top Error Confusions:** " + "; ".join(top_confs))
         lines.append("")
 
-    lines.extend(
-        [
-            "## Architecture Trade-Offs & Direct Comparisons",
-            "",
-            "- **Insurance Intake (`I5` ReAct vs `I4` slot-filling vs `I3` NER+LLM vs `I2` single-shot vs `I1` offline)**: Live LLM candidates (`I2`–`I5`) are `NOT_RUN` (no live API key in environment; marked `benchmarked: false`). Offline `I1` passes all safety gates (`hallucination_rate=0.0`, `missing_field_recall=1.0`, `p95 < 1ms`) and is selected as the verified offline fallback. `I4` (deterministic slot-filling state machine + constrained LLM extraction) remains the unbenchmarked live architectural default over `I5` ReAct because bounded slot-filling guarantees `avg_turns <= 3` and zero ungrounded tool loops.",
-            "- **Speech / ASR (`S1` cascade vs `S3` direct-audio vs `S2` raw)**: Live Sarvam (`S1_live_sarvam`) and direct-audio LLM (`S3`) are `NOT_RUN` (`benchmarked: false`). On the offline Indian-ASR noise simulation (`n=60`), `S1` (post-processed cascade) beats raw `S2` on WER/CER and numeric entity accuracy by normalizing Devanagari/Hinglish currency phrases.",
-            "- **Fraud Screenshot (`X1` OCR+rules vs `X2` vision vs `X3` hybrid)**: Live vision candidates (`X2`, `X3`) are `NOT_RUN` (`benchmarked: false`). Offline `X1` (Tesseract OCR + `F_ENSEMBLE` text rules) passes all gates on the 60-image hard set (`high_risk_recall=1.0`, `false_high_risk_on_legit=0.0`).",
-            "- **Loan KFS Extraction (`K3` hybrid+math vs `K2` LLM vs `K1` rules+math vs `K4` vision)**: Live candidates (`K2`, `K3`, `K4`) are `NOT_RUN` (`benchmarked: false`). Offline `K1` achieves zero silent monetary errors (`silent_wrong_monetary_fields=0`) and `1.0` inconsistency detection recall because all EMI/APR/total-payable math is computed deterministically in `math_engine.py`, never trusted to an LLM.",
-            "",
-            "## Honest Known Limitations & `NOT_RUN` Items",
-            "",
-            "- **Live LLM / Vision / Direct-Audio Candidates (`F4`/`F5`/`F6`, `I2`–`I5`, `C2`/`C3`, `K2`–`K4`, `W2`/`W3`, `T2`/`T3`, `E2`, `D2`, `X2`/`X3`, `S3`, `llm`, `hybrid_rules_llm`)**: Marked `NOT_RUN` in this benchmark run because live provider API keys/quota were not set in the environment. Live HTTP request/response handling, retry/repair, vision, ASR/TTS, and circuit-breaker failover are verified deterministically via `httpx.MockTransport` replay tests.",
-            "- **Live Sarvam ASR/TTS Round-Trip (`S1_live_sarvam`)**: Marked `NOT_RUN` when `SARVAM_API_KEY` is absent; offline ASR evaluation (`S1` vs `S2`) uses a clearly labeled Indian-ASR noise simulation over 60 multilingual utterances (`hi`/`mr`/`hinglish`/`en`).",
-            "- **Open Multilingual Human Speech Corpora**: Gated HuggingFace corpora (`common_voice_11_0`, `IndicVoices`) require authenticated HF tokens and were not downloaded; real human English audio (`PolyAI/minds14`, `n=8`) is bundled under `backend/ai_eval/real_world/data/human_speech/`.",
-            "- **Offline Marathi Insurance Extraction (`I1`)**: `marathi_field_f1=0.7067` with `0.0` hallucination rate and `1.0` missing-field recall; complex free-form Marathi descriptions benefit from live `I4` hybrid LLM extraction when `GEMINI_API_KEY` is configured.",
-            "- **Flutter / Dart SDK Unavailable in Sandbox**: Neither `flutter` nor `dart` is installed in this environment, so `dart analyze` and `flutter test` are `NOT_RUN`. Real backend JSON fixtures are generated into `frontend/test/ai_services/fixtures/*.json` with matching Dart parsing tests (`frontend/test/ai_services/ai_models_fixture_test.dart`) ready to run locally.",
-            "",
-        ]
-    )
+    lines.extend([
+        "## Interpretation limits",
+        "",
+        "- S1 and S2 on the hard split measure text cleanup after simulated errors. No audio is decoded. These scores and timings cannot estimate microphone or provider WER or latency.",
+        "- F_ENSEMBLE is an API alias for F2 with the same rules and ML classifier. A tie supplies no evidence of improvement over F2.",
+        "- Explanation and complaint scores check literal fields against structured inputs. These strict checks cover supported template order, amounts, dates, identifiers and extra digits. They do not measure factual errors in upstream extraction, paraphrase quality or statements written only in words.",
+        "- Loan KFS results cover supplied text. OCR accuracy requires document images. I1 measures the team intake rules, independent of the advanced claim resolver.",
+        "- These curated datasets and HTTP replays cannot establish real-world performance. NOT_RUN means no qualifying measurement.",
+        "",
+    ])
 
     md = "\n".join(lines)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)

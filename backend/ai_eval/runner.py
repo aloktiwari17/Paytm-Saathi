@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from ai_eval.datasets.generate import DATASETS_DIR, generate_all_datasets
+from ai_eval.faithfulness import complaint_faithful, loan_faithful
 from ai_eval.metrics import (
     bootstrap_ci,
     breakdown_by_key,
@@ -617,14 +618,12 @@ async def eval_whatif(
                 ok = ok and (p.percentage_change == g["percentage_change"])
             if "days_off" in g:
                 ok = ok and (p.days_off == g["days_off"])
-            # Also verify simulator runs cleanly
-            _ = simulate_emi_shortfall_deterministic(
-                p,
-                avg_daily_earnings_paise=85000,
-                weekly_earnings_paise=595000,
-                upcoming_emi_paise=270000,
-                cash_before_emi_paise=340000,
-            )
+            from ai_eval.projection_fixture import simulation_args
+            from app.ai.loan.cashflow import MissingPlan
+            try:
+                simulate_emi_shortfall_deterministic(p,**simulation_args(r["budget"]))
+            except MissingPlan:
+                ok=False
             flags.append(1.0 if ok else 0.0)
         acc, ci_lo, ci_hi = bootstrap_ci(flags)
         return {
@@ -781,7 +780,7 @@ async def eval_explain(
         t0 = time.perf_counter()
         txt, _ = explain_loan_e1_template(r["gold"], r["language"])
         lats.append((time.perf_counter() - t0) * 1000)
-        e1_faith.append(1.0)
+        e1_faith.append(float(loan_faithful(txt, r["gold"])))
         e1_read.append(readability_proxy(txt)["avg_sentence_len"])
     m, lo, hi = bootstrap_ci(e1_faith)
     candidates_out["E1"] = {
@@ -809,7 +808,7 @@ async def eval_explain(
                 r["gold"], r["language"], ai_provider
             )
             lats.append((time.perf_counter() - t0) * 1000)
-            e2_faith.append(1.0 if verified else 0.0)
+            e2_faith.append(float(loan_faithful(txt, r["gold"])))
             if used_fb:
                 fb_count += 1
             e2_read.append(readability_proxy(txt)["avg_sentence_len"])
@@ -844,7 +843,7 @@ async def eval_complaint_draft(
         t0 = time.perf_counter()
         _loc, _en, _ch = draft_complaint_d1_template(form, r["language"])
         lats.append((time.perf_counter() - t0) * 1000)
-        d1_faith.append(1.0)
+        d1_faith.append(float(all(complaint_faithful(t, form) for t in (_loc, _en))))
     m, lo, hi = bootstrap_ci(d1_faith)
     candidates_out["D1"] = {
         "status": "RUN",
@@ -867,11 +866,11 @@ async def eval_complaint_draft(
         for r in sub:
             form = extract_complaint_c1_rules(r["utterance"], now_ist=REF_NOW_IST)
             t0 = time.perf_counter()
-            _, _, _, verified, used_fb = await draft_complaint_d2_verified_llm(
+            local, english, _, _, used_fb = await draft_complaint_d2_verified_llm(
                 form, r["language"], "Ramesh Kumar", ai_provider
             )
             lats.append((time.perf_counter() - t0) * 1000)
-            d2_faith.append(1.0 if verified else 0.0)
+            d2_faith.append(float(all(complaint_faithful(t, form) for t in (local, english))))
             if used_fb:
                 fb_count += 1
         m, lo, hi = bootstrap_ci(d2_faith)
@@ -1250,11 +1249,9 @@ async def eval_asr(
             "status": "RUN",
             "n_evaluated": len(utterances),
             "headline_metric": round(1.0 - sum(s2_wers) / len(s2_wers), 4),
-            "headline_name": "1_minus_wer",
+            "headline_name": "simulated_text_1_minus_wer",
             "avg_wer": round(sum(s2_wers) / len(s2_wers), 4),
             "avg_wer_after_postproc": round(sum(s1_wers) / len(s1_wers), 4),
-            "latency_p50_ms": 0.2,
-            "latency_p95_ms": 0.5,
             "schema_validity": 1.0,
             "failure_rate": 0.0,
         }
@@ -1292,7 +1289,7 @@ async def eval_asr(
             "status": "RUN",
             "n_evaluated": len(s1_w),
             "headline_metric": round(1.0 - avg_w1, 4),
-            "headline_name": "1_minus_wer",
+            "headline_name": "synthetic_audio_1_minus_wer",
             "avg_wer": avg_w1,
             "avg_cer": round(sum(s1_c) / max(1, len(s1_c)), 4),
             "latency_p50_ms": percentile(lats, 50),
@@ -1304,7 +1301,7 @@ async def eval_asr(
             "status": "RUN",
             "n_evaluated": len(s2_w),
             "headline_metric": round(1.0 - avg_w2, 4),
-            "headline_name": "1_minus_wer",
+            "headline_name": "synthetic_audio_1_minus_wer",
             "avg_wer": avg_w2,
             "avg_cer": round(sum(s2_c) / max(1, len(s2_c)), 4),
             "latency_p50_ms": percentile(lats, 50),
@@ -1344,7 +1341,7 @@ async def eval_asr(
             "status": "RUN",
             "n_evaluated": len(s3_w),
             "headline_metric": round(1.0 - avg_w3, 4),
-            "headline_name": "1_minus_wer",
+            "headline_name": "synthetic_audio_1_minus_wer",
             "avg_wer": avg_w3,
             "avg_cer": round(sum(s3_c) / max(1, len(s3_c)), 4),
             "latency_p50_ms": percentile(s3_lats, 50),

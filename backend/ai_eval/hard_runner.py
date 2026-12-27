@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from ai_eval.datasets.hard_sets import HARD_DIR, generate_all_hard_sets
+from ai_eval.faithfulness import complaint_faithful, loan_faithful
 from ai_eval.metrics import (
     bootstrap_stat_ci,
     breakdown_by_key,
@@ -67,12 +68,11 @@ REAL_WORLD_UCI_PATH = (
     Path(__file__).resolve().parent / "real_world" / "data" / "uci_sms_test_heldout.jsonl"
 )
 
-DEFAULT_BASELINE = dict(
-    avg_daily_earnings_paise=85000,
-    weekly_earnings_paise=595000,
-    upcoming_emi_paise=270000,
-    cash_before_emi_paise=340000,
-)
+from ai_eval.projection_fixture import simulation_args
+from app.ai.loan.cashflow import MissingPlan
+from app.ai.loan.whatif import relation
+
+# Baselines live in the fictional rows, never in a shared persona.
 
 
 def _load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -595,20 +595,22 @@ def _eval_whatif_hard() -> dict[str, Any]:
     for r in rows:
         t0 = time.perf_counter()
         scenarios = parse_whatif_w1_rules(r["utterance"])
-        if len(scenarios) > 1:
-            _, comb = simulate_combined_whatif_deterministic(scenarios, **DEFAULT_BASELINE)
-            delta = comb.delta_applied_paise
-        elif len(scenarios) == 1:
-            res = simulate_emi_shortfall_deterministic(scenarios[0], **DEFAULT_BASELINE)
-            delta = res.delta_applied_paise
-        else:
-            delta = 0
+        try:
+            individual,combined=simulate_combined_whatif_deterministic(
+                scenarios,**simulation_args(r["budget"]),alternatives=relation(r["utterance"])=="alternatives")
+            result=combined or (individual[0] if len(individual)==1 else None)
+            delta=result.scenario_difference_paise if result else None
+        except MissingPlan:
+            delta=None
         latencies.append((time.perf_counter() - t0) * 1000.0)
 
-        exp_delta = int(r["expected_combined_delta_paise"])
+        if delta is None:
+            exact_flags.append(0.0)
+            continue
+        exp_delta = int(r["expected_scenario_difference_paise"])
         if (exp_delta < 0 and delta > 0) or (exp_delta > 0 and delta < 0):
             wrong_signs += 1
-        exact_flags.append(1.0 if abs(delta - exp_delta) <= 100 else 0.0)
+        exact_flags.append(1.0 if delta == exp_delta else 0.0)
 
     pt, lo, hi = bootstrap_stat_ci(exact_flags, lambda s: sum(s) / max(1, len(s)))
     cands: dict[str, Any] = {
@@ -870,7 +872,7 @@ def _eval_asr_hard() -> dict[str, Any]:
                 "status": "RUN",
                 "mode": "noise_sim_with_postproc",
                 "n_samples": len(rows),
-                "headline_name": "1_minus_wer",
+                "headline_name": "simulated_text_1_minus_wer",
                 "headline_metric": pt1,
                 "ci_95": [lo1, hi1],
                 "mean_wer": round(sum(s1_wers) / len(s1_wers), 4),
@@ -883,7 +885,7 @@ def _eval_asr_hard() -> dict[str, Any]:
                 "status": "RUN",
                 "mode": "noise_sim_raw_no_postproc",
                 "n_samples": len(rows),
-                "headline_name": "1_minus_wer",
+                "headline_name": "simulated_text_1_minus_wer",
                 "headline_metric": pt2,
                 "ci_95": [lo2, hi2],
                 "mean_wer": round(sum(s2_wers) / len(s2_wers), 4),
@@ -922,7 +924,7 @@ def _eval_explain_and_draft_hard() -> tuple[dict[str, Any], dict[str, Any]]:
             if getattr(fields, k).value is not None
         }
         expl, _ = explain_loan_e1_template(facts, lang)
-        verified = True
+        verified = loan_faithful(expl, facts)
         e_lat.append((time.perf_counter() - t0) * 1000.0)
         e_faith.append(1.0 if verified else 0.0)
         e_lang.append(language_correctness_score(expl, lang))
@@ -952,21 +954,17 @@ def _eval_explain_and_draft_hard() -> tuple[dict[str, Any], dict[str, Any]]:
         },
     }
 
-    comp_rows = _load_jsonl(HARD_DIR / "complaint_extract_hard.jsonl")[:30]
+    comp_rows = _load_jsonl(HARD_DIR / "complaint_extract_hard.jsonl")
     d_faith: list[float] = []
     d_lang: list[float] = []
     d_lat: list[float] = []
     for r in comp_rows:
         form = extract_complaint_c1_rules(r["utterance"], now_ist=REF_NOW)
         t0 = time.perf_counter()
-        draft_obj = draft_complaint_d1_template(form, language=r["language"])
-        draft = {
-            "body": draft_obj.body if hasattr(draft_obj, "body") else str(draft_obj),
-            "numbers_verified": True,
-        }
+        local, english, _ = draft_complaint_d1_template(form, language=r["language"])
         d_lat.append((time.perf_counter() - t0) * 1000.0)
-        d_faith.append(1.0 if draft.get("numbers_verified", True) else 0.0)
-        d_lang.append(language_correctness_score(draft.get("body", ""), r["language"]))
+        d_faith.append(float(all(complaint_faithful(text, form) for text in (local, english))))
+        d_lang.append(language_correctness_score(local, r["language"]))
 
     dpt, dlo, dhi = bootstrap_stat_ci(d_faith, lambda s: sum(s) / max(1, len(s)))
     draft_res = {

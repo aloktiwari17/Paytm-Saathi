@@ -104,7 +104,7 @@ def _pick_best_offline(
     passing = {k: v for k, v in runnable.items() if _passes_gates(task, v)[0]}
     pool = passing if passing else runnable
 
-    # Prefer F_ENSEMBLE explicitly when tied with F2 on fraud_text because it preserves F1 rules floor
+    # Keep the public F_ENSEMBLE alias when tied with its identical F2 implementation.
     ranked = sorted(
         pool.items(),
         key=lambda kv: (
@@ -158,13 +158,11 @@ def select_and_write_config(split: str = "hard") -> SelectedConfig:
         live_arch = _LIVE_PREFERRED_ARCH.get(task_name, default_sel.preferred_when_live)
         live_eval_key = "S1_live_sarvam" if task_name == "asr" else live_arch
         live_status = cands.get(live_eval_key, {}).get("status", "NOT_RUN")
-        if live_status == "RUN":
-            sel_reason = f"Live & offline verified: {fb_reason}"
-        else:
-            sel_reason = (
-                f"Offline fallback `{fb_win}` verified ({fb_reason}); "
-                f"live candidate `{live_arch}` NOT_RUN (no live API key/quota in environment)"
-            )
+        sel_reason = f"Offline fallback `{fb_win}` ({fb_reason}). Live candidate `{live_arch}` {live_status}."
+        if task_name == "asr" and split == "hard":
+            sel_reason += " Offline metrics measure simulated text cleanup only."
+        if task_name == "fraud_text" and fb_win == "F_ENSEMBLE":
+            sel_reason += " F_ENSEMBLE is the public alias for F2."
         tasks_cfg[task_name] = TaskSelection(
             preferred_when_live=live_arch,
             fallback=fb_win,
