@@ -1,0 +1,12 @@
+{"id":"en-1","language":"en-IN","text":"On 2025-02-13 at 18:15 in Andheri East, my bike slipped. I scraped my knee.","fields":{"incident_date":"2025-02-13","incident_time":"18:15","location":"Andheri East","vehicle_type":"bike","description":"my bike slipped","impact":"I scraped my knee"}}
+{"id":"hi-1","language":"hi-IN","text":"२०२५-०३-०४ को पुणे में मेरी बाइक फिसल गई। हाथ में चोट लगी। इलाज पर ₹१,५०० खर्च हुए।","fields":{"incident_date":"2025-03-04","location":"पुणे","vehicle_type":"बाइक","description":"मेरी बाइक फिसल गई","impact":"हाथ में चोट लगी","medical_expense":"1500"}}
+{"id":"mr-1","language":"mr-IN","text":"2025-03-05 रोजी सकाळी ८ वाजता दादर येथे माझी स्कूटर घसरली. गुडघ्याला दुखापत झाली.","fields":{"incident_date":"2025-03-05","incident_time":"08:00","location":"दादर","vehicle_type":"स्कूटर","description":"माझी स्कूटर घसरली","impact":"गुडघ्याला दुखापत झाली"}}
+{"id":"mix-1","language":"hinglish","text":"2025-04-12 ko raat 8 baje Bandra mein bike slip ho gayi. Haath mein chot lagi.","fields":{"incident_date":"2025-04-12","incident_time":"20:00","location":"Bandra","vehicle_type":"bike","description":"bike slip ho gayi","impact":"Haath mein chot lagi"}}
+{"id":"en-2","language":"en-IN","text":"I fell in Nashik. No injuries. I have a photo.","fields":{"location":"Nashik","description":"I fell","impact":"No injuries","evidence":"a photo"}}
+{"id":"hi-2","language":"hi-IN","text":"तारीख 2025-05-02 या 2025-05-03 थी। ठाणे में मैं गिर गया।","fields":{"location":"ठाणे","description":"मैं गिर गया"}}
+{"id":"mr-2","language":"mr-IN","text":"नागपूर येथे मी पडलो. हाताला जखम झाली. उपचारासाठी ७५० रुपये लागले.","fields":{"location":"नागपूर","description":"मी पडलो","impact":"हाताला जखम झाली","medical_expense":"750"}}
+{"id":"mix-2","language":"hinglish","text":"Delivery karte waqt Pune mein main gir gaya. Treatment ka kharcha ₹2,400 tha.","fields":{"activity":"Delivery","location":"Pune","description":"main gir gaya","medical_expense":"2400"}}
+{"id":"en-3","language":"en-IN","text":"What documents are required to start a claim?","fields":{}}
+{"id":"hi-3","language":"hi-IN","text":"दावा कैसे शुरू करूँ?","fields":{}}
+{"id":"mr-3","language":"mr-IN","text":"माझ्या दाव्याची स्थिती काय आहे?","fields":{}}
+{"id":"mix-3","language":"hinglish","text":"Claim ka process kya hai?","fields":{}}
