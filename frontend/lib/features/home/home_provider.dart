@@ -59,7 +59,7 @@ class HomeDashboardState {
     required this.occupation,
     required this.weeklyEarningsPaise,
     required this.upcomingEmiPaise,
-    required this.cashBeforeEmiPaise,
+    required this.sampleDailyEarningsPaise,
     required this.sampleCases,
   });
 
@@ -68,9 +68,9 @@ class HomeDashboardState {
   final String personaName;
   final String location;
   final String occupation;
-  final int weeklyEarningsPaise;
-  final int upcomingEmiPaise;
-  final int cashBeforeEmiPaise;
+  final int? weeklyEarningsPaise;
+  final int? upcomingEmiPaise;
+  final int? sampleDailyEarningsPaise;
   final List<DemoCaseItem> sampleCases;
 
   static const HomeDashboardState offlineFallback = HomeDashboardState(
@@ -81,7 +81,7 @@ class HomeDashboardState {
     occupation: 'Delivery partner',
     weeklyEarningsPaise: 595000,
     upcomingEmiPaise: 270000,
-    cashBeforeEmiPaise: 340000,
+    sampleDailyEarningsPaise: 85000,
     sampleCases: [
       DemoCaseItem(
         id: 'case-loan-001',
@@ -132,7 +132,7 @@ class HomeDashboardNotifier extends AsyncNotifier<HomeDashboardState> {
     final api = ref.read(apiClientProvider);
     final db = ref.read(localDatabaseProvider);
     try {
-      final personaJson = await api.post('/demo/reset');
+      final personaJson = await api.post('/demo/persona/reset');
       final cases = _parseCases(personaJson['sample_cases']);
       await db.upsertCachedCases(cases.map((e) => e.toMap()).toList());
       state = AsyncValue.data(_fromPersonaJson(personaJson, aiMode: 'mock'));
@@ -166,8 +166,8 @@ class HomeDashboardNotifier extends AsyncNotifier<HomeDashboardState> {
           weeklyEarningsPaise:
               HomeDashboardState.offlineFallback.weeklyEarningsPaise,
           upcomingEmiPaise: HomeDashboardState.offlineFallback.upcomingEmiPaise,
-          cashBeforeEmiPaise:
-              HomeDashboardState.offlineFallback.cashBeforeEmiPaise,
+          sampleDailyEarningsPaise:
+              HomeDashboardState.offlineFallback.sampleDailyEarningsPaise,
           sampleCases: cached.map(DemoCaseItem.fromJson).toList(),
         );
       }
@@ -194,11 +194,11 @@ class HomeDashboardNotifier extends AsyncNotifier<HomeDashboardState> {
       location: persona['location']?.toString() ?? 'Mumbai',
       occupation: persona['occupation']?.toString() ?? 'Delivery partner',
       weeklyEarningsPaise:
-          (persona['weekly_earnings_paise'] as num?)?.toInt() ?? 595000,
+          (persona['weekly_earnings_paise'] as num?)?.toInt(),
       upcomingEmiPaise:
-          (persona['upcoming_emi_paise'] as num?)?.toInt() ?? 270000,
-      cashBeforeEmiPaise:
-          (persona['cash_before_emi_paise'] as num?)?.toInt() ?? 340000,
+          (persona['upcoming_emi_paise'] as num?)?.toInt(),
+      sampleDailyEarningsPaise:
+          (persona['avg_daily_earnings_paise'] as num?)?.toInt(),
       sampleCases: _parseCases(persona['sample_cases']),
     );
   }
