@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import time
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Header, HTTPException, Request
 
+from app.ai.lang.tokens import Transcript
 from app.ai.config_loader import resolve_approach
 from app.ai.lang.detect import detect_language, normalize_lang_code
 from app.ai.loan.explain import explain_loan_e1_template, explain_loan_e2_verified_llm
@@ -31,7 +31,7 @@ from app.ai.loan.whatif import (
     simulate_combined_whatif_deterministic,
 )
 from app.ai.registry import execute_with_fallback
-from app.ai.routes._helpers import AIRouteContext, get_persona
+from app.ai.routes._helpers import AIRouteContext
 from app.ai.safety.redact import redact_sensitive_text
 from app.ai.schemas.loan import (
     GenericVerifyQuestionRequest,
@@ -46,7 +46,6 @@ from app.ai.schemas.loan import (
     TeachBackQuestionRequest,
     TeachBackQuestionResponse,
 )
-from app.database.session import get_db
 
 
 def register_loan_routes(router: APIRouter, ctx: AIRouteContext) -> None:
@@ -95,12 +94,12 @@ def register_loan_routes(router: APIRouter, ctx: AIRouteContext) -> None:
 
             async def _k4_ocr():
                 f, m, iss, _ = await extract_kfs_k4_ocr(
-                    file_bytes, file_mime, ctx.ai_provider if ctx.is_live() else None
+                    file_bytes, file_mime, ctx.ai_provider if ctx.is_live() else None, language
                 )
                 return f, m, iss
 
             async def _k4_mm():
-                return await extract_kfs_k4_multimodal(file_bytes, file_mime, ctx.ai_provider)
+                return await extract_kfs_k4_multimodal(file_bytes, file_mime, ctx.ai_provider, language)
 
             res = await execute_with_fallback(
                 "K4_multimodal"
@@ -182,20 +181,48 @@ def register_loan_routes(router: APIRouter, ctx: AIRouteContext) -> None:
     @router.post("/loan/whatif", response_model=LoanWhatIfResponse)
     async def loan_whatif(
         req: LoanWhatIfRequest,
-        db: Session = Depends(get_db),
         x_saathi_approach: str | None = Header(default=None),
     ) -> LoanWhatIfResponse:
-        red = redact_sensitive_text(req.utterance)
+        red = redact_sensitive_text(Transcript(req.utterance).text)
         lang = (
             detect_language(red.text)
             if req.language in ("auto", "")
             else normalize_lang_code(req.language)
         )
-        persona = get_persona(db)
-        avg_daily = req.avg_daily_earnings_paise or persona.avg_daily_earnings_paise
-        weekly = req.weekly_earnings_paise or persona.weekly_earnings_paise
-        emi = req.upcoming_emi_paise or persona.upcoming_emi_paise
-        cash_before = req.cash_before_emi_paise or persona.cash_before_emi_paise
+        from datetime import datetime
+        from app.insurance import IST
+        from app.ai.loan.cashflow import MissingPlan, plan_for
+        from app.ai.loan.whatif import relation
+
+        def clarify(reason):
+            prompts={
+                "current_balance_paise":("Confirm the liquid balance available now.","अभी उपलब्ध रकम की पुष्टि करें।","आत्ताची शिल्लक निश्चित करा.","Abhi ka balance confirm karein."),
+                "planned_workdays":("How many workdays were planned before the EMI?","किस्त से पहले कितने दिन काम तय था?","हप्त्याआधी किती दिवस काम ठरले होते?","EMI se pehle kitne working days the?"),
+                "workday_expenses_paise":("Spending per workday?","काम के दिन का खर्च?","कामाच्या दिवसाचा खर्च?","Workday ka kharch?"),
+                "nonworkday_expenses_paise":("Spending per non-working day?","छुट्टी वाले दिन का खर्च?","सुट्टीच्या दिवसाचा खर्च?","Chhutti ka kharch?"),
+                "other_income_paise":("Other income before EMI? Enter zero if none.","अन्य आय? नहीं तो 0।","इतर उत्पन्न? नसल्यास 0.","Aur income? Nahi toh 0."),
+                "other_obligations_paise":("Confirm other bills excluding this EMI and daily costs.","इस किस्त और दैनिक खर्च के अलावा बिल बताएँ।","हा हप्ता व रोजचा खर्च वगळून देणी सांगा.","Is EMI aur daily kharch ke alawa bills confirm karein."),
+                "income_per_workday_paise":("How much pay per workday will arrive before the EMI?","प्रति दिन कितनी आय किस्त से पहले मिलेगी?","हप्त्याआधी प्रति दिवस किती कमाई मिळेल?","EMI se pehle har working day ki kitni kamai milegi?"),
+                "scenario":("Describe only the additional change. Leave out the balance, EMI and bills already entered.","सिर्फ नया बदलाव बताएं। रकम, किस्त और बिल दोबारा न जोड़ें।","फक्त नवीन बदल सांगा. शिल्लक, हप्ता व देणी पुन्हा जोडू नका.","Sirf naya change batayein. Balance, EMI aur bills repeat na karein."),
+                "due_date":("When is the EMI due?","किस्त कब है?","हप्ता कधी आहे?","EMI kab hai?"),
+                "affected_workdays":("Enter the change for this period in rupees.",
+                    "इस अवधि का बदलाव रुपये में दें।","या कालावधीचा बदल रुपयांत द्या.","Is period ka change rupees mein batayein.")}
+            prompt=prompts.get(reason,("Confirm balance, EMI, planned workdays, pay, daily spending and other bills.",
+                "राशि, किस्त, काम के दिन, आय, दैनिक खर्च और दूसरे बिल जाँचें।",
+                "शिल्लक, हप्ता, कामाचे दिवस, कमाई, रोजचा खर्च आणि इतर बिले तपासा.",
+                "Balance, EMI, workdays, kamai, daily kharch aur bills confirm karein."))
+            msg=prompt[{"hi":1,"mr":2,"hinglish":3}.get(lang,0)]
+            return LoanWhatIfResponse(explanation=msg,needs_clarification=True,
+                clarification_question=msg,clarification_field=reason,numbers_verified=False,
+                meta=ctx.meta(approach="cashflow",language=lang,latency_ms=0,deterministic_only=True))
+
+        try:
+            plan=plan_for(req,datetime.now(IST),req.due_date)
+        except MissingPlan as exc:
+            return clarify(str(exc))
+        emi=req.upcoming_emi_paise
+        if emi is None or emi<0:
+            return clarify("upcoming_emi_paise")
 
         primary, fallback = resolve_approach(
             "whatif",
@@ -217,21 +244,18 @@ def register_loan_routes(router: APIRouter, ctx: AIRouteContext) -> None:
         res = await execute_with_fallback(primary, fallback, {"W1": _w1, "W2": _w2, "W3": _w3})
         scenarios = res.output
 
-        needs_clar = any(s.needs_clarification for s in scenarios)
-        clar_q = next(
-            (s.clarification_question for s in scenarios if s.clarification_question), None
-        )
-        sim_results, combined_res = simulate_combined_whatif_deterministic(
-            scenarios,
-            avg_daily_earnings_paise=avg_daily,
-            weekly_earnings_paise=weekly,
-            upcoming_emi_paise=emi,
-            cash_before_emi_paise=cash_before,
-        )
+        mode=relation(red.text)
+        if not scenarios or mode=="ambiguous" or (mode=="alternatives" and len(scenarios)<2) or any(
+                s.needs_clarification for s in scenarios):
+            return clarify("scenario")
+        try:
+            sim_results,combined_res=simulate_combined_whatif_deterministic(
+                scenarios,upcoming_emi_paise=emi,plan=plan,alternatives=mode=="alternatives")
+        except MissingPlan as exc:
+            return clarify(str(exc))
         explanation = (
-            clar_q
-            if (needs_clar and not sim_results and clar_q)
-            else format_whatif_explanation(sim_results, lang, combined_res)
+            "\n".join(format_whatif_explanation([r], lang, None) for r in sim_results)
+            if mode=="alternatives" else format_whatif_explanation(sim_results, lang, combined_res)
         )
         return LoanWhatIfResponse(
             scenarios=scenarios,
@@ -239,8 +263,8 @@ def register_loan_routes(router: APIRouter, ctx: AIRouteContext) -> None:
             combined_result=combined_res,
             explanation=explanation,
             numbers_verified=True,
-            needs_clarification=needs_clar,
-            clarification_question=clar_q,
+            needs_clarification=False,
+            clarification_question=None,
             is_simulated=True,
             meta=ctx.meta(
                 approach=res.approach_used,
@@ -274,7 +298,7 @@ def register_loan_routes(router: APIRouter, ctx: AIRouteContext) -> None:
         req: TeachBackGradeRequest,
         x_saathi_approach: str | None = Header(default=None),
     ) -> TeachBackGradeResponse:
-        red = redact_sensitive_text(req.user_answer)
+        red = redact_sensitive_text(Transcript(req.user_answer).text)
         lang = normalize_lang_code(req.language)
         primary, fallback = resolve_approach(
             "teachback",
