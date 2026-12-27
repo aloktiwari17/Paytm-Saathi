@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import io
+import asyncio
+from threading import Lock
 import re
 from typing import Any
 
@@ -15,10 +17,9 @@ from app.ai.schemas.common import ExtractedField
 from app.ai.schemas.loan import KFSFields, KFSValidationIssue
 from app.services.ai.base import AIProvider, MediaInput
 
-try:
-    import pytesseract
-except ImportError:  # pragma: no cover
-    pytesseract = None  # type: ignore[assignment]
+from app.ai.ocr import recognize, check_size, UnreadableImage
+
+_pdf_lock = Lock()
 
 try:
     import pypdfium2 as pdfium
@@ -251,7 +252,7 @@ _KFS_PATTERNS: list[tuple[str, str, list[str]]] = [
         "apr_pct",
         "pct",
         [
-            r"(?i)(?:annual\s+percentage\s+rate(?:\s*\(apr\))?|apr(?:\s*\([^)]*\))?|effective\s+annualised\s+rate|वार्षिक\s+प्रतिशत\s+दर|एपीआर)(?:\s*[:\-–|]\s*|\s+)(.+)",
+            r"(?i)(?:\(\s*apr\s*\)|annual\s+percentage\s+rate(?:\s*\(apr\))?|apr(?:\s*\([^)]*\))?|effective\s+annualised\s+rate|वार्षिक\s+प्रतिशत\s+दर|एपीआर)(?:\s*[:\-–|]\s*|\s+)(.+)",
         ],
     ),
     (
@@ -403,6 +404,8 @@ def extract_kfs_k1_rules(
 
     for field_name, kind, patterns in _KFS_PATTERNS:
         for idx, ln in enumerate(lines):
+            if field_name == "annual_interest_rate_pct" and re.search(r"\(\s*APR\s*\)", ln, re.I):
+                continue
             matched_val: Any = None
             evidence: str | None = None
             for pat in patterns:
@@ -632,26 +635,28 @@ async def extract_kfs_k3_validated(
 
 def _preprocess_image_for_ocr(img: Image.Image) -> Image.Image:
     """Normalize EXIF orientation, upscale low-res phone photos, and boost contrast for OCR."""
+    check_size(*img.size)
     img = ImageOps.exif_transpose(img).convert("RGB")
     if img.width < 1200:
-        scale = 1200 / max(1, img.width)
-        img = img.resize(
-            (int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS
-        )
+        scale = min(1200 / img.width, 3200 / img.height)
+        img = img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
     return ImageOps.autocontrast(ImageOps.grayscale(img))
 
 
-def _ocr_pil_image(img: Image.Image) -> str:
-    if pytesseract is None:
-        return ""
-    prepped = _preprocess_image_for_ocr(img)
-    try:
-        return pytesseract.image_to_string(prepped, lang="eng+hin+mar").strip()
-    except Exception:
-        return pytesseract.image_to_string(prepped, lang="eng").strip()
+def _ocr_pil_image(img: Image.Image, language="auto") -> str:
+    return recognize(_preprocess_image_for_ocr(img), language)[0]
 
 
-def render_pdf_pages_to_png(
+def render_pdf_pages_to_png(file_bytes: bytes, *, max_pages: int = 4, scale: float = 2.0):
+    # PDFium does not support concurrent calls across worker threads.
+    with _pdf_lock:
+        try:
+            return _render_pages(file_bytes, max_pages=max_pages, scale=scale)
+        except Exception as exc:
+            raise UnreadableImage("PDF cannot be rendered") from exc
+
+
+def _render_pages(
     file_bytes: bytes,
     *,
     max_pages: int = 4,
@@ -666,6 +671,7 @@ def render_pdf_pages_to_png(
         n_pages = min(len(doc), max_pages)
         for i in range(n_pages):
             page = doc[i]
+            check_size(*(int(v * scale) for v in page.get_size()))
             bitmap = page.render(scale=scale)
             pil_img = bitmap.to_pil()
             buf = io.BytesIO()
@@ -677,43 +683,50 @@ def render_pdf_pages_to_png(
     return pngs
 
 
-def extract_text_from_pdf_or_image(file_bytes: bytes, mime_type: str) -> str:
-    """Extract text from native PDF (pypdf), scanned PDF (pypdfium2 + Tesseract), or image (Tesseract)."""
+def extract_text_from_pdf_or_image(file_bytes: bytes, mime_type: str, language="auto") -> str:
+    """Extract text from native PDF (pypdf), scanned PDF (pypdfium2 + local OCR), or image (local OCR)."""
     is_pdf = "pdf" in mime_type.lower() or file_bytes[:4] == b"%PDF"
     if is_pdf:
         try:
             reader = PdfReader(io.BytesIO(file_bytes))
             pages_text = [p.extract_text() or "" for p in reader.pages]
             joined = "\n".join(pages_text).strip()
-            if len(joined) >= 80:
+            if joined and all(t.strip() for t in pages_text):
                 return joined
         except Exception:
             joined = ""
-        # Scanned/image-only PDF fallback: render pages via pypdfium2 and run Tesseract OCR
+        # Use the text layer on digital pages and OCR only where it is missing.
         page_pngs = render_pdf_pages_to_png(file_bytes, max_pages=4, scale=2.0)
         if page_pngs:
-            ocr_pages = [_ocr_pil_image(Image.open(io.BytesIO(png))) for png in page_pngs]
+            ocr_pages = []
+            for i, png in enumerate(page_pngs):
+                if joined and pages_text[i].strip():
+                    ocr_pages.append(pages_text[i])
+                else:
+                    with Image.open(io.BytesIO(png)) as page:
+                        ocr_pages.append(_ocr_pil_image(page, language))
             ocr_joined = "\n".join(p for p in ocr_pages if p).strip()
             if ocr_joined:
                 return ocr_joined
+        if not joined:
+            raise UnreadableImage("No readable PDF pages")
         return joined
 
-    if pytesseract is not None:
-        try:
-            img = Image.open(io.BytesIO(file_bytes))
-            return _ocr_pil_image(img)
-        except Exception:
-            return ""
-    return ""
+    try:
+        with Image.open(io.BytesIO(file_bytes)) as img:
+            return _ocr_pil_image(img, language)
+    except (OSError, Image.DecompressionBombError) as exc:
+        raise UnreadableImage("Invalid document") from exc
 
 
 async def extract_kfs_k4_ocr(
     file_bytes: bytes,
     mime_type: str,
     provider: AIProvider | None = None,
+    language: str = "auto",
 ) -> tuple[KFSFields, list[str], list[KFSValidationIssue], str]:
     """K4 (OCR path): Native PDF / Scanned PDF / Photo OCR -> K3 (or K1 if offline/mock)."""
-    extracted_text = extract_text_from_pdf_or_image(file_bytes, mime_type)
+    extracted_text = await asyncio.to_thread(extract_text_from_pdf_or_image, file_bytes, mime_type, language)
     if provider is None or provider.metadata().is_mock:
         fields, missing, issues = extract_kfs_k1_rules(extracted_text, source="ocr")
         return fields, missing, issues, extracted_text
@@ -725,17 +738,18 @@ async def extract_kfs_k4_multimodal(
     file_bytes: bytes,
     mime_type: str,
     provider: AIProvider,
+    language: str = "auto",
 ) -> tuple[KFSFields, list[str], list[KFSValidationIssue]]:
     """K4 (Multimodal path): Direct multimodal LLM extraction on images OR rendered PDF pages + arithmetic validator."""
     is_pdf = "pdf" in mime_type.lower() or file_bytes[:4] == b"%PDF"
     media_inputs: list[MediaInput] = []
     if is_pdf:
-        for png in render_pdf_pages_to_png(file_bytes, max_pages=4, scale=2.0):
+        for png in await asyncio.to_thread(render_pdf_pages_to_png, file_bytes):
             media_inputs.append(MediaInput(data=png, mime_type="image/png"))
     else:
         media_inputs.append(MediaInput(data=file_bytes, mime_type=mime_type or "image/png"))
 
-    ocr_text = extract_text_from_pdf_or_image(file_bytes, mime_type)
+    ocr_text = await asyncio.to_thread(extract_text_from_pdf_or_image, file_bytes, mime_type, language)
     if not media_inputs:
         fields, missing, issues = await extract_kfs_k3_validated(ocr_text, provider)
         return fields, missing, issues

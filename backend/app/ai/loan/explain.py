@@ -77,7 +77,9 @@ def explain_loan_e1_template(
     total_int = _fmt_inr(verified_facts.get("total_interest_paise"))
     proc_fee = _fmt_inr(verified_facts.get("processing_fee_paise"))
     tenure = verified_facts.get("tenure_months") or verified_facts.get("num_instalments") or "—"
-    apr = verified_facts.get("apr_pct") or verified_facts.get("annual_interest_rate_pct") or "—"
+    apr = verified_facts.get("apr_pct")
+    if apr is None:
+        apr = "—"
     first_due = verified_facts.get("first_due_date") or "not mentioned"
     cooling = verified_facts.get("cooling_off_period") or "not mentioned"
 

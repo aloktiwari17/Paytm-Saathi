@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import re
 from datetime import datetime
+from app.ai.lang.tokens import Transcript
 from typing import Literal
 
 from pydantic import BaseModel
@@ -155,11 +157,20 @@ def grade_teachback_t1_deterministic(
     """T1: Deterministic teach-back grader using the number & datetime normalization toolkit."""
     lang = normalize_lang_code(language)
     ref_now = now_ist or datetime(2026, 12, 18, 12, 0, tzinfo=IST)
-    stripped = user_answer.strip()
+    stripped = Transcript(user_answer).text.strip()
+    # Do not let date digits count as a second amount. Multiple dates or
+    # negated, alternative answers must be clarified before scoring.
+    dates = re.compile(r"(?<!\d)(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|\d{1,2}\s+(?:jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*|जनवरी|जानेवारी|फरवरी|फेब्रुवारी|मार्च|अप्रैल|एप्रिल|मई|मे|जून|जुलाई|जुलै|अगस्त|ऑगस्ट|सितंबर|सप्टेंबर|अक्टूबर|ऑक्टोबर|नवंबर|नोव्हेंबर|दिसंबर|डिसेंबर)(?:\s+\d{4})?)(?!\d)",re.I)
+    ambiguous = len(dates.findall(stripped))>1 or bool(re.search(
+        r"(?i)(?:^|\s)(?:or|not|maybe|ya|nahi|या|किंवा|नहीं|नाही|शायद|कदाचित)(?=\s|$)", stripped))
+    money_text = dates.sub(" ",stripped)
+    date_span=normalize_datetime(stripped,now_ist=ref_now).source_span
+    if date_span and date_span in money_text and normalize_datetime(date_span,now_ist=ref_now).date_iso:
+        money_text=money_text.replace(date_span," ",1)
 
-    extracted_amounts = [a.amount_paise for a in extract_all_amounts_paise(stripped)]
+    extracted_amounts = [a.amount_paise for a in extract_all_amounts_paise(money_text)]
     if not extracted_amounts:
-        single = parse_amount_to_paise(stripped)
+        single = parse_amount_to_paise(money_text)
         if single:
             extracted_amounts = [single.amount_paise]
 
@@ -167,22 +178,22 @@ def grade_teachback_t1_deterministic(
     results: list[TeachBackGradeItem] = []
 
     for item in expected_items:
-        if not stripped:
+        if not stripped or ambiguous:
             status: Literal["correct", "incorrect", "unclear"] = "unclear"
         elif item.field.endswith("_paise") and isinstance(item.expected_value, int):
             expected_paise = item.expected_value
-            tol = max(
-                100, int(expected_paise * 0.005)
-            )  # tight 0.5% tolerance so digit transposition fails
-            if not extracted_amounts:
+            numeric = re.findall(r"(?<!\d)\d[\d,]*(?:\.\d+)?", money_text)
+            if len(set(extracted_amounts)) != 1 or len(set(numeric)) > 1:
                 status = "unclear"
-            elif any(abs(a - expected_paise) <= tol for a in extracted_amounts):
+            elif extracted_amounts[0] == expected_paise:
                 status = "correct"
             else:
                 status = "incorrect"
         elif "date" in item.field and isinstance(item.expected_value, str):
             exp_dt = normalize_datetime(item.expected_value, now_ist=ref_now)
-            if norm_dt.date_iso is None:
+            if norm_dt.needs_confirmation and not item.expected_value in stripped:
+                status = "unclear"
+            elif norm_dt.date_iso is None:
                 # Also check direct substring match on date
                 if item.expected_value.lower() in stripped.lower():
                     status = "correct"
