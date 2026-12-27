@@ -73,7 +73,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get upcomingEmiLabel => 'पुढील EMI';
 
   @override
-  String get cashBeforeEmiLabel => 'EMI पूर्वीची शिल्लक';
+  String get sampleDailyEarningsLabel => 'डेमो दैनिक सरासरी';
 
   @override
   String get modulesHeading => 'आज साथी तुम्हाला कशी मदत करू शकतो?';

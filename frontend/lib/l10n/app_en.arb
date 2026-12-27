@@ -20,7 +20,7 @@
   "demoSnapshotTitle": "Ramesh's Weekly Snapshot (Simulated)",
   "earningsLabel": "Weekly Earnings",
   "upcomingEmiLabel": "Upcoming EMI",
-  "cashBeforeEmiLabel": "Cash Before EMI",
+  "sampleDailyEarningsLabel": "Demo daily average",
   "modulesHeading": "How can Saathi help today?",
   "loanModuleTitle": "Understand Loan",
   "loanModuleDesc": "Check real costs, EMI shortfall & key terms",
