@@ -1,87 +1,51 @@
-# Saathi — Multilingual AI Financial Companion for Indian Gig Workers
+# Paytm Saathi
 
-**Team:** Bit Logger  
-**Current Phase:** Phase 1 — Runnable Foundation
+Saathi is a multilingual Flutter demo for gig workers. A rider can review earnings and an EMI plan, compare loan scenarios, save a simulated insurance claim, check a suspicious message and follow a support ticket. The interface supports English, Hindi, Marathi and Hinglish.
 
-Saathi is a standalone, mobile-first financial assistance simulation designed for Indian gig workers (delivery partners, ride-hailing drivers, and irregular-income earners). It supports **English**, **Hindi**, **Marathi**, and **Hinglish** across three pillars:
+Use fictional details and documents. This demo does not initiate payments, approve credit, settle claims or file complaints. Never enter real credentials, OTPs or payment PINs.
 
-1. **Loan Comprehension** (Developer 1)
-2. **Accident Insurance Claims** (Developer 2)
-3. **Saathi Suraksha — Fraud Detection, Offline Emergency & Complaint Management** (Developer 3 — Alok)
+## Run the backend
 
-> **Safety & Simulation Notice:** Saathi is a standalone educational and workflow simulation. It never moves real money, never collects OTPs/UPI PINs/passwords, never approves loans or decides insurance claims, and never submits real police or regulatory complaints.
+Use Python 3.13 and a virtual environment. From the repository root, run the following in PowerShell.
 
----
-
-## Quick Start
-
-### 1. Backend (FastAPI + SQLite on Python 3.14)
-
-```bash
-cd /Volumes/MacProjects/Hackathons/Saathi/backend
-.venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python setup_env.py
+python fetch_ocr.py
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Verify health:
-```bash
-curl http://127.0.0.1:8000/api/v1/health
-```
+On macOS or Linux, activate the environment with `source .venv/bin/activate`. The setup script generates a local JWT secret in `backend/.env`. It can also move an existing Sarvam key from the root `.env` into the private backend file. Keep keys out of Git. The OCR setup downloads and checks the model files used for local image extraction. You can skip it for text-only development.
 
-Run backend tests:
-```bash
-cd /Volumes/MacProjects/Hackathons/Saathi/backend
-.venv/bin/pytest -v
-```
+[Health](http://127.0.0.1:8000/api/v1/health) and [interactive API docs](http://127.0.0.1:8000/docs) are available once startup finishes. AI and speech default to mock mode. The server applies numbered migrations on startup. Keep `DATABASE_URL` for rider sessions and `TEAM_DATABASE_URL` for the sample persona on separate SQLite files. Their defaults are `backend/saathi.db` and `backend/saathi_dev.db` when launched as shown.
 
-### 2. Frontend (Flutter 3.50.3)
+## Run Flutter
 
-```bash
-cd /Volumes/MacProjects/Hackathons/Saathi/frontend
+In a second terminal at the repository root, use a Flutter SDK compatible with [pubspec.yaml](frontend/pubspec.yaml).
+
+```sh
+cd frontend
 flutter pub get
-flutter run -d chrome
+flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1
 ```
 
-For Android Emulator (uses `10.0.2.2:8000` by default on Android):
-```bash
-flutter run -d android
-```
+The [client configuration](frontend/lib/core/config/env_config.dart) uses the same URL for web by default and 10.0.2.2 for the Android emulator. Start in [frontend/lib/main.dart](frontend/lib/main.dart). The [React preview](saathi-react/README.md) is an independent design study with local sample data.
 
-For a physical Android device on the same Wi-Fi:
-```bash
-flutter run -d android --dart-define=API_BASE_URL=http://<YOUR_MAC_LAN_IP>:8000/api/v1
-```
+## Verify the checkout
 
----
+- From `backend`, run `python -m pytest -q`. Tests use temporary databases. Live-provider tests require explicit opt-in and credentials. Use `python export_frontend_routes.py` after route changes.
+- From `frontend`, run `flutter test` and `flutter build web --no-web-resources-cdn`.
+- For a manual smoke check, open Home, review and save a sample EMI plan, reload it, then open My cases. Keep today's confirmed balance separate from estimates. A missed shift removes estimated pay from the projection without debiting confirmed funds.
 
-## Documentation
+## Implementation guides
 
-- [Architecture Overview](docs/architecture.md)
-- [Design System](docs/design-system.md)
-- [API & Database Contracts](docs/api-contracts.md)
-- [Team Integration Guide](docs/team-integration.md)
-- [Development Plan](docs/development-plan.md)
-
-
-## AI/ML Layer Quickstart
-- **Run backend (offline mock mode):**
-  ```bash
-  cd backend
-  AI_PROVIDER_MODE=mock SPEECH_PROVIDER_MODE=mock uvicorn app.main:app --reload --port 8000
-  ```
-- **Run all tests (357 tests, 100% offline):**
-  ```bash
-  cd backend
-  AI_PROVIDER_MODE=mock SPEECH_PROVIDER_MODE=mock python3 -m pytest -v
-  ```
-- **Run benchmarks & automatic approach selection:**
-  ```bash
-  cd backend
-  python3 -m ai_eval.datasets.generate
-  python3 -m ai_eval.run --split test --providers offline --seed 42   # or --providers auto with API keys
-  python3 -m ai_eval.select
-  python3 -m ai_eval.report
-  ```
-- See `docs/ai-integration.md` and `docs/ai-benchmark-report.md` for full architecture, safety guarantees, and benchmark tables.
+- [Flutter design](docs/design.md), [component studies](docs/component-reference.md) and [earlier control inventory](docs/ui-audit/controls.md)
+- [Screen workflows](docs/Frontend_API.md), [HTTP route index](docs/Frontend_Routes.md) and [database map](docs/Flutter_Backend_Database_Map.md)
+- [Backend setup and extraction](backend/README.md), [document and push configuration](docs/Documents_and_Push.md) and [AI integration](docs/ai-integration.md)
+- [Training and evaluation](training/README.md) and [GRPO plan](GRPO_Implementation_Plan.md). Training is optional and runs separately from the application.
 
 ## AI/ML Benchmarks & Verification
 ```bash
