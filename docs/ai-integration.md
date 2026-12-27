@@ -6,7 +6,8 @@ All AI/ML backend code lives in `backend/app/ai/` and `backend/app/services/ai/`
 Frontend integration lives exclusively in `frontend/lib/features/ai_services/` (no edits to `lib/core/`, `lib/shared/`, `lib/l10n/`, or `router.dart`) plus offline emergency JSON assets in `frontend/assets/data/`.
 
 ## 2. Provider Configuration & Live Degradation Policy
-Configured via environment variables (documented in `.env.example`):
+Team providers read process variables or `backend/.env.team` as described by `backend/team.env.example`.
+The advanced insurance routes use `backend/.env`. See the [unified setup](../README.md).
 - `AI_PROVIDER_MODE=mock|gemini|openai` (default: `mock`)
 - `SPEECH_PROVIDER_MODE=mock|sarvam` (default: `mock`)
 - `GEMINI_MODEL=gemini-3.1-flash-lite` (verified live on Gemini REST v1beta; `gemini-2.5-flash` and `gemini-2.0-flash` returned 404 deprecated for new projects)
