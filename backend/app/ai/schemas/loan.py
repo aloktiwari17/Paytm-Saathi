@@ -88,29 +88,61 @@ class WhatIfParams(BaseModel):
     clarification_question: str | None = None
 
 
+class BalanceInputs(BaseModel):
+    """A rider-confirmed observation plus separate, hypothetical future assumptions."""
+    model_config = ConfigDict(extra="forbid")
+    current_balance_paise: int | None = Field(None, strict=True, ge=0, le=10**10,
+        description="Liquid funds observed now, before any simulated flows")
+    balance_confirmed: bool = Field(False, strict=True)
+    planned_workdays: int | None = Field(None,strict=True,ge=0,le=366)
+    income_per_workday_paise: int | None = Field(None,strict=True,ge=0,le=10**10,
+        description="Estimated pay per worked day received before the target debit")
+    workday_expenses_paise: int | None = Field(None,strict=True,ge=0,le=10**10)
+    nonworkday_expenses_paise: int | None = Field(None,strict=True,ge=0,le=10**10)
+    other_income_paise: int | None = Field(None,strict=True,ge=0,le=10**10)
+    other_obligations_paise: int | None = Field(None,strict=True,ge=0,le=10**10,
+        description="Only incremental bills payable before this EMI, excluding living expenses and this EMI")
+    excludes_target_emi: bool = Field(False,strict=True)
+    estimate_source: Literal["rider_estimate","history_assisted","synthetic_example"]="rider_estimate"
+
+
 class WhatIfScenarioResult(BaseModel):
-    available_cash_before_paise: int
-    delta_applied_paise: int
-    projected_cash_paise: int
+    current_balance_paise: int
+    balance_as_of: str
+    due_date: str
+    calendar_days: int
+    planned_workdays: int
+    scenario_workdays: int
+    scenario_nonworkdays: int
+    estimated_work_income_paise: int
+    estimated_income_paise: int
+    estimated_expenditure_paise: int
+    workday_spending_paise: int
+    nonworkday_spending_paise: int
+    other_income_paise: int
+    other_obligations_paise: int
+    foregone_income_paise: int | None
+    baseline_projected_balance_paise: int | None
+    scenario_difference_paise: int | None
+    projected_balance_paise: int
+    projected_after_emi_paise: int
     upcoming_emi_paise: int
     shortfall_paise: int
     surplus_paise: int
     can_pay_emi: bool
-    days_of_earnings_equivalent: float
+    estimate_source: str
+    is_estimate: Literal[True]=True
 
 
-class LoanWhatIfRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class LoanWhatIfRequest(BalanceInputs):
+    due_date: str | None = None
     utterance: str = Field(..., min_length=1, max_length=1500)
     language: str = "auto"
-    avg_daily_earnings_paise: int | None = None
-    weekly_earnings_paise: int | None = None
-    upcoming_emi_paise: int | None = None
-    cash_before_emi_paise: int | None = None
+    upcoming_emi_paise: int | None = Field(None,strict=True,gt=0,le=10**10)
 
 
 class LoanWhatIfResponse(BaseModel):
+    clarification_field: str | None = None
     scenarios: list[WhatIfParams] = Field(default_factory=list)
     results: list[WhatIfScenarioResult] = Field(default_factory=list)
     combined_result: WhatIfScenarioResult | None = None
@@ -160,6 +192,8 @@ class TeachBackGradeRequest(BaseModel):
 
 
 class TeachBackGradeResponse(BaseModel):
+    authoritative: bool = False
+    training_eligible: bool = False
     results: list[TeachBackGradeItem]
     overall_passed: bool
     summary_feedback: str
