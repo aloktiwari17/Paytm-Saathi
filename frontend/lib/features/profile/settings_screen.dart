@@ -1,3 +1,8 @@
+import 'package:saathi/core/theme/safar_art.dart';
+
+import '../../shared/push.dart';
+import '../../shared/journey.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -21,10 +26,13 @@ class SettingsScreen extends ConsumerWidget {
     final isWebMem = ref.watch(localDatabaseProvider).isInMemoryWebStore;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(
+        title: SafarTitle(7, tr(context, 'Settings', 'सेटिंग्स', 'सेटिंग्ज')),
+      ),
       body: ListView(
         padding: AppSpacing.screenPadding,
         children: [
+          const PushSwitch(),
           SaathiCard(
             backgroundColor: AppColors.warningBg,
             borderColor: AppColors.warning.withValues(alpha: 0.35),
@@ -34,7 +42,7 @@ class SettingsScreen extends ConsumerWidget {
                 Text(
                   l10n.safetyNoticeTitle,
                   style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(color: AppColors.warning),
+                      ?.copyWith(color: Theme.of(context).colorScheme.tertiary),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
@@ -46,7 +54,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(
-            'Developer Diagnostics',
+            tr(context, 'System details', 'सिस्टम विवरण', 'प्रणालीची माहिती'),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -56,43 +64,54 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       LucideIcons.server,
                       size: 18,
-                      color: AppColors.primaryNavy,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        'Backend Connectivity',
+                        tr(context, 'Connection', 'कनेक्शन', 'जोडणी'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
-                    StatusBadge(
-                      label: (dashboard?.backendConnected ?? false)
-                          ? l10n.backendOnline
-                          : l10n.backendOffline,
-                      tone: (dashboard?.backendConnected ?? false)
-                          ? StatusTone.success
-                          : StatusTone.warning,
-                    ),
                   ],
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                StatusBadge(
+                  label: (dashboard?.backendConnected ?? false)
+                      ? l10n.backendOnline
+                      : l10n.backendOffline,
+                  tone: (dashboard?.backendConnected ?? false)
+                      ? StatusTone.success
+                      : StatusTone.warning,
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  'API Base URL: ${EnvConfig.apiBaseUrl}',
+                  'API ${EnvConfig.apiBaseUrl}',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'AI Provider Mode: ${dashboard?.aiProviderMode ?? 'unknown'}',
+                  'AI ${dashboard?.aiProviderMode ?? 'unknown'}',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   isWebMem
-                      ? 'Storage: Chrome In-Memory Development Store'
-                      : 'Storage: Native SQLite (sqflite) + SharedPreferences',
+                      ? tr(
+                          context,
+                          'Browser cache',
+                          'ब्राउज़र कैश',
+                          'ब्राउझर कॅश',
+                        )
+                      : tr(
+                          context,
+                          'Device storage',
+                          'डिवाइस पर संग्रह',
+                          'डिव्हाइसवर संग्रह',
+                        ),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],

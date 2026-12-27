@@ -1,3 +1,7 @@
+import 'package:saathi/core/theme/safar_art.dart';
+import '../../shared/journey.dart';
+import 'rider_context.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,10 +27,10 @@ class ProfileShellScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.navProfile),
+        title: SafarTitle(7, l10n.navProfile),
         actions: [
           IconButton(
-            tooltip: 'Settings',
+            tooltip: tr(context, 'Settings', 'सेटिंग्स', 'सेटिंग्ज'),
             onPressed: () => context.push('/settings'),
             icon: const Icon(LucideIcons.settings, size: 20),
           ),
@@ -35,6 +39,12 @@ class ProfileShellScreen extends ConsumerWidget {
       body: ListView(
         padding: AppSpacing.screenPadding,
         children: [
+          ListTile(
+            leading:const Icon(Icons.person_outline),
+            title:Text(tr(context,'My demo profile and income','मेरी डेमो प्रोफ़ाइल और आय','माझे डेमो प्रोफाइल व उत्पन्न')),
+            trailing:const Icon(Icons.chevron_right),
+            onTap:()=>Navigator.of(context).push(MaterialPageRoute(builder:(_)=>RiderContext(selectedLang.code))),
+          ),
           SaathiCard(
             child: Row(
               children: [
@@ -55,17 +65,22 @@ class ProfileShellScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Ramesh Kumar',
+                        tr(context,'Example • Ramesh Kumar','उदाहरण • रमेश कुमार','उदाहरण • रमेश कुमार'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       Text(
-                        'Age 32 • Delivery partner • Mumbai',
+                        tr(
+                          context,
+                          'Age 32 • Delivery partner • Mumbai',
+                          '32 वर्ष • डिलीवरी पार्टनर • मुंबई',
+                          'वय ३२ • डिलिव्हरी पार्टनर • मुंबई',
+                        ),
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
                   ),
                 ),
-                const StatusBadge(label: 'Demo', tone: StatusTone.info),
+                StatusBadge(label: l10n.simulationLabel, tone: StatusTone.info),
               ],
             ),
           ),
@@ -84,8 +99,8 @@ class ProfileShellScreen extends ConsumerWidget {
                   leading: Icon(
                     active ? LucideIcons.circleCheck : LucideIcons.circle,
                     color: active
-                        ? AppColors.primaryBlue
-                        : AppColors.textSecondary,
+                        ? Theme.of(context).colorScheme.primary
+                        : Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   title: Text(lang.nativeLabel),
                   onTap: () =>
@@ -100,14 +115,29 @@ class ProfileShellScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Local Storage Mode',
+                  tr(
+                    context,
+                    'Local storage',
+                    'स्थानीय संग्रह',
+                    'स्थानिक संचय',
+                  ),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   isWebMem
-                      ? 'Chrome Web: In-Memory Development Store (resets on page reload).'
-                      : 'Native SQLite (sqflite) + SharedPreferences persistent cache.',
+                      ? tr(
+                          context,
+                          'Temporary browser cache',
+                          'अस्थायी ब्राउज़र कैश',
+                          'तात्पुरता ब्राउझर कॅश',
+                        )
+                      : tr(
+                          context,
+                          'Device storage',
+                          'डिवाइस पर संग्रह',
+                          'डिव्हाइसवर संग्रह',
+                        ),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -122,9 +152,14 @@ class ProfileShellScreen extends ConsumerWidget {
               await ref.read(homeDashboardProvider.notifier).resetDemo();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
+                  SnackBar(
                     content: Text(
-                      'Demo data restored to Ramesh Kumar baseline.',
+                      tr(
+                        context,
+                        'Demo profile restored',
+                        'डेमो प्रोफ़ाइल बहाल हुई',
+                        'डेमो प्रोफाइल पूर्ववत केले',
+                      ),
                     ),
                   ),
                 );
