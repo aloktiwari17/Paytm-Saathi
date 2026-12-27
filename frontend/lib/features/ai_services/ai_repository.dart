@@ -101,10 +101,18 @@ class AiRepository {
   Future<LoanWhatIfResult> simulateLoanWhatIf({
     required String utterance,
     String language = 'hinglish',
-    int? avgDailyEarningsPaise,
-    int? weeklyEarningsPaise,
     int? upcomingEmiPaise,
-    int? cashBeforeEmiPaise,
+    int? currentBalancePaise,
+    bool balanceConfirmed=false,
+    bool excludesTargetEmi=false,
+    String estimateSource='rider_estimate',
+    String? dueDate,
+    int? plannedWorkdays,
+    int? incomePerWorkdayPaise,
+    int? workdayExpensesPaise,
+    int? nonworkdayExpensesPaise,
+    int? otherIncomePaise,
+    int? otherObligationsPaise,
     String? approach,
   }) async {
     final json = await _client.postJson(
@@ -112,13 +120,18 @@ class AiRepository {
       body: {
         'utterance': utterance,
         'language': language,
-        if (avgDailyEarningsPaise != null)
-          'avg_daily_earnings_paise': avgDailyEarningsPaise,
-        if (weeklyEarningsPaise != null)
-          'weekly_earnings_paise': weeklyEarningsPaise,
-        if (upcomingEmiPaise != null) 'upcoming_emi_paise': upcomingEmiPaise,
-        if (cashBeforeEmiPaise != null)
-          'cash_before_emi_paise': cashBeforeEmiPaise,
+        'balance_confirmed':balanceConfirmed,
+        'excludes_target_emi':excludesTargetEmi,
+        'estimate_source':estimateSource,
+        if (upcomingEmiPaise != null) 'upcoming_emi_paise':upcomingEmiPaise,
+        if (dueDate != null) 'due_date':dueDate,
+        if (currentBalancePaise != null) 'current_balance_paise':currentBalancePaise,
+        if (plannedWorkdays != null) 'planned_workdays':plannedWorkdays,
+        if (incomePerWorkdayPaise != null) 'income_per_workday_paise':incomePerWorkdayPaise,
+        if (workdayExpensesPaise != null) 'workday_expenses_paise':workdayExpensesPaise,
+        if (nonworkdayExpensesPaise != null) 'nonworkday_expenses_paise':nonworkdayExpensesPaise,
+        if (otherIncomePaise != null) 'other_income_paise':otherIncomePaise,
+        if (otherObligationsPaise != null) 'other_obligations_paise':otherObligationsPaise,
       },
       headers: _approachHeaders(approach),
     );
@@ -312,18 +325,19 @@ class AiRepository {
 
   Future<Map<String, dynamic>> simulateTwinImpact({
     required bool userConsented,
-    int fraudLossPaise = 0,
-    int accidentDowntimeDays = 0,
-    int? savingsBufferPaise,
+    required int fraudLossPaise,
+    required bool lossAlreadyInBalance,
+    required int missedPlannedWorkdays,
+    required Map<String,dynamic> confirmedPlan,
     String language = 'hinglish',
   }) {
     return _client.postJson('/ai/twin/impact', body: {
-      'user_consented': userConsented,
-      'fraud_loss_paise': fraudLossPaise,
-      'accident_downtime_days': accidentDowntimeDays,
-      if (savingsBufferPaise != null)
-        'savings_buffer_paise': savingsBufferPaise,
-      'language': language,
+      ...confirmedPlan,
+      'user_consented':userConsented,
+      'fraud_loss_paise':fraudLossPaise,
+      'loss_already_in_balance':lossAlreadyInBalance,
+      'missed_planned_workdays':missedPlannedWorkdays,
+      'language':language,
     });
   }
 

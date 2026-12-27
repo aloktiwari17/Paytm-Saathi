@@ -153,18 +153,26 @@ class ExtractedValue {
 }
 
 class LoanWhatIfResult {
-  final int baselineCashPaise;
-  final int projectedCashPaise;
-  final int emiPaise;
-  final int shortfallPaise;
-  final bool emiAtRisk;
+  final Map<String,dynamic> breakdown;
+  final List<Map<String,dynamic>> scenarios;
+  final bool needsClarification;
+  final String? clarificationField;
+  final int? currentBalancePaise;
+  final int? projectedBalancePaise;
+  final int? emiPaise;
+  final int? shortfallPaise;
+  final bool? emiAtRisk;
   final String explanation;
   final bool numericVerified;
   final AiMeta meta;
 
   const LoanWhatIfResult({
-    required this.baselineCashPaise,
-    required this.projectedCashPaise,
+    this.breakdown=const {},
+    this.scenarios=const [],
+    this.needsClarification=false,
+    this.clarificationField,
+    required this.currentBalancePaise,
+    required this.projectedBalancePaise,
     required this.emiPaise,
     required this.shortfallPaise,
     required this.emiAtRisk,
@@ -174,26 +182,36 @@ class LoanWhatIfResult {
   });
 
   factory LoanWhatIfResult.fromJson(Map<String, dynamic> json) {
-    final comp = _asMap(json['computed']);
+    final results = json['results'];
+    final comp = _asMap(json['combined_result'] ?? json['computed'] ??
+        (results is List && results.length==1 ? results.first : null));
     return LoanWhatIfResult(
-      baselineCashPaise: _asInt(comp['baseline_cash_paise'] ?? json['baseline_cash_paise']),
-      projectedCashPaise: _asInt(comp['projected_cash_paise'] ?? json['projected_cash_paise']),
-      emiPaise: _asInt(comp['emi_paise'] ?? json['emi_paise']),
-      shortfallPaise: _asInt(comp['shortfall_paise'] ?? json['shortfall_paise']),
-      emiAtRisk: (comp['emi_at_risk'] ?? json['emi_at_risk']) == true,
+      breakdown:comp,
+      scenarios:results is List ? results.map((r)=>_asMap(r)).toList():const [],
+      needsClarification:json['needs_clarification']==true,
+      clarificationField:json['clarification_field'] as String?,
+      currentBalancePaise:comp['current_balance_paise'] as int?,
+      projectedBalancePaise:comp['projected_balance_paise'] as int?,
+      emiPaise:comp['upcoming_emi_paise'] as int?,
+      shortfallPaise:comp['shortfall_paise'] as int?,
+      emiAtRisk:comp['can_pay_emi']==null?null:comp['can_pay_emi']==false,
       explanation: json['explanation']?.toString() ?? '',
-      numericVerified: json['numeric_verified'] != false,
+      numericVerified: (json['numbers_verified'] ?? json['numeric_verified']) == true,
       meta: AiMeta.fromJson(_asMap(json['meta'])),
     );
   }
 
   Map<String, dynamic> toJson() => {
+        'needs_clarification':needsClarification,
+        'clarification_field':clarificationField,
+        'results':scenarios,
         'computed': {
-          'baseline_cash_paise': baselineCashPaise,
-          'projected_cash_paise': projectedCashPaise,
-          'emi_paise': emiPaise,
+          ...breakdown,
+          'current_balance_paise': currentBalancePaise,
+          'projected_balance_paise': projectedBalancePaise,
+          'upcoming_emi_paise': emiPaise,
           'shortfall_paise': shortfallPaise,
-          'emi_at_risk': emiAtRisk,
+          'can_pay_emi': emiAtRisk==null?null:!emiAtRisk!,
         },
         'explanation': explanation,
         'numeric_verified': numericVerified,

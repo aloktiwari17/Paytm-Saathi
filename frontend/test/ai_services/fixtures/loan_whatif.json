@@ -4,19 +4,30 @@
       "delta_amount_paise": 0,
       "direction": "decrease",
       "period": "week",
-      "scope": "earnings",
+      "scope": "days_off",
       "percentage_change": null,
-      "days_off": null,
-      "needs_clarification": true,
-      "clarification_question": "Aapki kamai kitne rupaye, kitne percent, ya kitne din kam hone ki baat kar rahe hain?"
+      "days_off": 3,
+      "needs_clarification": false,
+      "clarification_question": null
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "available_cash_before_paise": 340000,
+      "delta_applied_paise": -255000,
+      "projected_cash_paise": 85000,
+      "upcoming_emi_paise": 270000,
+      "shortfall_paise": 185000,
+      "surplus_paise": 0,
+      "can_pay_emi": false,
+      "days_of_earnings_equivalent": 3.0
+    }
+  ],
   "combined_result": null,
-  "explanation": "Aapki kamai kitne rupaye, kitne percent, ya kitne din kam hone ki baat kar rahe hain?",
+  "explanation": "Is hisaab se aapke paas ₹850 bachenge jabki EMI ₹2,700 hai — yani ₹1,850 ka shortfall hoga.",
   "numbers_verified": true,
-  "needs_clarification": true,
-  "clarification_question": "Aapki kamai kitne rupaye, kitne percent, ya kitne din kam hone ki baat kar rahe hain?",
+  "needs_clarification": false,
+  "clarification_question": null,
   "is_simulated": true,
   "meta": {
     "provider": "deterministic",
@@ -24,9 +35,9 @@
     "is_mock": false,
     "approach": "W1",
     "degraded": false,
-    "latency_ms": 1.46,
+    "latency_ms": 45.88,
     "language": "hinglish",
     "redactions": [],
-    "request_id": "4d0eb2644f4b"
+    "request_id": "2e344757416f"
   }
 }
