@@ -1,15 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:saathi/core/theme/app_colors.dart';
 
-/// Typography tokens pairing Plus Jakarta Sans with Noto Sans Devanagari.
+/// One family per screen. Noto remains available for missing Devanagari glyphs.
+extension SaathiScript on Locale {
+  bool get usesYatra => languageCode == 'hi' || languageCode == 'mr';
+
+  String get uiFont =>
+      usesYatra ? AppTypography.yatra : AppTypography.primaryFont;
+
+  List<String> get uiFallbacks => usesYatra
+      ? const ['Noto Devanagari', AppTypography.primaryFont]
+      : AppTypography.fontFallbacks;
+
+  // Yatra One ships as a single regular face. Avoid synthetic bold and
+  // negative Latin tracking on joined Devanagari text.
+  FontWeight weight(FontWeight latin) => usesYatra ? FontWeight.w400 : latin;
+  double tracking(double latin) => usesYatra ? 0 : latin;
+
+  String displayDigits(String value) => usesYatra
+      ? value.replaceAllMapped(
+          RegExp('[0-9]'),
+          (m) => String.fromCharCode(0x0966 + m[0]!.codeUnitAt(0) - 0x30),
+        )
+      : value;
+}
+
 class AppTypography {
   AppTypography._();
 
-  static const String primaryFont = 'Plus Jakarta Sans';
-  static const List<String> fontFallbacks = [
-    'Noto Sans Devanagari',
-    'sans-serif',
-  ];
+  static const String primaryFont = 'DM Sans';
+  static const String yatra = 'Yatra One';
+  static const List<String> fontFallbacks = ['Noto Devanagari'];
 
   static TextTheme get textTheme => const TextTheme(
     headlineMedium: TextStyle(
