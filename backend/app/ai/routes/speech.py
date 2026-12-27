@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, File, Form, Header, UploadFile
+from app.speech_routes import authorize_speech, MAX_AUDIO_BYTES
+from fastapi import Request, HTTPException, APIRouter, File, Form, Header, UploadFile
 from fastapi.responses import JSONResponse
 
 from app.ai.routes._helpers import AIRouteContext
@@ -16,11 +17,15 @@ from app.services.ai.base import AIProviderUnavailableError
 def register_speech_routes(router: APIRouter, ctx: AIRouteContext) -> None:
     @router.post("/speech/transcribe", response_model=SpeechTranscribeResponse)
     async def speech_transcribe(
+        request: Request, x_allow_paid: bool = Header(False),
         audio: UploadFile = File(...),
         language_hint: str = Form("auto"),
         x_saathi_approach: str | None = Header(default=None),
     ) -> SpeechTranscribeResponse:
-        audio_bytes = await audio.read()
+        audio_bytes = await audio.read(MAX_AUDIO_BYTES+1)
+        if not audio_bytes or len(audio_bytes)>MAX_AUDIO_BYTES:
+            raise HTTPException(422, "Invalid audio size")
+        provider = await authorize_speech(request, x_allow_paid)
         mime = audio.content_type or "audio/wav"
         apply_post = x_saathi_approach != "S2"
         try:
@@ -28,7 +33,7 @@ def register_speech_routes(router: APIRouter, ctx: AIRouteContext) -> None:
                 audio_bytes,
                 mime,
                 language_hint,
-                ctx.speech_provider,
+                provider,
                 apply_postprocessing=apply_post,
             )
         except AIProviderUnavailableError as exc:
@@ -60,10 +65,11 @@ def register_speech_routes(router: APIRouter, ctx: AIRouteContext) -> None:
         )
 
     @router.post("/speech/synthesize", response_model=SpeechSynthesizeResponse)
-    async def speech_synthesize(req: SpeechSynthesizeRequest) -> SpeechSynthesizeResponse:
+    async def speech_synthesize(req: SpeechSynthesizeRequest, request: Request, x_allow_paid: bool = Header(False)) -> SpeechSynthesizeResponse:
+        provider = await authorize_speech(request, x_allow_paid)
         try:
             b64, audio_obj, red_cats = await synthesize_speech(
-                req.text, req.language, ctx.speech_provider
+                req.text, req.language, provider
             )
         except AIProviderUnavailableError as exc:
             return JSONResponse(
