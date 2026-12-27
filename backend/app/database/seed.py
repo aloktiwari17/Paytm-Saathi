@@ -25,7 +25,7 @@ def seed_demo_data(db: Session) -> bool:
         avg_daily_earnings_paise=85000,   # INR 850
         weekly_earnings_paise=595000,     # INR 5,950
         upcoming_emi_paise=270000,        # INR 2,700
-        cash_before_emi_paise=340000,     # INR 3,400
+        legacy_demo_amount_paise=340000,     # INR 3,400
         is_simulated=True,
     )
     db.add(ramesh)

@@ -21,7 +21,8 @@ class DemoUser(Base):
     avg_daily_earnings_paise: Mapped[int] = mapped_column(Integer, nullable=False)
     weekly_earnings_paise: Mapped[int] = mapped_column(Integer, nullable=False)
     upcoming_emi_paise: Mapped[int] = mapped_column(Integer, nullable=False)
-    cash_before_emi_paise: Mapped[int] = mapped_column(Integer, nullable=False)
+    # Compatibility for existing demo databases only. Never used as a balance or projection.
+    legacy_demo_amount_paise: Mapped[int] = mapped_column("cash_before_emi_paise", Integer, nullable=False)
     is_simulated: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, nullable=False
