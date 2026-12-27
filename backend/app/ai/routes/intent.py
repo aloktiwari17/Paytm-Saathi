@@ -4,6 +4,7 @@ import time
 
 from fastapi import APIRouter, Header
 
+from app.ai.lang.tokens import Transcript
 from app.ai.config_loader import resolve_approach
 from app.ai.intent.router_service import (
     INTENT_TO_ROUTE,
@@ -57,12 +58,21 @@ def register_intent_routes(router: APIRouter, ctx: AIRouteContext) -> None:
         req: IntentRouteRequest,
         x_saathi_approach: str | None = Header(default=None),
     ) -> IntentRouteResponse:
-        red = redact_sensitive_text(req.utterance)
+        red = redact_sensitive_text(Transcript(req.utterance).text)
         lang = (
             detect_language(red.text)
             if req.language in ("auto", "")
             else normalize_lang_code(req.language)
         )
+        from app.ai.fraud.emergency import detect_emergency
+        urgent = detect_emergency(req.utterance)
+        if urgent.emergency:
+            signals=urgent.matched_codes
+            label="FRAUD_LOST_MONEY" if any(c in signals for c in
+                ("UNAUTHORIZED_DEBIT_REPORTED","PAID_FRAUDSTER_ALREADY")) else "FRAUD_CHECK"
+            return IntentRouteResponse(intent=label,emergency_triggered=True,matched_signals=signals,
+                target_route="/suraksha/complaint",meta=ctx.meta(approach="emergency_fast_path",
+                language=lang,latency_ms=0,deterministic_only=True))
         primary, fallback = resolve_approach(
             "intent",
             ctx.selected_cfg,

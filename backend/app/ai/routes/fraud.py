@@ -5,6 +5,7 @@ from typing import Any
 
 from fastapi import APIRouter, File, Form, Header, UploadFile
 
+from app.ai.lang.tokens import Transcript
 from app.ai.config_loader import resolve_approach
 from app.ai.fraud.analyze import (
     analyze_fraud_f1_rules,
@@ -62,7 +63,7 @@ def register_fraud_routes(router: APIRouter, ctx: AIRouteContext) -> None:
         content = get_emergency_guidance(lang)
         return EmergencyContentResponse(
             content=content,
-            triggers_version="1.0",
+            triggers_version=detect_emergency("").triggers_version,
             meta=ctx.meta(
                 approach="rules_offline",
                 language=content.language,
@@ -76,114 +77,7 @@ def register_fraud_routes(router: APIRouter, ctx: AIRouteContext) -> None:
         req: FraudAnalyzeRequest,
         x_saathi_approach: str | None = Header(default=None),
     ) -> FraudAnalyzeResponse:
-        red = redact_sensitive_text(req.text)
-        primary, fallback = resolve_approach(
-            "fraud_text",
-            ctx.selected_cfg,
-            is_live_provider=ctx.is_live(),
-            override=x_saathi_approach,
-            allow_override=ctx.allow_override,
-        )
-
-        # Emergency check runs immediately & offline; never blocked by LLM
-        em_immediate = detect_emergency(red.text)
-        if em_immediate.emergency and not (
-            ctx.allow_override and x_saathi_approach in ("F4", "F5")
-        ):
-            t0 = time.perf_counter()
-            out = analyze_fraud_f1_rules(red.text, req.language)
-            return FraudAnalyzeResponse(
-                risk_tier=out["risk_tier"],
-                incident_category=out["incident_category"],
-                scam_type=out["scam_type"],
-                emergency=True,
-                emergency_reasons=out["emergency_reasons"],
-                emergency_guidance=out["emergency_guidance"],
-                red_flags=out["red_flags"],
-                money_already_lost=out["money_already_lost"],
-                payment_authorized_by_user=out["payment_authorized_by_user"],
-                amount_requested_paise=out["amount_requested_paise"],
-                promised_amount_paise=out["promised_amount_paise"],
-                impersonated_entity=out["impersonated_entity"],
-                channel=out["channel"],
-                recommended_actions=out["recommended_actions"],
-                needs_more_info=False,
-                clarifying_question=None,
-                injection_detected=out["injection_detected"],
-                is_simulated=True,
-                meta=ctx.meta(
-                    approach="emergency_fast_path",
-                    language=out["language"],
-                    latency_ms=(time.perf_counter() - t0) * 1000,
-                    redactions=red.categories,
-                    deterministic_only=True,
-                ),
-            )
-
-        async def _f1():
-            return analyze_fraud_f1_rules(red.text, req.language)
-
-        async def _f2():
-            return analyze_fraud_f2_tfidf(red.text, req.language)
-
-        async def _f3():
-            return analyze_fraud_f3_embedding(red.text, req.language)
-
-        async def _f4():
-            return await analyze_fraud_f4_llm(red.text, ctx.ai_provider, req.language)
-
-        async def _f5():
-            return await analyze_fraud_f5_hybrid_rules_llm(red.text, ctx.ai_provider, req.language)
-
-        async def _f6():
-            return await analyze_fraud_f6_hybrid_ml_llm(red.text, ctx.ai_provider, req.language)
-
-        async def _f_ens():
-            return analyze_fraud_offline_ensemble(red.text, req.language)
-
-        res = await execute_with_fallback(
-            primary,
-            fallback,
-            {
-                "F1": _f1,
-                "F2": _f2,
-                "F3": _f3,
-                "F4": _f4,
-                "F5": _f5,
-                "F6": _f6,
-                "F_ENSEMBLE": _f_ens,
-            },
-        )
-        out = res.output
-        return FraudAnalyzeResponse(
-            risk_tier=out["risk_tier"],
-            incident_category=out["incident_category"],
-            scam_type=out["scam_type"],
-            emergency=out["emergency"],
-            emergency_reasons=out["emergency_reasons"],
-            emergency_guidance=out["emergency_guidance"],
-            red_flags=out["red_flags"],
-            money_already_lost=out["money_already_lost"],
-            payment_authorized_by_user=out["payment_authorized_by_user"],
-            amount_requested_paise=out["amount_requested_paise"],
-            promised_amount_paise=out["promised_amount_paise"],
-            impersonated_entity=out["impersonated_entity"],
-            channel=out["channel"],
-            recommended_actions=out["recommended_actions"],
-            needs_more_info=out["needs_more_info"],
-            clarifying_question=out["clarifying_question"],
-            injection_detected=out["injection_detected"],
-            is_simulated=True,
-            meta=ctx.meta(
-                approach=res.approach_used,
-                language=out["language"],
-                latency_ms=res.latency_ms,
-                degraded=res.degraded,
-                redactions=red.categories,
-                deterministic_only=res.approach_used
-                in ("F1", "F2", "F3", "F3_tfidf_svd_lr", "F3_multilingual_embed_lr", "F_ENSEMBLE"),
-            ),
-        )
+        return await assess_incident(req, ctx, x_saathi_approach)
 
     @router.post("/fraud/screenshot", response_model=FraudScreenshotResponse)
     async def fraud_screenshot(
@@ -221,8 +115,8 @@ def register_fraud_routes(router: APIRouter, ctx: AIRouteContext) -> None:
             incident_category=out["incident_category"],
             scam_type=out["scam_type"],
             emergency=out["emergency"],
-            emergency_reasons=out["emergency_reasons"],
-            emergency_guidance=out["emergency_guidance"],
+            emergency_reasons=em_immediate.matched_reasons,
+            emergency_guidance=get_emergency_guidance(req.language),
             red_flags=out["red_flags"],
             money_already_lost=out["money_already_lost"],
             payment_authorized_by_user=out["payment_authorized_by_user"],
@@ -252,7 +146,7 @@ def register_fraud_routes(router: APIRouter, ctx: AIRouteContext) -> None:
         req: ComplaintExtractRequest,
         x_saathi_approach: str | None = Header(default=None),
     ) -> ComplaintExtractResponse:
-        red = redact_sensitive_text(req.utterance)
+        red = redact_sensitive_text(Transcript(req.utterance).text)
         now_ist = parse_ref_now(req.reference_now_ist)
         lang = (
             detect_language(red.text)
@@ -311,7 +205,7 @@ def register_fraud_routes(router: APIRouter, ctx: AIRouteContext) -> None:
             timeline=out["timeline"],
             missing_fields=out["missing_fields"],
             next_question=out["next_question"],
-            ready_for_review=out["ready_for_review"],
+            ready_for_review=not out["missing_fields"],
             turns_used=out["turns_used"],
             max_turns=3,
             emergency=out["emergency"],
@@ -413,3 +307,117 @@ def register_fraud_routes(router: APIRouter, ctx: AIRouteContext) -> None:
     # ------------------------------------------------------------------
     # 7. Digital Twin Cross-Module Impact
     # ------------------------------------------------------------------
+
+
+async def assess_incident(
+    req: FraudAnalyzeRequest, ctx: AIRouteContext, x_saathi_approach: str | None = None
+) -> FraudAnalyzeResponse:
+    """Shared checker and ticket classification, including emergency and provider fallback."""
+    red = redact_sensitive_text(Transcript(req.text).text)
+    primary, fallback = resolve_approach(
+        "fraud_text",
+        ctx.selected_cfg,
+        is_live_provider=ctx.is_live(),
+        override=x_saathi_approach,
+        allow_override=ctx.allow_override,
+    )
+
+    # Emergency check runs immediately & offline; never blocked by LLM
+    em_immediate = detect_emergency(req.text)
+    if not em_immediate.emergency:
+        em_immediate = detect_emergency(red.text)
+    if em_immediate.emergency:
+        t0 = time.perf_counter()
+        out = analyze_fraud_f1_rules(red.text, req.language)
+        return FraudAnalyzeResponse(
+            risk_tier="HIGH_RISK",
+            incident_category=out["incident_category"],
+            scam_type=out["scam_type"],
+            emergency=True,
+            emergency_reasons=em_immediate.matched_reasons,
+            emergency_guidance=get_emergency_guidance(req.language),
+            red_flags=out["red_flags"],
+            money_already_lost=out["money_already_lost"],
+            payment_authorized_by_user=out["payment_authorized_by_user"],
+            amount_requested_paise=out["amount_requested_paise"],
+            promised_amount_paise=out["promised_amount_paise"],
+            impersonated_entity=out["impersonated_entity"],
+            channel=out["channel"],
+            recommended_actions=out["recommended_actions"],
+            needs_more_info=False,
+            clarifying_question=None,
+            injection_detected=out["injection_detected"],
+            is_simulated=True,
+            meta=ctx.meta(
+                approach="emergency_fast_path",
+                language=out["language"],
+                latency_ms=(time.perf_counter() - t0) * 1000,
+                redactions=red.categories,
+                deterministic_only=True,
+            ),
+        )
+
+    async def _f1():
+        return analyze_fraud_f1_rules(red.text, req.language)
+
+    async def _f2():
+        return analyze_fraud_f2_tfidf(red.text, req.language)
+
+    async def _f3():
+        return analyze_fraud_f3_embedding(red.text, req.language)
+
+    async def _f4():
+        return await analyze_fraud_f4_llm(red.text, ctx.ai_provider, req.language)
+
+    async def _f5():
+        return await analyze_fraud_f5_hybrid_rules_llm(red.text, ctx.ai_provider, req.language)
+
+    async def _f6():
+        return await analyze_fraud_f6_hybrid_ml_llm(red.text, ctx.ai_provider, req.language)
+
+    async def _f_ens():
+        return analyze_fraud_offline_ensemble(red.text, req.language)
+
+    res = await execute_with_fallback(
+        primary,
+        fallback,
+        {
+            "F1": _f1,
+            "F2": _f2,
+            "F3": _f3,
+            "F4": _f4,
+            "F5": _f5,
+            "F6": _f6,
+            "F_ENSEMBLE": _f_ens,
+        },
+    )
+    out = res.output
+    return FraudAnalyzeResponse(
+        risk_tier=out["risk_tier"],
+        incident_category=out["incident_category"],
+        scam_type=out["scam_type"],
+        emergency=out["emergency"],
+        emergency_reasons=out["emergency_reasons"],
+        emergency_guidance=out["emergency_guidance"],
+        red_flags=out["red_flags"],
+        money_already_lost=out["money_already_lost"],
+        payment_authorized_by_user=out["payment_authorized_by_user"],
+        amount_requested_paise=out["amount_requested_paise"],
+        promised_amount_paise=out["promised_amount_paise"],
+        impersonated_entity=out["impersonated_entity"],
+        channel=out["channel"],
+        recommended_actions=out["recommended_actions"],
+        needs_more_info=out["needs_more_info"],
+        clarifying_question=out["clarifying_question"],
+        injection_detected=out["injection_detected"],
+        is_simulated=True,
+        meta=ctx.meta(
+            approach=res.approach_used,
+            language=out["language"],
+            latency_ms=res.latency_ms,
+            degraded=res.degraded,
+            redactions=red.categories,
+            deterministic_only=res.approach_used
+            in ("F1", "F2", "F3", "F3_tfidf_svd_lr", "F3_multilingual_embed_lr", "F_ENSEMBLE"),
+        ),
+    )
