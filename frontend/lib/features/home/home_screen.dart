@@ -73,7 +73,7 @@ class HomeScreen extends ConsumerWidget {
                                   vertical: 5,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFE0F5F4),
+                                  color: AppColors.surfaceWarm,
                                   borderRadius: BorderRadius.circular(
                                     AppSpacing.radiusXl,
                                   ),
@@ -114,7 +114,6 @@ class HomeScreen extends ConsumerWidget {
                                     borderRadius: BorderRadius.circular(
                                       AppSpacing.radiusXl,
                                     ),
-                                    border: Border.all(color: AppColors.border),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -252,7 +251,7 @@ class HomeScreen extends ConsumerWidget {
                   FinancialOverviewCard(
                     weeklyEarningsPaise: data.weeklyEarningsPaise,
                     upcomingEmiPaise: data.upcomingEmiPaise,
-                    cashBeforeEmiPaise: data.cashBeforeEmiPaise,
+                    sampleDailyEarningsPaise: data.sampleDailyEarningsPaise,
                   ),
                 ],
               ),

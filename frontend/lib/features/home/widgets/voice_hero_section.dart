@@ -77,10 +77,9 @@ class _VoiceHeroSectionState extends State<VoiceHeroSection>
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFE0F5F4), Color(0xFFF1FAFA)],
+          colors: [Color(0xFFF2EBD6), Color(0xFFFCF7E9)],
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        border: Border.all(color: AppColors.tealAccent.withValues(alpha: 0.14)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -204,9 +203,6 @@ class _VoiceHeroSectionState extends State<VoiceHeroSection>
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(
                           AppSpacing.radiusXl,
-                        ),
-                        border: Border.all(
-                          color: AppColors.tealAccent.withValues(alpha: 0.25),
                         ),
                       ),
                       child: Row(

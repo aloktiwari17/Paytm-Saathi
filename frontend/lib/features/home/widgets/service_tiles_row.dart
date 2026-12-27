@@ -5,7 +5,7 @@ import 'package:saathi/core/theme/app_colors.dart';
 import 'package:saathi/core/theme/app_spacing.dart';
 import 'package:saathi/l10n/app_localizations.dart';
 
-/// Three visually distinct pastel service tiles inspired by Designs B and C.
+/// Service shortcuts use the shared paper and accent palette.
 class ServiceTilesRow extends StatelessWidget {
   const ServiceTilesRow({super.key});
 
@@ -17,8 +17,8 @@ class ServiceTilesRow extends StatelessWidget {
     final tiles = [
       _ServiceTileData(
         title: l10n.loanTileTitle,
-        bgColor: const Color(0xFFE8F1FF),
-        borderColor: const Color(0xFFBFDBFE),
+        bgColor: const Color(0xFFF2EBD6),
+
         accentColor: AppColors.primaryBlue,
         icon: LucideIcons.coins,
         secondaryIcon: LucideIcons.fileCheck2,
@@ -27,7 +27,7 @@ class ServiceTilesRow extends StatelessWidget {
       _ServiceTileData(
         title: l10n.claimTileTitle,
         bgColor: const Color(0xFFFFF0E5),
-        borderColor: const Color(0xFFFED7AA),
+
         accentColor: const Color(0xFFC2410C),
         icon: LucideIcons.car,
         secondaryIcon: LucideIcons.heartPulse,
@@ -35,9 +35,9 @@ class ServiceTilesRow extends StatelessWidget {
       ),
       _ServiceTileData(
         title: l10n.scamTileTitle,
-        bgColor: const Color(0xFFEFEBFF),
-        borderColor: const Color(0xFFDDD6FE),
-        accentColor: const Color(0xFF5B21B6),
+        bgColor: const Color(0xFFF2EBD6),
+
+        accentColor: const Color(0xFF064B45),
         icon: LucideIcons.shieldAlert,
         secondaryIcon: LucideIcons.scanSearch,
         onTap: () => context.push('/suraksha/checker'),
@@ -80,7 +80,7 @@ class _ServiceTileData {
   const _ServiceTileData({
     required this.title,
     required this.bgColor,
-    required this.borderColor,
+
     required this.accentColor,
     required this.icon,
     required this.secondaryIcon,
@@ -89,7 +89,7 @@ class _ServiceTileData {
 
   final String title;
   final Color bgColor;
-  final Color borderColor;
+
   final Color accentColor;
   final IconData icon;
   final IconData secondaryIcon;
@@ -127,7 +127,6 @@ class _ServiceTileCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: data.accentColor,
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 1.5),
               ),
               child: Icon(data.secondaryIcon, color: Colors.white, size: 10),
             ),
@@ -140,7 +139,6 @@ class _ServiceTileCard extends StatelessWidget {
       color: data.bgColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        side: BorderSide(color: data.borderColor, width: 1),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

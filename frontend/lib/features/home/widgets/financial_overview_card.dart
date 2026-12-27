@@ -5,18 +5,18 @@ import 'package:saathi/core/theme/app_spacing.dart';
 import 'package:saathi/core/utils/currency_formatter.dart';
 import 'package:saathi/l10n/app_localizations.dart';
 
-/// Compact Design A-inspired deep navy & blue financial overview card.
+/// Compact overview using the Saathi ink and teal palette.
 class FinancialOverviewCard extends StatelessWidget {
   const FinancialOverviewCard({
     super.key,
     required this.weeklyEarningsPaise,
     required this.upcomingEmiPaise,
-    required this.cashBeforeEmiPaise,
+    required this.sampleDailyEarningsPaise,
   });
 
-  final int weeklyEarningsPaise;
-  final int upcomingEmiPaise;
-  final int cashBeforeEmiPaise;
+  final int? weeklyEarningsPaise;
+  final int? upcomingEmiPaise;
+  final int? sampleDailyEarningsPaise;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class FinancialOverviewCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.primaryNavy, Color(0xFF173B63)],
+          colors: [AppColors.primaryNavy, Color(0xFF064B45)],
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         boxShadow: [
@@ -58,7 +58,9 @@ class FinancialOverviewCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      formatIndianRupees(weeklyEarningsPaise),
+                      weeklyEarningsPaise == null
+                          ? '—'
+                          : formatIndianRupees(weeklyEarningsPaise!),
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
                             color: Colors.white,
@@ -77,9 +79,6 @@ class FinancialOverviewCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.primaryBlue.withValues(alpha: 0.35),
                   borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.18),
-                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -87,13 +86,13 @@ class FinancialOverviewCard extends StatelessWidget {
                     const Icon(
                       LucideIcons.wallet,
                       size: 12,
-                      color: Color(0xFF93C5FD),
+                      color: Color(0xFFFFB328),
                     ),
                     const SizedBox(width: 5),
                     Text(
                       l10n.simulatedDataTag,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: const Color(0xFFDBEAFE),
+                        color: const Color(0xFFF2EBD6),
                         fontSize: 11,
                       ),
                     ),
@@ -103,7 +102,7 @@ class FinancialOverviewCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          // Controlled blue sub-panel for Next EMI & Available Cash
+          // Grouped values for Demo EMI and historical daily earnings
           Container(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.md,
@@ -112,14 +111,15 @@ class FinancialOverviewCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.primaryBlue.withValues(alpha: 0.28),
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
             ),
             child: Row(
               children: [
                 Expanded(
                   child: _SubMetric(
                     label: l10n.nextEmiShort,
-                    value: formatIndianRupees(upcomingEmiPaise),
+                    value: upcomingEmiPaise == null
+                        ? '—'
+                        : formatIndianRupees(upcomingEmiPaise!),
                     valueColor: Colors.white,
                   ),
                 ),
@@ -131,8 +131,10 @@ class FinancialOverviewCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: _SubMetric(
-                    label: l10n.availableCashShort,
-                    value: formatIndianRupees(cashBeforeEmiPaise),
+                    label: l10n.sampleDailyEarningsLabel,
+                    value: sampleDailyEarningsPaise == null
+                        ? '—'
+                        : formatIndianRupees(sampleDailyEarningsPaise!),
                     valueColor: const Color(0xFF5EEAD4),
                   ),
                 ),
