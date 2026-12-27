@@ -1,11 +1,11 @@
 {
-    "name": "saathi",
-    "short_name": "saathi",
+    "name": "Saathi",
+    "short_name": "Saathi",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#fcf7e9",
+    "theme_color": "#fcf7e9",
+    "description": "Plan workdays, understand loans and manage cases with Saathi.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
