@@ -19,19 +19,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          border: const Border(
-            top: BorderSide(color: AppColors.border, width: 1),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primaryNavy.withValues(alpha: 0.05),
-              blurRadius: 12,
-              offset: const Offset(0, -3),
-            ),
-          ],
-        ),
+        color: Theme.of(context).colorScheme.surfaceContainer,
         child: SafeArea(
           top: false,
           child: SizedBox(
@@ -125,7 +113,7 @@ class _NavTabItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.primaryBlue : AppColors.textSecondary;
+    final color = selected ? Theme.of(context).colorScheme.tertiary : Theme.of(context).colorScheme.onSurfaceVariant;
     return Expanded(
       child: InkWell(
         onTap: onTap,
