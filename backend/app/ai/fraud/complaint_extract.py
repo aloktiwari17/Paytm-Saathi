@@ -471,7 +471,7 @@ async def run_complaint_extract_c3_slot_loop(
         "timeline": build_complaint_timeline(updated),
         "missing_fields": missing,
         "next_question": None if ready else generate_complaint_next_question(missing, lang),
-        "ready_for_review": ready,
+        "ready_for_review": not missing,
         "turns_used": min(turns_used, MAX_COMPLAINT_TURNS),
         "emergency": em.emergency,
         "emergency_guidance": get_emergency_guidance(lang) if em.emergency else None,

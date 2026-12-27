@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from app.ai.lang.tokens import Transcript
+
 import re
 from functools import lru_cache
 from typing import Any
@@ -539,7 +541,7 @@ def analyze_fraud_f1_rules(text: str, language: str = "auto") -> dict[str, Any]:
         tier = FraudRiskTier.NO_OBVIOUS_INDICATORS
         category = FraudIncidentCategory.AMBIGUOUS
         scam_type = ScamType.LEGITIMATE_MESSAGE
-    elif len(text.split()) < 6:
+    elif sum(t.raw[0].isalnum() for t in Transcript(text).tokens) < 6:
         tier = FraudRiskTier.INSUFFICIENT_INFORMATION
         category = FraudIncidentCategory.AMBIGUOUS
         scam_type = ScamType.UNKNOWN

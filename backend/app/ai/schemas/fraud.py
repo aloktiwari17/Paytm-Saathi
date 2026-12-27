@@ -185,38 +185,22 @@ class FraudQuizResponse(BaseModel):
     meta: ResponseMeta
 
 
-class TwinImpactRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+from app.ai.schemas.loan import BalanceInputs, WhatIfScenarioResult
 
-    user_consented: bool = False
-    fraud_loss_paise: int = Field(default=0, ge=0)
-    accident_downtime_days: int = Field(default=0, ge=0, le=90)
-    savings_buffer_paise: int = Field(default=0, ge=0)
+
+class TwinImpactRequest(BalanceInputs):
+    user_consented: bool = Field(False,strict=True)
+    due_date: str
+    upcoming_emi_paise: int = Field(gt=0,strict=True)
+    fraud_loss_paise: int = Field(ge=0,strict=True)
+    loss_already_in_balance: bool = Field(strict=True)
+    missed_planned_workdays: int = Field(ge=0,le=366,strict=True)
     language: str = "hinglish"
 
-    @model_validator(mode="after")
-    def _require_nonzero_impact(self) -> TwinImpactRequest:
-        if (
-            self.fraud_loss_paise == 0
-            and self.accident_downtime_days == 0
-            and self.savings_buffer_paise == 0
-        ):
-            raise ValueError(
-                "At least one non-zero impact input (fraud_loss_paise, accident_downtime_days, or savings_buffer_paise) is required."
-            )
-        return self
 
-
-class TwinImpactResponse(BaseModel):
-    avg_daily_earnings_paise: int
-    cash_before_emi_paise: int
-    upcoming_emi_paise: int
+class TwinImpactResponse(WhatIfScenarioResult):
     fraud_loss_paise: int
-    downtime_earnings_lost_paise: int
-    total_impact_paise: int
-    projected_cash_after_impact_paise: int
-    emi_shortfall_paise: int
-    days_of_earnings_lost: float
+    loss_already_in_balance: bool
     explanation: str
     numbers_verified: bool = True
     is_simulated: bool = True
