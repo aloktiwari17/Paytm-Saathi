@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:saathi/app/scaffold_with_nav.dart';
+import 'package:saathi/shared/journey.dart';
+import 'package:saathi/features/loan/loan_journey.dart';
+import 'package:saathi/features/cases/saved_cases.dart';
+import 'package:saathi/features/insurance/claim_screen.dart';
+
+import 'dashboard_shell.dart';
+import '../core/storage/local_prefs.dart';
+import '../features/profile/rider_context.dart';
+
 import 'package:saathi/features/cases/cases_shell_screen.dart';
 import 'package:saathi/features/fraud/suraksha_shell_screen.dart';
-import 'package:saathi/features/home/home_screen.dart';
+import 'package:saathi/features/home/dashboard.dart';
 import 'package:saathi/features/onboarding/onboarding_screen.dart';
 import 'package:saathi/features/onboarding/splash_screen.dart';
 import 'package:saathi/features/profile/profile_shell_screen.dart';
 import 'package:saathi/features/profile/settings_screen.dart';
-import 'package:saathi/shared/widgets/placeholder_feature_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -27,116 +33,79 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return ScaffoldWithNavBar(navigationShell: navigationShell);
-        },
-        branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/home',
-                builder: (context, state) => const HomeScreen(),
-              ),
-            ],
+      ShellRoute(
+        builder: (_, state, child) =>
+            DashboardShell(path: state.uri.path, child: child),
+        routes: [
+          GoRoute(path: '/home', builder: (_, state) => const Dashboard()),
+          GoRoute(
+            path: '/cases',
+            builder: (_, state) => const CasesShellScreen(),
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/cases',
-                builder: (context, state) => const CasesShellScreen(),
-              ),
-            ],
+          GoRoute(
+            path: '/suraksha',
+            builder: (_, state) => const SurakshaShellScreen(),
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/suraksha',
-                builder: (context, state) => const SurakshaShellScreen(),
-              ),
-            ],
+          GoRoute(
+            path: '/profile',
+            builder: (_, state) => const ProfileShellScreen(),
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/profile',
-                builder: (context, state) => const ProfileShellScreen(),
-              ),
-            ],
+          GoRoute(
+            path: '/profile/income',
+            builder: (_, state) => Consumer(
+              builder: (context, ref, _) =>
+                  RiderContext(ref.watch(languageProvider).code),
+            ),
+          ),
+          GoRoute(path: '/history', builder: (_, state) => const SavedCases()),
+          GoRoute(path: '/loan', builder: (_, state) => const LoanJourney()),
+          GoRoute(
+            path: '/loan/:id',
+            builder: (_, state) =>
+                LoanJourney(sessionId: state.pathParameters['id']),
+          ),
+          GoRoute(
+            path: '/tickets/:id',
+            builder: (_, state) =>
+                Journey('tickets', caseId: state.pathParameters['id']),
+          ),
+          GoRoute(
+            path: '/insurance/sessions/:id',
+            builder: (_, state) =>
+                Journey('insurance', caseId: state.pathParameters['id']),
+          ),
+          GoRoute(
+            path: '/insurance/claims/:id',
+            builder: (_, state) => ClaimScreen(state.pathParameters['id']!),
+          ),
+          for (final route in const {
+            '/insurance': 'insurance',
+            '/suraksha/checker': 'checker',
+            '/suraksha/complaint': 'complaint',
+            '/tickets': 'tickets',
+            '/speak': 'speak',
+          }.entries)
+            GoRoute(
+              path: route.key,
+
+              builder: (context, state) => Journey(route.value),
+            ),
+          GoRoute(
+            path: '/emergency',
+
+            builder: (context, state) => const Emergency(),
+          ),
+          GoRoute(
+            path: '/cases/:id',
+
+            builder: (context, state) => const CasesShellScreen(),
+          ),
+          GoRoute(
+            path: '/settings',
+
+            builder: (context, state) => const SettingsScreen(),
           ),
         ],
-      ),
-      // Placeholder routes for Phase 2-4 features
-      GoRoute(
-        path: '/loan',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PlaceholderFeatureScreen(
-          title: 'Loan Assistant',
-          ownerLabel: 'Developer 1',
-          plannedPhase: 'Phase 4',
-          icon: LucideIcons.landmark,
-          description: 'Key Facts Statement (KFS) explainer, income fluctuation & EMI shortfall simulator, and teach-back comprehension check.',
-        ),
-      ),
-      GoRoute(
-        path: '/insurance',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PlaceholderFeatureScreen(
-          title: 'Accident Claim Assistant',
-          ownerLabel: 'Developer 2',
-          plannedPhase: 'Phase 4',
-          icon: LucideIcons.heartPulse,
-          description: 'Spoken accident intake, missing-field detection, editable claim form, document checklist, and simulated claim tracking.',
-        ),
-      ),
-      GoRoute(
-        path: '/suraksha/checker',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PlaceholderFeatureScreen(
-          title: 'Scam Checker',
-          ownerLabel: 'Developer 3 (Alok)',
-          plannedPhase: 'Phase 3',
-          icon: LucideIcons.scanSearch,
-          description: 'Hybrid rule-based + AI scam analysis for pasted SMS/WhatsApp text, voice descriptions, and screenshots.',
-        ),
-      ),
-      GoRoute(
-        path: '/suraksha/complaint',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PlaceholderFeatureScreen(
-          title: 'Fraud Complaint',
-          ownerLabel: 'Developer 3 (Alok)',
-          plannedPhase: 'Phase 3',
-          icon: LucideIcons.fileWarning,
-          description: 'Natural-language incident reconstruction, editable complaint draft, simulated submission, and deadline escalation.',
-        ),
-      ),
-      GoRoute(
-        path: '/emergency',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PlaceholderFeatureScreen(
-          title: 'Emergency Assistance (1930)',
-          ownerLabel: 'Developer 3 (Alok)',
-          plannedPhase: 'Phase 2',
-          icon: LucideIcons.phoneCall,
-          description: 'Offline-first 1930 helpline, cybercrime.gov.in steps, and verified bank freeze checklist (zero backend/AI required).',
-        ),
-      ),
-      GoRoute(
-        path: '/cases/:id',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => PlaceholderFeatureScreen(
-          title: 'Case Details (${state.pathParameters['id'] ?? ''})',
-          ownerLabel: 'Developer 3 (Alok)',
-          plannedPhase: 'Phase 2',
-          icon: LucideIcons.folderKanban,
-          description: 'Detailed case timeline, simulated submission status, and audit events.',
-        ),
-      ),
-      GoRoute(
-        path: '/settings',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const SettingsScreen(),
       ),
     ],
   );
