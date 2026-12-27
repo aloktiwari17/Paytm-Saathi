@@ -50,7 +50,7 @@ def create_speech_provider(settings: Settings) -> SpeechProvider:
             tts_model=settings.sarvam_tts_model,
             tts_speaker=settings.sarvam_tts_speaker,
             timeout_s=settings.ai_request_timeout_s,
-            max_retries=settings.ai_max_retries,
+            max_retries=0,  # A second billable attempt requires a new user action.
             max_concurrency=settings.ai_max_concurrency,
             circuit_breaker_threshold=settings.ai_circuit_breaker_threshold,
             circuit_breaker_reset_s=settings.ai_circuit_breaker_reset_s,

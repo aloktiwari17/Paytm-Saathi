@@ -16,10 +16,7 @@ from app.services.ai.base import (
 )
 from app.services.ai.resilience import CircuitBreaker, run_with_resilience
 
-_USER_AGENT = (
-    "Mozilla/5.0 (compatible; Google-Agent; "
-    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
-)
+_USER_AGENT = "Saathi/1.0"
 
 _LANG_TO_BCP47 = {
     "en": "en-IN",
@@ -128,19 +125,23 @@ class SarvamSpeechProvider(SpeechProvider):
                 )
             if resp.status_code >= 400:
                 raise AIProviderUnavailableError(
-                    f"Sarvam ASR HTTP {resp.status_code}: {resp.text[:200]}",
+                    f"Sarvam ASR HTTP {resp.status_code}",
                     provider="sarvam",
                     retryable=False,
                 )
 
             body = resp.json()
-            raw_text = str(body.get("transcript", "")).strip()
+            raw_text = str(body.get("transcript") or "").strip()
+            if not raw_text:
+                raise AIProviderUnavailableError("Speech unclear", provider="sarvam", retryable=False)
             safe_text = redact_sensitive_text(raw_text).text
             lang_code = body.get("language_code", "hi-IN")
             detected = _BCP47_TO_LANG.get(lang_code, "hinglish")
             if language_hint == "hinglish":
                 detected = "hinglish"
-            prob = float(body.get("language_probability") or 0.85)
+            # Language detection probability is not transcription confidence.
+            score=body.get("transcript_confidence")
+            prob=float(score) if isinstance(score,(float,int)) and 0<=score<=1 else 0.0
             return Transcript(
                 text=safe_text,
                 language=detected,
@@ -171,7 +172,7 @@ class SarvamSpeechProvider(SpeechProvider):
                 retryable=False,
             )
 
-        safe_text = redact_sensitive_text(text).text[:2400]
+        safe_text = redact_sensitive_text(text).text
         target_bcp47 = _LANG_TO_BCP47.get(language, "hi-IN")
         payload = {
             "text": safe_text,
@@ -179,6 +180,10 @@ class SarvamSpeechProvider(SpeechProvider):
             "model": self._tts_model,
             "speaker": self._tts_speaker,
         }
+
+        if self._tts_model.startswith("bulbul:v4"):
+            payload["language_code"] = payload.pop("target_language_code")
+            payload["output_audio_codec"] = "wav"
 
         async def _do_post() -> SynthesizedAudio:
             t0 = time.perf_counter()
