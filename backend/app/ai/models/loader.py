@@ -10,9 +10,11 @@ from typing import Any
 import joblib
 import sklearn
 
+from app.ai.models import runtime_artifacts
+
 logger = logging.getLogger(__name__)
 
-ARTIFACTS_DIR = Path(__file__).resolve().parent / "artifacts"
+ARTIFACTS_DIR = runtime_artifacts(sklearn.__version__)
 MODEL_CARD_PATH = ARTIFACTS_DIR / "model_card.json"
 MULTILINGUAL_EMBED_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 

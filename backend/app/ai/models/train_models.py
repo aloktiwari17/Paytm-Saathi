@@ -13,8 +13,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import Normalizer
 
+from app.ai.models import MODELS_DIR, runtime_artifacts
+
 BACKEND_DIR = Path(__file__).resolve().parents[3]
-ARTIFACTS_DIR = Path(__file__).resolve().parent / "artifacts"
+ARTIFACTS_DIR = runtime_artifacts(sklearn.__version__)
 REAL_WORLD_DATA_DIR = BACKEND_DIR / "ai_eval" / "real_world" / "data"
 UCI_TSV_PATH = REAL_WORLD_DATA_DIR / "uci_sms_spam_collection.tsv"
 UCI_HELDOUT_PATH = REAL_WORLD_DATA_DIR / "uci_sms_test_heldout.jsonl"
@@ -412,6 +414,8 @@ def _load_uci_sms() -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     )
 
     # Persist the strictly held-out 20% real-world SMS test split for evaluation
+    if ARTIFACTS_DIR != MODELS_DIR:
+        return list(zip(tr_x, tr_y, strict=False)), list(zip(te_x, te_y, strict=False))
     REAL_WORLD_DATA_DIR.mkdir(parents=True, exist_ok=True)
     with UCI_HELDOUT_PATH.open("w", encoding="utf-8") as fh:
         for idx, (t, y) in enumerate(zip(te_x, te_y, strict=False)):
