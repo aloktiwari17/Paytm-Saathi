@@ -9,6 +9,8 @@ import 'package:saathi/l10n/app_localizations.dart';
 import 'package:saathi/shared/widgets/saathi_button.dart';
 import 'package:saathi/shared/widgets/saathi_card.dart';
 
+import '../../app/dashboard_shell.dart';
+
 class OnboardingScreen extends ConsumerWidget {
   const OnboardingScreen({super.key});
 
@@ -19,68 +21,98 @@ class OnboardingScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: AppSpacing.screenPadding,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: AppSpacing.md),
-              Row(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 620),
+            child: SingleChildScrollView(
+              padding: AppSpacing.screenPadding,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryNavy,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      LucideIcons.shieldCheck,
-                      color: Colors.white,
-                      size: 24,
-                    ),
+                  const SizedBox(height: AppSpacing.md),
+                  Row(
+                    children: [
+                      art('mark', 42),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Text(
+                          l10n.onboardingWelcome,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Text(
-                      l10n.onboardingWelcome,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    l10n.onboardingSubtitle,
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.onboardingSubtitle,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              Text(
-                l10n.selectLanguageTitle,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              ...SaathiLanguage.values.map((lang) {
-                final isSelected = lang == selectedLang;
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: SaathiCard(
-                    borderColor: isSelected
-                        ? AppColors.primaryBlue
-                        : AppColors.border,
-                    backgroundColor: isSelected
-                        ? const Color(0xFFEFF6FF)
-                        : AppColors.surface,
-                    onTap: () =>
-                        ref.read(languageProvider.notifier).setLanguage(lang),
+                  const SizedBox(height: AppSpacing.xl),
+                  Text(
+                    l10n.selectLanguageTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  ...SaathiLanguage.values.map((lang) {
+                    final isSelected = lang == selectedLang;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      child: SaathiCard(
+                        borderColor: isSelected
+                            ? AppColors.primaryBlue
+                            : AppColors.border,
+                        backgroundColor: isSelected
+                            ? const Color(0xFFF2EBD6)
+                            : AppColors.surface,
+                        onTap: () => ref
+                            .read(languageProvider.notifier)
+                            .setLanguage(lang),
+                        child: Row(
+                          children: [
+                            Icon(
+                              isSelected
+                                  ? LucideIcons.circleCheck
+                                  : LucideIcons.circle,
+                              color: isSelected
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Theme.of(context).colorScheme.onSurfaceVariant,
+                              size: 20,
+                            ),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    lang.nativeLabel,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
+                                  Text(
+                                    lang.label,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelSmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                  const SizedBox(height: AppSpacing.lg),
+                  SaathiCard(
+                    backgroundColor: AppColors.warningBg,
+                    borderColor: AppColors.warning.withValues(alpha: 0.35),
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(
-                          isSelected
-                              ? LucideIcons.circleCheck
-                              : LucideIcons.circle,
-                          color: isSelected
-                              ? AppColors.primaryBlue
-                              : AppColors.textSecondary,
+                          LucideIcons.info,
+                          color: Theme.of(context).colorScheme.tertiary,
                           size: 20,
                         ),
                         const SizedBox(width: AppSpacing.md),
@@ -89,12 +121,14 @@ class OnboardingScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                lang.nativeLabel,
-                                style: Theme.of(context).textTheme.titleMedium,
+                                l10n.safetyNoticeTitle,
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(color: Theme.of(context).colorScheme.tertiary),
                               ),
+                              const SizedBox(height: AppSpacing.xs),
                               Text(
-                                lang.label,
-                                style: Theme.of(context).textTheme.labelSmall,
+                                l10n.safetyNoticeBody,
+                                style: Theme.of(context).textTheme.bodyMedium,
                               ),
                             ],
                           ),
@@ -102,55 +136,22 @@ class OnboardingScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-                );
-              }),
-              const SizedBox(height: AppSpacing.lg),
-              SaathiCard(
-                backgroundColor: AppColors.warningBg,
-                borderColor: AppColors.warning.withValues(alpha: 0.35),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      LucideIcons.info,
-                      color: AppColors.warning,
-                      size: 20,
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.safetyNoticeTitle,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(color: AppColors.warning),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            l10n.safetyNoticeBody,
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  const SizedBox(height: AppSpacing.xl),
+                  SaathiButton(
+                    label: l10n.getStarted,
+                    icon: LucideIcons.arrowRight,
+                    onPressed: () async {
+                      await ref
+                          .read(localPrefsProvider)
+                          .setOnboardingCompleted(true);
+                      if (context.mounted) {
+                        context.go('/home');
+                      }
+                    },
+                  ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.xl),
-              SaathiButton(
-                label: l10n.getStarted,
-                icon: LucideIcons.arrowRight,
-                onPressed: () async {
-                  await ref
-                      .read(localPrefsProvider)
-                      .setOnboardingCompleted(true);
-                  if (context.mounted) {
-                    context.go('/home');
-                  }
-                },
-              ),
-            ],
+            ),
           ),
         ),
       ),
