@@ -25,15 +25,20 @@ class OfflineEmergencyService {
     String language = 'hinglish',
   }) {
     final normalized = text.trim();
+    // The shared rules also run in Python. Dart sets case folding via its API.
+    RegExp compile(Object? p) => RegExp(
+      p.toString().replaceFirst(RegExp(r'^\(\?i\)'), ''),
+      caseSensitive: false,
+    );
     final safeExclusions = (triggersJson['safe_exclusions'] as List? ?? const [])
-        .map((p) => RegExp(p.toString(), caseSensitive: false))
+        .map(compile)
         .toList();
 
     final isExcluded = safeExclusions.any((rx) => rx.hasMatch(normalized));
     final matchedCodes = <String>[];
     final matchedReasons = <String>[];
 
-    if (!isExcluded && normalized.isNotEmpty) {
+    if (normalized.isNotEmpty) {
       final rules = triggersJson['rules'] as List? ?? const [];
       for (final rawRule in rules) {
         if (rawRule is! Map) continue;
@@ -41,7 +46,7 @@ class OfflineEmergencyService {
         final reason = rawRule['reason']?.toString() ?? '';
         final patterns = rawRule['patterns'] as List? ?? const [];
         for (final pat in patterns) {
-          final rx = RegExp(pat.toString(), caseSensitive: false);
+          final rx = compile(pat);
           if (rx.hasMatch(normalized)) {
             matchedCodes.add(code);
             matchedReasons.add(reason);
@@ -51,8 +56,15 @@ class OfflineEmergencyService {
       }
     }
 
+    // Same precedence as the API. Routine-payment wording cannot suppress
+    // explicit reports of shared credentials, remote access or a scam.
+    if (isExcluded &&
+        matchedCodes.every((code) => code == 'UNAUTHORIZED_DEBIT_REPORTED')) {
+      matchedCodes.clear();
+      matchedReasons.clear();
+    }
     final langKey = _normalizeLang(language);
-    final locales = guidanceJson['locales'] as Map? ?? const {};
+    final locales = (guidanceJson['localized'] ?? guidanceJson['locales']) as Map? ?? const {};
     final locale = (locales[langKey] ?? locales['hinglish'] ?? locales['en'] ?? const {}) as Map;
 
     return OfflineEmergencyResult(
@@ -62,7 +74,7 @@ class OfflineEmergencyService {
       title: locale['title']?.toString() ?? 'Immediate Fraud Emergency Steps',
       helplineNumber: guidanceJson['helpline_number']?.toString() ?? '1930',
       cybercrimePortal: guidanceJson['cybercrime_portal']?.toString() ?? 'https://cybercrime.gov.in',
-      steps: (locale['steps'] as List? ?? const []).map((e) => e.toString()).toList(),
+      steps: ((locale['urgent_steps'] ?? locale['steps']) as List? ?? const []).map((e) => e.toString()).toList(),
     );
   }
 
