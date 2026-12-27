@@ -1,0 +1,863 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/ai/capabilities",
+    "auth": "utility",
+    "handler": "get_capabilities",
+    "parameters": {},
+    "response": "CapabilitiesResponse",
+    "source": "backend/app/ai/routes/intent.py#L31"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/fraud/analyze",
+    "auth": "utility",
+    "handler": "fraud_analyze",
+    "parameters": {
+      "req": "FraudAnalyzeRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "FraudAnalyzeResponse",
+    "source": "backend/app/ai/routes/fraud.py#L76"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/fraud/complaint/draft",
+    "auth": "utility",
+    "handler": "fraud_complaint_draft",
+    "parameters": {
+      "req": "ComplaintDraftRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "ComplaintDraftResponse",
+    "source": "backend/app/ai/routes/fraud.py#L225"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/fraud/complaint/extract",
+    "auth": "utility",
+    "handler": "fraud_complaint_extract",
+    "parameters": {
+      "req": "ComplaintExtractRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "ComplaintExtractResponse",
+    "source": "backend/app/ai/routes/fraud.py#L145"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai/fraud/emergency-content",
+    "auth": "utility",
+    "handler": "fraud_emergency_content",
+    "parameters": {
+      "language": "str = 'hinglish'"
+    },
+    "response": "EmergencyContentResponse",
+    "source": "backend/app/ai/routes/fraud.py#L60"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai/fraud/quiz",
+    "auth": "utility",
+    "handler": "fraud_quiz_get",
+    "parameters": {
+      "language": "str = 'hinglish'",
+      "count": "int = 3",
+      "scam_type": "str | None = None"
+    },
+    "response": "FraudQuizResponse",
+    "source": "backend/app/ai/routes/fraud.py#L266"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/fraud/quiz",
+    "auth": "utility",
+    "handler": "fraud_quiz_post",
+    "parameters": {
+      "req": "FraudQuizRequest"
+    },
+    "response": "FraudQuizResponse",
+    "source": "backend/app/ai/routes/fraud.py#L286"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/fraud/screenshot",
+    "auth": "utility",
+    "handler": "fraud_screenshot",
+    "parameters": {
+      "image": "UploadFile = File(...)",
+      "language": "str = Form('auto')",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "FraudScreenshotResponse",
+    "source": "backend/app/ai/routes/fraud.py#L83"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/insurance/checklist",
+    "auth": "utility",
+    "handler": "insurance_checklist",
+    "parameters": {
+      "req": "InsuranceChecklistRequest"
+    },
+    "response": "InsuranceChecklistResponse",
+    "source": "backend/app/ai/routes/insurance.py#L176"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/insurance/intake",
+    "auth": "bearer if persisted",
+    "handler": "insurance_intake",
+    "parameters": {
+      "req": "InsuranceIntakeRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "InsuranceIntakeResponse",
+    "source": "backend/app/ai/routes/insurance.py#L42"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/insurance/summary",
+    "auth": "utility",
+    "handler": "insurance_summary",
+    "parameters": {
+      "req": "InsuranceSummaryRequest"
+    },
+    "response": "InsuranceSummaryResponse",
+    "source": "backend/app/ai/routes/insurance.py#L193"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/intent/route",
+    "auth": "utility",
+    "handler": "route_intent",
+    "parameters": {
+      "req": "IntentRouteRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "IntentRouteResponse",
+    "source": "backend/app/ai/routes/intent.py#L57"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/loan/explain",
+    "auth": "utility",
+    "handler": "loan_explain",
+    "parameters": {
+      "req": "LoanExplainRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "LoanExplainResponse",
+    "source": "backend/app/ai/routes/loan.py#L144"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/loan/kfs/extract",
+    "auth": "utility",
+    "handler": "loan_kfs_extract",
+    "parameters": {
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "KFSExtractResponse",
+    "source": "backend/app/ai/routes/loan.py#L53"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/loan/teachback/grade",
+    "auth": "utility",
+    "handler": "loan_teachback_grade",
+    "parameters": {
+      "req": "TeachBackGradeRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "TeachBackGradeResponse",
+    "source": "backend/app/ai/routes/loan.py#L297"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/loan/teachback/question",
+    "auth": "utility",
+    "handler": "loan_teachback_question",
+    "parameters": {
+      "req": "TeachBackQuestionRequest"
+    },
+    "response": "TeachBackQuestionResponse",
+    "source": "backend/app/ai/routes/loan.py#L280"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/loan/whatif",
+    "auth": "utility",
+    "handler": "loan_whatif",
+    "parameters": {
+      "req": "LoanWhatIfRequest",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "LoanWhatIfResponse",
+    "source": "backend/app/ai/routes/loan.py#L182"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/speech/synthesize",
+    "auth": "live bearer + consent",
+    "handler": "speech_synthesize",
+    "parameters": {
+      "req": "SpeechSynthesizeRequest",
+      "x_allow_paid": "bool = Header(False)"
+    },
+    "response": "SpeechSynthesizeResponse",
+    "source": "backend/app/ai/routes/speech.py#L68"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/speech/transcribe",
+    "auth": "live bearer + consent",
+    "handler": "speech_transcribe",
+    "parameters": {
+      "x_allow_paid": "bool = Header(False)",
+      "audio": "UploadFile = File(...)",
+      "language_hint": "str = Form('auto')",
+      "x_saathi_approach": "str | None = Header(default=None)"
+    },
+    "response": "SpeechTranscribeResponse",
+    "source": "backend/app/ai/routes/speech.py#L19"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/twin/impact",
+    "auth": "utility",
+    "handler": "twin_impact",
+    "parameters": {
+      "req": "TwinImpactRequest"
+    },
+    "response": "TwinImpactResponse",
+    "source": "backend/app/ai/routes/twin.py#L13"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ai/verify/question",
+    "auth": "utility",
+    "handler": "verify_question",
+    "parameters": {
+      "req": "GenericVerifyQuestionRequest"
+    },
+    "response": "GenericVerifyQuestionResponse",
+    "source": "backend/app/ai/routes/loan.py#L342"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/demo",
+    "auth": "public",
+    "handler": "login",
+    "parameters": {},
+    "response": "Login",
+    "source": "backend/app/auth.py#L58"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/renew",
+    "auth": "renew bearer",
+    "handler": "renew",
+    "parameters": {},
+    "response": "Login",
+    "source": "backend/app/auth.py#L84"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/cases",
+    "auth": "demo bearer",
+    "handler": "history",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/workflows.py#L37"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/cases/{kind}/{case_id}",
+    "auth": "demo bearer",
+    "handler": "summary",
+    "parameters": {
+      "kind": "Kind",
+      "case_id": "str"
+    },
+    "response": "JSON",
+    "source": "backend/app/workflows.py#L65"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/cases/{kind}/{case_id}/decisions",
+    "auth": "demo bearer",
+    "handler": "timeline",
+    "parameters": {
+      "kind": "str",
+      "case_id": "str"
+    },
+    "response": "JSON",
+    "source": "backend/app/decisions.py#L41"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims",
+    "auth": "demo bearer",
+    "handler": "claims",
+    "parameters": {},
+    "response": "list[Claim]",
+    "source": "backend/app/claim_routes.py#L104"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/claims",
+    "auth": "demo bearer",
+    "handler": "create_claim",
+    "parameters": {
+      "body": "CreateClaim"
+    },
+    "response": "Claim",
+    "source": "backend/app/claim_routes.py#L74"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/claims/extract",
+    "auth": "demo bearer",
+    "handler": "extract",
+    "parameters": {
+      "data": "Extraction",
+      "x_allow_paid": "bool = Header(False)"
+    },
+    "response": "Conversation",
+    "source": "backend/app/harness.py#L404"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}",
+    "auth": "demo bearer",
+    "handler": "claim",
+    "parameters": {
+      "claim_id": "str"
+    },
+    "response": "Claim",
+    "source": "backend/app/claim_routes.py#L109"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/claims/{claim_id}",
+    "auth": "demo bearer",
+    "handler": "edit_claim",
+    "parameters": {
+      "claim_id": "str",
+      "body": "EditClaim"
+    },
+    "response": "Claim",
+    "source": "backend/app/claim_routes.py#L114"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}/checklist",
+    "auth": "demo bearer",
+    "handler": "checklist",
+    "parameters": {
+      "claim_id": "str"
+    },
+    "response": "list[ChecklistItem]",
+    "source": "backend/app/claim_routes.py#L120"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/claims/{claim_id}/documents",
+    "auth": "demo bearer",
+    "handler": "attach_placeholder",
+    "parameters": {
+      "claim_id": "str",
+      "body": "AttachPlaceholder"
+    },
+    "response": "Claim",
+    "source": "backend/app/claim_routes.py#L125"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/claims/{claim_id}/files/{slot}",
+    "auth": "demo bearer",
+    "handler": "remove",
+    "parameters": {
+      "claim_id": "str",
+      "slot": "str",
+      "revision": "int"
+    },
+    "response": "JSON",
+    "source": "backend/app/evidence.py#L99"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}/files/{slot}",
+    "auth": "demo bearer",
+    "handler": "download",
+    "parameters": {
+      "claim_id": "str",
+      "slot": "str"
+    },
+    "response": "JSON",
+    "source": "backend/app/evidence.py#L81"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/claims/{claim_id}/files/{slot}",
+    "auth": "demo bearer",
+    "handler": "upload",
+    "parameters": {
+      "claim_id": "str",
+      "slot": "str",
+      "revision": "int"
+    },
+    "response": "JSON",
+    "source": "backend/app/evidence.py#L65"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}/receipt",
+    "auth": "demo bearer",
+    "handler": "receipt",
+    "parameters": {
+      "claim_id": "str"
+    },
+    "response": "ClaimReceipt",
+    "source": "backend/app/claim_routes.py#L169"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}/review",
+    "auth": "demo bearer",
+    "handler": "review",
+    "parameters": {
+      "claim_id": "str"
+    },
+    "response": "ClaimReview",
+    "source": "backend/app/claim_routes.py#L131"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}/status",
+    "auth": "demo bearer",
+    "handler": "status",
+    "parameters": {
+      "claim_id": "str"
+    },
+    "response": "ClaimStatus",
+    "source": "backend/app/claim_routes.py#L154"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/claims/{claim_id}/submit",
+    "auth": "demo bearer",
+    "handler": "submit",
+    "parameters": {
+      "claim_id": "str",
+      "body": "SubmitClaim",
+      "idempotency_key": "str | None = Header(None)"
+    },
+    "response": "Claim",
+    "source": "backend/app/claim_routes.py#L139"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}/timeline",
+    "auth": "demo bearer",
+    "handler": "timeline",
+    "parameters": {
+      "claim_id": "str"
+    },
+    "response": "list[ClaimEvent]",
+    "source": "backend/app/claim_routes.py#L164"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/coaching/{kind}/{key}",
+    "auth": "demo bearer",
+    "handler": "coaching",
+    "parameters": {
+      "kind": "Literal['loan', 'session', 'ticket']",
+      "key": "str",
+      "style": "Literal['plain', 'short', 'step by step'] = 'plain'"
+    },
+    "response": "JSON",
+    "source": "backend/app/coaching.py#L38"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/coaching/{kind}/{key}",
+    "auth": "demo bearer",
+    "handler": "assist",
+    "parameters": {
+      "kind": "Literal['loan', 'session', 'claim', 'ticket']",
+      "key": "str",
+      "body": "Assist"
+    },
+    "response": "JSON",
+    "source": "backend/app/coaching.py#L140"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/demo/advance",
+    "auth": "demo bearer",
+    "handler": "advance",
+    "parameters": {
+      "body": "AdvanceClaim"
+    },
+    "response": "Claim",
+    "source": "backend/app/claim_routes.py#L177"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/demo/persona",
+    "auth": "public",
+    "handler": "get_demo_persona",
+    "parameters": {},
+    "response": "DemoPersonaResponse",
+    "source": "backend/app/main.py#L167"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/demo/persona/reset",
+    "auth": "public",
+    "handler": "reset_demo",
+    "parameters": {},
+    "response": "DemoPersonaResponse",
+    "source": "backend/app/main.py#L179"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/demo/reset",
+    "auth": "demo bearer",
+    "handler": "reset",
+    "parameters": {},
+    "response": "dict[str, bool]",
+    "source": "backend/app/auth.py#L78"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/health",
+    "auth": "public",
+    "handler": "health_check",
+    "parameters": {},
+    "response": "HealthResponse",
+    "source": "backend/app/main.py#L138"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/loans",
+    "auth": "demo bearer",
+    "handler": "history",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/loans.py#L174"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/loans",
+    "auth": "demo bearer",
+    "handler": "start",
+    "parameters": {
+      "body": "Start"
+    },
+    "response": "JSON",
+    "source": "backend/app/loans.py#L159"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/loans/{session_id}",
+    "auth": "demo bearer",
+    "handler": "read",
+    "parameters": {
+      "session_id": "UUID"
+    },
+    "response": "JSON",
+    "source": "backend/app/loans.py#L180"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/loans/{session_id}",
+    "auth": "demo bearer",
+    "handler": "act",
+    "parameters": {
+      "session_id": "UUID",
+      "body": "Action"
+    },
+    "response": "JSON",
+    "source": "backend/app/loans.py#L325"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/loans/{session_id}/context",
+    "auth": "demo bearer",
+    "handler": "get_context",
+    "parameters": {
+      "session_id": "str"
+    },
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L138"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/loans/{session_id}/summary",
+    "auth": "demo bearer",
+    "handler": "read",
+    "parameters": {
+      "session_id": "UUID"
+    },
+    "response": "JSON",
+    "source": "backend/app/loans.py#L180"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me/context",
+    "auth": "demo bearer",
+    "handler": "get_profile",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L79"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/me/context",
+    "auth": "demo bearer",
+    "handler": "configure",
+    "parameters": {
+      "data": "Profile"
+    },
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L73"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/me/context/sample",
+    "auth": "demo bearer",
+    "handler": "sample",
+    "parameters": {
+      "language": "Language = 'en'"
+    },
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L85"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me/dashboard",
+    "auth": "demo bearer",
+    "handler": "dashboard",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L201"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/me/dashboard/plan",
+    "auth": "demo bearer",
+    "handler": "save_plan",
+    "parameters": {
+      "data": "EmiPlan"
+    },
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L207"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/me/push/devices",
+    "auth": "demo bearer",
+    "handler": "register",
+    "parameters": {
+      "data": "Subscription"
+    },
+    "response": "JSON",
+    "source": "backend/app/push.py#L45"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/me/push/unsubscribe",
+    "auth": "demo bearer",
+    "handler": "unsubscribe",
+    "parameters": {
+      "data": "Device"
+    },
+    "response": "JSON",
+    "source": "backend/app/push.py#L63"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/offers",
+    "auth": "demo bearer",
+    "handler": "offers",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/loans.py#L88"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/offers/{offer_id}",
+    "auth": "demo bearer",
+    "handler": "disclosure",
+    "parameters": {
+      "offer_id": "str",
+      "version": "str | None = None"
+    },
+    "response": "JSON",
+    "source": "backend/app/loans.py#L93"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/policies",
+    "auth": "demo bearer",
+    "handler": "policies",
+    "parameters": {},
+    "response": "list[Policy]",
+    "source": "backend/app/claim_routes.py#L61"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/policies/{policy_id}",
+    "auth": "demo bearer",
+    "handler": "policy",
+    "parameters": {
+      "policy_id": "str"
+    },
+    "response": "Policy",
+    "source": "backend/app/claim_routes.py#L66"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": "demo bearer",
+    "handler": "create",
+    "parameters": {},
+    "response": "Conversation",
+    "source": "backend/app/harness.py#L410"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sessions/{session_id}",
+    "auth": "demo bearer",
+    "handler": "read",
+    "parameters": {
+      "session_id": "str"
+    },
+    "response": "Conversation",
+    "source": "backend/app/harness.py#L415"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sessions/{session_id}/messages",
+    "auth": "demo bearer",
+    "handler": "send",
+    "parameters": {
+      "session_id": "str",
+      "data": "Followup",
+      "x_allow_paid": "bool = Header(False)"
+    },
+    "response": "Conversation",
+    "source": "backend/app/harness.py#L420"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/speech/config",
+    "auth": "demo bearer",
+    "handler": "config",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/speech_routes.py#L51"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/speech/synthesize",
+    "auth": "bearer + live consent",
+    "handler": "synthesize",
+    "parameters": {
+      "body": "SpeechRequest",
+      "x_allow_paid": "bool = Header(False)"
+    },
+    "response": "Response",
+    "source": "backend/app/speech_routes.py#L131"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/speech/transcribe",
+    "auth": "bearer + live consent",
+    "handler": "transcribe",
+    "parameters": {
+      "file": "UploadFile",
+      "language": "Annotated[Language, Form()] = 'unknown'",
+      "x_allow_paid": "bool = Header(False)"
+    },
+    "response": "Transcript",
+    "source": "backend/app/speech_routes.py#L79"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/tickets",
+    "auth": "demo bearer",
+    "handler": "tickets",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/tickets.py#L335"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/tickets",
+    "auth": "demo bearer",
+    "handler": "prepare",
+    "parameters": {
+      "report": "Report"
+    },
+    "response": "JSON",
+    "source": "backend/app/tickets.py#L235"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/tickets/{ticket_id}",
+    "auth": "demo bearer",
+    "handler": "detail",
+    "parameters": {
+      "ticket_id": "UUID"
+    },
+    "response": "JSON",
+    "source": "backend/app/tickets.py#L258"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/tickets/{ticket_id}",
+    "auth": "demo bearer",
+    "handler": "edit",
+    "parameters": {
+      "ticket_id": "UUID",
+      "body": "Edit"
+    },
+    "response": "JSON",
+    "source": "backend/app/tickets.py#L274"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/tickets/{ticket_id}",
+    "auth": "demo bearer",
+    "handler": "transition",
+    "parameters": {
+      "ticket_id": "UUID",
+      "action": "Action"
+    },
+    "response": "JSON",
+    "source": "backend/app/tickets.py#L349"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/users/me",
+    "auth": "demo bearer",
+    "handler": "profile",
+    "parameters": {},
+    "response": "Profile",
+    "source": "backend/app/auth.py#L71"
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "auth": "public",
+    "handler": "health_check",
+    "parameters": {},
+    "response": "HealthResponse",
+    "source": "backend/app/main.py#L138"
+  }
+]
