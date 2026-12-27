@@ -21,6 +21,7 @@ os.environ.setdefault("SPEECH_PROVIDER_MODE", "mock")
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+from ai_eval.projection_fixture import api_budget  # noqa: E402
 from app.main import app  # noqa: E402
 
 
@@ -72,10 +73,7 @@ def dump_all() -> list[Path]:
             {
                 "utterance": "Agar barish se 3 din kaam band raha toh EMI bhar paunga kya?",
                 "language": "hinglish",
-                "avg_daily_earnings_paise": 85000,
-                "weekly_earnings_paise": 595000,
-                "upcoming_emi_paise": 270000,
-                "cash_before_emi_paise": 340000,
+                **api_budget(),
             },
         ),
         (
@@ -114,8 +112,9 @@ def dump_all() -> list[Path]:
             {
                 "user_consented": True,
                 "fraud_loss_paise": 150000,
-                "accident_downtime_days": 2,
-                "savings_buffer_paise": 340000,
+                **api_budget(),
+                "missed_planned_workdays": 2,
+                "loss_already_in_balance": False,
                 "language": "hinglish",
             },
         ),
