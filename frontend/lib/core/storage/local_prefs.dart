@@ -51,7 +51,7 @@ enum SaathiLanguage {
   static SaathiLanguage fromCode(String? code) {
     return SaathiLanguage.values.firstWhere(
       (lang) => lang.code == code,
-      orElse: () => SaathiLanguage.hinglish,
+      orElse: () => SaathiLanguage.english,
     );
   }
 }
