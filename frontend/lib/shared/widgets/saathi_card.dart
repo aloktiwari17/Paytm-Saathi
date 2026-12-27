@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:saathi/core/theme/app_colors.dart';
 import 'package:saathi/core/theme/app_spacing.dart';
 
-/// Standard Saathi card with subtle border and optional tap handler.
+/// Paper surface with semantic selection and optional tap handler.
 class SaathiCard extends StatelessWidget {
   const SaathiCard({
     super.key,
@@ -23,10 +23,15 @@ class SaathiCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final content = Padding(padding: padding, child: child);
     return Material(
-      color: backgroundColor,
+      color: backgroundColor == AppColors.surface
+          ? Theme.of(context).colorScheme.surfaceContainer
+          : backgroundColor == AppColors.warningBg
+          ? Theme.of(context).colorScheme.surfaceContainerHigh
+          : Theme.of(context).brightness == Brightness.dark
+          ? Theme.of(context).colorScheme.primary.withValues(alpha: .15)
+          : backgroundColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        side: BorderSide(color: borderColor, width: 1),
       ),
       clipBehavior: Clip.antiAlias,
       child: onTap != null ? InkWell(onTap: onTap, child: content) : content,

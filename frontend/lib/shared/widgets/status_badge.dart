@@ -23,7 +23,7 @@ class StatusBadge extends StatelessWidget {
       StatusTone.success => (AppColors.successBg, AppColors.success),
       StatusTone.warning => (AppColors.warningBg, AppColors.warning),
       StatusTone.emergency => (AppColors.emergencyBg, AppColors.emergency),
-      StatusTone.info => (const Color(0xFFEFF6FF), AppColors.primaryBlue),
+      StatusTone.info => (const Color(0xFFF2EBD6), AppColors.primaryBlue),
       StatusTone.neutral => (AppColors.surfaceWarm, AppColors.textSecondary),
     };
 
@@ -32,7 +32,6 @@ class StatusBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        border: Border.all(color: fg.withValues(alpha: 0.25)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -41,10 +40,12 @@ class StatusBadge extends StatelessWidget {
             Icon(icon, size: 13, color: fg),
             const SizedBox(width: 4),
           ],
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall
-                ?.copyWith(color: fg, fontWeight: FontWeight.w600),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall
+                  ?.copyWith(color: fg, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),
