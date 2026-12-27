@@ -25,6 +25,9 @@ class InsuranceClaimForm(BaseModel):
 class InsuranceIntakeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    expected_revision: int | None = Field(default=None, ge=0)
+    persist: bool = False
+    session_id: str | None = None
     utterance: str = Field(..., min_length=1, max_length=3000)
     language: str = "auto"
     current_form: InsuranceClaimForm | None = None
@@ -34,6 +37,11 @@ class InsuranceIntakeRequest(BaseModel):
 
 
 class InsuranceIntakeResponse(BaseModel):
+    action: str | None = None
+    field_states: dict[str,str] = {}
+    session_id: str | None = None
+    revision: int | None = None
+    claim_fields: dict[str, str] | None = None
     updated_form: InsuranceClaimForm
     missing_required: list[str] = Field(default_factory=list)
     missing_optional: list[str] = Field(default_factory=list)
