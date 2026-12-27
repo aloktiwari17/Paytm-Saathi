@@ -142,7 +142,7 @@ def test_offline_emergency_works_without_llm_or_network() -> None:
 # ---------------------------------------------------------------------------
 # 2. Live Provider Integration Tests (run when API keys exist; skipped otherwise)
 # ---------------------------------------------------------------------------
-@pytest.mark.skipif(not os.getenv("GEMINI_API_KEY"), reason="GEMINI_API_KEY not set (NOT_RUN)")
+@pytest.mark.skipif(os.getenv("RUN_LIVE_TESTS") != "1" or not os.getenv("GEMINI_API_KEY"), reason="Live Gemini disabled")
 def test_live_gemini_multimodal_kfs_and_unseen_fraud_and_insurance() -> None:
     asyncio.run(_run_live_gemini())
 
@@ -209,7 +209,7 @@ async def _run_live_gemini() -> None:
     assert ss_res["risk_tier"] == FraudRiskTier.HIGH_RISK
 
 
-@pytest.mark.skipif(not os.getenv("SARVAM_API_KEY"), reason="SARVAM_API_KEY not set (NOT_RUN)")
+@pytest.mark.skipif(os.getenv("RUN_LIVE_TESTS") != "1" or not os.getenv("SARVAM_API_KEY"), reason="Live Sarvam disabled")
 def test_live_sarvam_tts_and_asr_roundtrip() -> None:
     asyncio.run(_run_live_sarvam())
 
@@ -229,7 +229,7 @@ async def _run_live_sarvam() -> None:
     assert asr.is_mock is False
 
 
-@pytest.mark.skipif(not os.getenv("OPENAI_API_KEY"), reason="OPENAI_API_KEY not set (NOT_RUN)")
+@pytest.mark.skipif(os.getenv("RUN_LIVE_TESTS") != "1" or not os.getenv("OPENAI_API_KEY"), reason="Live OpenAI disabled")
 def test_live_openai_health_check() -> None:
     asyncio.run(_run_live_openai())
 
