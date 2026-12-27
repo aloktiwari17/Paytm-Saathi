@@ -644,6 +644,7 @@ def generate_kfs_dataset(seed: int = 42) -> list[dict[str, Any]]:
 
 
 def generate_whatif_dataset(seed: int = 42) -> list[dict[str, Any]]:
+    from ai_eval.projection_fixture import example_budget
     rng = random.Random(seed)
     rows: list[dict[str, Any]] = []
     amts = [500, 800, 1200, 1500, 2000]
@@ -663,7 +664,7 @@ def generate_whatif_dataset(seed: int = 42) -> list[dict[str, Any]]:
             ]:
                 rows.append(
                     {
-                        "id": f"wi_{idx:03d}",
+                        "id": f"wi_{idx:03d}", "budget":example_budget(),
                         "language": lang,
                         "utterance": tpl,
                         "gold": {
@@ -678,7 +679,7 @@ def generate_whatif_dataset(seed: int = 42) -> list[dict[str, Any]]:
         for pct in pcts:
             rows.append(
                 {
-                    "id": f"wi_{idx:03d}",
+                    "id": f"wi_{idx:03d}", "budget":example_budget(),
                     "language": "hinglish",
                     "utterance": f"Agar meri weekly kamai {pct}% kam ho gayi toh kitna shortfall hoga?",
                     "gold": {
@@ -693,7 +694,7 @@ def generate_whatif_dataset(seed: int = 42) -> list[dict[str, Any]]:
         for d in days_list:
             rows.append(
                 {
-                    "id": f"wi_{idx:03d}",
+                    "id": f"wi_{idx:03d}", "budget":example_budget(),
                     "language": "hinglish",
                     "utterance": f"Agar maine {d} din kaam nahi kiya toh kya EMI bhar paunga?",
                     "gold": {"days_off": d, "direction": "decrease", "scope": "days_off"},
@@ -704,7 +705,7 @@ def generate_whatif_dataset(seed: int = 42) -> list[dict[str, Any]]:
         amt = rng.choice(amts)
         rows.append(
             {
-                "id": f"wi_{idx:03d}",
+                "id": f"wi_{idx:03d}", "budget":example_budget(),
                 "language": "en",
                 "utterance": f"What if I earn ₹{amt:,} extra bonus this week?",
                 "gold": {

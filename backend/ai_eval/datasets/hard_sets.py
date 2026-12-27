@@ -2425,11 +2425,12 @@ def build_complaint_extract_hard() -> list[dict[str, Any]]:
 
 def build_whatif_hard() -> list[dict[str, Any]]:
     """80 independent what-if financial scenarios across all 5 languages (single + combined)."""
+    from ai_eval.projection_fixture import example_budget
     rows: list[dict[str, Any]] = []
     idx = 0
 
     def add(
-        utterance: str, language: str, expected_types: list[str], expected_combined_delta_paise: int
+        utterance: str, language: str, expected_types: list[str], expected_scenario_difference_paise: int
     ) -> None:
         nonlocal idx
         idx += 1
@@ -2440,11 +2441,13 @@ def build_whatif_hard() -> list[dict[str, Any]]:
                 "language": language,
                 "utterance": utterance,
                 "expected_types": expected_types,
-                "expected_combined_delta_paise": expected_combined_delta_paise,
+                "budget":example_budget(scheduled=7,nonwork_cost=48000),
+                "expected_scenario_difference_paise": expected_scenario_difference_paise,
             }
         )
 
-    # Persona seed: daily_avg=85000, weekly_avg=595000, cash=340000, emi=270000
+    # This fixture explicitly schedules seven shifts and equal spending on both day types.
+    # A percentage drop applies only to shifts still worked.
     cases = [
         # Single-factor: days off (1, 2, 3, 4 days across 5 languages)
         ("agar 2 din kaam nahi kiya toh kya hoga?", "hinglish", ["days_off"], -170000),
@@ -2590,13 +2593,13 @@ def build_whatif_hard() -> list[dict[str, Any]]:
             "agar 20% kam kamaya aur 2 din kaam nahi kiya",
             "hinglish",
             ["income_drop_percent", "days_off"],
-            -289000,
+            -255000,
         ),
         (
             "agar 10% kam kamaya aur 1 din chutti li",
             "hinglish",
             ["income_drop_percent", "days_off"],
-            -144500,
+            -136000,
         ),
         (
             "agar 2 din kaam nahi kiya aur bike repair mein ₹1,000 kharch ho gaya",
@@ -2620,7 +2623,7 @@ def build_whatif_hard() -> list[dict[str, Any]]:
             "What if I earn 20% less and miss 2 days of work?",
             "en",
             ["income_drop_percent", "days_off"],
-            -289000,
+            -255000,
         ),
         (
             "What if income drops by 10% and I have a ₹1,000 repair expense?",
@@ -2638,7 +2641,7 @@ def build_whatif_hard() -> list[dict[str, Any]]:
             "What if earnings drop by 15% and I miss 1 day of work?",
             "en",
             ["income_drop_percent", "days_off"],
-            -174250,
+            -161500,
         ),
         (
             "What if I earn ₹1,000 less and spend ₹500 on medicine?",
@@ -2650,7 +2653,7 @@ def build_whatif_hard() -> list[dict[str, Any]]:
             "अगर 20% कम कमाया और 2 दिन काम नहीं किया तो क्या होगा?",
             "hi",
             ["income_drop_percent", "days_off"],
-            -289000,
+            -255000,
         ),
         (
             "अगर 1 दिन छुट्टी ली और बाइक रिपेयर में ₹1,000 खर्च हुए?",
@@ -2674,7 +2677,7 @@ def build_whatif_hard() -> list[dict[str, Any]]:
             "जर 20% कमी कमाई झाली आणि 2 दिवस काम केले नाही तर?",
             "mr",
             ["income_drop_percent", "days_off"],
-            -289000,
+            -255000,
         ),
         (
             "जर 1 दिवस सुट्टी घेतली आणि बाईक रिपेअरसाठी ₹1,000 खर्च आला तर?",
@@ -2692,7 +2695,7 @@ def build_whatif_hard() -> list[dict[str, Any]]:
             "Jar 20% kami kamai jhali ani 2 divas kam nahi kele tar?",
             "romanized_mr",
             ["income_drop_percent", "days_off"],
-            -289000,
+            -255000,
         ),
         (
             "Jar 1 divas sutti ghetli ani ₹1,000 bike repair kharch aala tar?",
