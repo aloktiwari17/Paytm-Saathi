@@ -1,3 +1,4 @@
+import 'package:saathi/core/theme/safar_art.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:saathi/core/theme/app_colors.dart';
@@ -25,7 +26,7 @@ class PlaceholderFeatureScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: SafarTitle(6, title)),
       body: Padding(
         padding: AppSpacing.screenPadding,
         child: Column(
