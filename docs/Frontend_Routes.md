@@ -37,21 +37,19 @@ Generated from route declarations. [Screen flows and payloads](Frontend_API.md).
 |PATCH|`/api/v1/claims/{claim_id}`|demo bearer|claim_id: str, body: EditClaim|Claim|[edit_claim](../backend/app/claim_routes.py#L114)|
 |GET|`/api/v1/claims/{claim_id}/checklist`|demo bearer|claim_id: str|list[ChecklistItem]|[checklist](../backend/app/claim_routes.py#L120)|
 |POST|`/api/v1/claims/{claim_id}/documents`|demo bearer|claim_id: str, body: AttachPlaceholder|Claim|[attach_placeholder](../backend/app/claim_routes.py#L125)|
-|DELETE|`/api/v1/claims/{claim_id}/files/{slot}`|demo bearer|claim_id: str, slot: str, revision: int|JSON|[remove](../backend/app/evidence.py#L99)|
-|GET|`/api/v1/claims/{claim_id}/files/{slot}`|demo bearer|claim_id: str, slot: str|JSON|[download](../backend/app/evidence.py#L81)|
-|PUT|`/api/v1/claims/{claim_id}/files/{slot}`|demo bearer|claim_id: str, slot: str, revision: int|JSON|[upload](../backend/app/evidence.py#L65)|
 |GET|`/api/v1/claims/{claim_id}/receipt`|demo bearer|claim_id: str|ClaimReceipt|[receipt](../backend/app/claim_routes.py#L169)|
 |GET|`/api/v1/claims/{claim_id}/review`|demo bearer|claim_id: str|ClaimReview|[review](../backend/app/claim_routes.py#L131)|
 |GET|`/api/v1/claims/{claim_id}/status`|demo bearer|claim_id: str|ClaimStatus|[status](../backend/app/claim_routes.py#L154)|
 |POST|`/api/v1/claims/{claim_id}/submit`|demo bearer|claim_id: str, body: SubmitClaim, idempotency_key: str &#124; None = Header(None)|Claim|[submit](../backend/app/claim_routes.py#L139)|
 |GET|`/api/v1/claims/{claim_id}/timeline`|demo bearer|claim_id: str|list[ClaimEvent]|[timeline](../backend/app/claim_routes.py#L164)|
 |GET|`/api/v1/coaching/{kind}/{key}`|demo bearer|kind: Literal['loan', 'session', 'ticket'], key: str, style: Literal['plain', 'short', 'step by step'] = 'plain'|JSON|[coaching](../backend/app/coaching.py#L38)|
-|POST|`/api/v1/coaching/{kind}/{key}`|demo bearer|kind: Literal['loan', 'session', 'claim', 'ticket'], key: str, body: Assist|JSON|[assist](../backend/app/coaching.py#L140)|
+|POST|`/api/v1/coaching/{kind}/{key}`|demo bearer|kind: Literal['loan', 'session', 'claim', 'ticket'], key: str, body: Assist|JSON|[assist](../backend/app/coaching.py#L131)|
 |POST|`/api/v1/demo/advance`|demo bearer|body: AdvanceClaim|Claim|[advance](../backend/app/claim_routes.py#L177)|
-|GET|`/api/v1/demo/persona`|public|—|DemoPersonaResponse|[get_demo_persona](../backend/app/main.py#L167)|
-|POST|`/api/v1/demo/persona/reset`|public|—|DemoPersonaResponse|[reset_demo](../backend/app/main.py#L179)|
+|GET|`/api/v1/demo/persona`|public|—|DemoPersonaResponse|[get_demo_persona](../backend/app/main.py#L162)|
+|POST|`/api/v1/demo/persona/reset`|public|—|DemoPersonaResponse|[reset_demo](../backend/app/main.py#L174)|
 |POST|`/api/v1/demo/reset`|demo bearer|—|dict[str, bool]|[reset](../backend/app/auth.py#L78)|
-|GET|`/api/v1/health`|public|—|HealthResponse|[health_check](../backend/app/main.py#L138)|
+|GET|`/api/v1/health`|public|—|HealthResponse|[health_check](../backend/app/main.py#L133)|
+|GET|`/api/v1/health`|public|—|HealthResponse|[health_check](../backend/app/main.py#L133)|
 |GET|`/api/v1/loans`|demo bearer|—|JSON|[history](../backend/app/loans.py#L174)|
 |POST|`/api/v1/loans`|demo bearer|body: Start|JSON|[start](../backend/app/loans.py#L159)|
 |GET|`/api/v1/loans/{session_id}`|demo bearer|session_id: UUID|JSON|[read](../backend/app/loans.py#L180)|
@@ -61,10 +59,6 @@ Generated from route declarations. [Screen flows and payloads](Frontend_API.md).
 |GET|`/api/v1/me/context`|demo bearer|—|JSON|[get_profile](../backend/app/context_tools.py#L79)|
 |PUT|`/api/v1/me/context`|demo bearer|data: Profile|JSON|[configure](../backend/app/context_tools.py#L73)|
 |POST|`/api/v1/me/context/sample`|demo bearer|language: Language = 'en'|JSON|[sample](../backend/app/context_tools.py#L85)|
-|GET|`/api/v1/me/dashboard`|demo bearer|—|JSON|[dashboard](../backend/app/context_tools.py#L201)|
-|PUT|`/api/v1/me/dashboard/plan`|demo bearer|data: EmiPlan|JSON|[save_plan](../backend/app/context_tools.py#L207)|
-|PUT|`/api/v1/me/push/devices`|demo bearer|data: Subscription|JSON|[register](../backend/app/push.py#L45)|
-|POST|`/api/v1/me/push/unsubscribe`|demo bearer|data: Device|JSON|[unsubscribe](../backend/app/push.py#L63)|
 |GET|`/api/v1/offers`|demo bearer|—|JSON|[offers](../backend/app/loans.py#L88)|
 |GET|`/api/v1/offers/{offer_id}`|demo bearer|offer_id: str, version: str &#124; None = None|JSON|[disclosure](../backend/app/loans.py#L93)|
 |GET|`/api/v1/policies`|demo bearer|—|list[Policy]|[policies](../backend/app/claim_routes.py#L61)|
@@ -81,4 +75,3 @@ Generated from route declarations. [Screen flows and payloads](Frontend_API.md).
 |PATCH|`/api/v1/tickets/{ticket_id}`|demo bearer|ticket_id: UUID, body: Edit|JSON|[edit](../backend/app/tickets.py#L274)|
 |POST|`/api/v1/tickets/{ticket_id}`|demo bearer|ticket_id: UUID, action: Action|JSON|[transition](../backend/app/tickets.py#L349)|
 |GET|`/api/v1/users/me`|demo bearer|—|Profile|[profile](../backend/app/auth.py#L71)|
-|GET|`/health`|public|—|HealthResponse|[health_check](../backend/app/main.py#L138)|

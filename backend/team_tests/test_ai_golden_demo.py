@@ -6,7 +6,6 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from ai_eval.projection_fixture import api_budget
 import pytest
 from fastapi.testclient import TestClient
 
@@ -143,7 +142,7 @@ def _build_replayed_live_client(monkeypatch: pytest.MonkeyPatch) -> TestClient:
 
     monkeypatch.setattr(httpx, "AsyncClient", _factory)
     app = create_app(
-        settings=Settings(ai_provider_mode="gemini", speech_provider_mode="sarvam", speech_daily_request_limit=10),
+        settings=Settings(ai_provider_mode="gemini", speech_provider_mode="sarvam"),
         ai_provider=GeminiProvider(api_key="replay-key", model="gemini-replay", timeout_s=5.0),
         speech_provider=SarvamSpeechProvider(api_key="replay-sarvam-key", timeout_s=5.0),
     )
@@ -296,15 +295,13 @@ def test_golden_09_loan_kfs_extract_and_arithmetic_validation(golden_client: Tes
 def test_golden_10_loan_whatif_combined_scenario(golden_client: TestClient) -> None:
     r = golden_client.post(
         "/api/v1/ai/loan/whatif",
-        json={**api_budget(), "utterance": "agar 20% kam kamaya aur 2 din kaam nahi kiya", "language": "hinglish"},
+        json={"utterance": "agar 20% kam kamaya aur 2 din kaam nahi kiya", "language": "hinglish"},
     )
     assert r.status_code == 200
     body = r.json()
     assert body["combined_result"] is not None
-    assert body["combined_result"]["current_balance_paise"] == 340000
-    assert body["combined_result"]["foregone_income_paise"] == 170000
-    assert body["combined_result"]["scenario_difference_paise"] == -255000
-    assert body["combined_result"]["shortfall_paise"] == 185000
+    assert body["combined_result"]["delta_applied_paise"] == -289000
+    assert body["combined_result"]["shortfall_paise"] == 219000
     assert body["numbers_verified"] is True
 
 
@@ -329,10 +326,6 @@ def test_golden_11_loan_teachback_strict_grading(golden_client: TestClient) -> N
 
 
 def test_golden_12_speech_transcribe_and_synthesize(golden_client: TestClient) -> None:
-    from app import store
-    store.init_db()
-    token = golden_client.post("/api/v1/auth/demo").json()["access_token"]
-    golden_client.headers.update({"Authorization": f"Bearer {token}", "X-Allow-Paid": "true"})
     r_asr = golden_client.post(
         "/api/v1/ai/speech/transcribe",
         files={"audio": ("sample.wav", b"RIFF\x24\x00\x00\x00WAVEfmt ", "audio/wav")},
@@ -352,11 +345,10 @@ def test_golden_12_speech_transcribe_and_synthesize(golden_client: TestClient) -
 def test_golden_13_twin_impact_and_complaint_draft(golden_client: TestClient) -> None:
     r_twin = golden_client.post(
         "/api/v1/ai/twin/impact",
-        json={**api_budget(), "user_consented": True, "fraud_loss_paise": 150000,
-              "loss_already_in_balance": False, "missed_planned_workdays": 0, "language": "hinglish"},
+        json={"user_consented": True, "fraud_loss_paise": 150000, "language": "hinglish"},
     )
     assert r_twin.status_code == 200
-    assert r_twin.json()["projected_balance_paise"] == 190000
+    assert r_twin.json()["projected_cash_after_impact_paise"] == 190000
 
     r_comp = golden_client.post(
         "/api/v1/ai/fraud/complaint/extract",

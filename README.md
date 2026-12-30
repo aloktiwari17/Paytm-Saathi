@@ -1,51 +1,45 @@
 # Paytm Saathi
 
-Saathi is a multilingual Flutter demo for gig workers. A rider can review earnings and an EMI plan, compare loan scenarios, save a simulated insurance claim, check a suspicious message and follow a support ticket. The interface supports English, Hindi, Marathi and Hinglish.
+## Unified backend
 
-Use fictional details and documents. This demo does not initiate payments, approve credit, settle claims or file complaints. Never enter real credentials, OTPs or payment PINs.
-
-## Run the backend
-
-Use Python 3.13 and a virtual environment. From the repository root, run the following in PowerShell.
+Both Flutter projects use the same API at `http://127.0.0.1:8000/api/v1`.
+Run these commands from `backend/` with the backend virtual environment active.
 
 ```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python setup_env.py
 python fetch_ocr.py
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-On macOS or Linux, activate the environment with `source .venv/bin/activate`. The setup script generates a local JWT secret in `backend/.env`. It can also move an existing Sarvam key from the root `.env` into the private backend file. Keep keys out of Git. The OCR setup downloads and checks the model files used for local image extraction. You can skip it for text-only development.
+See the [interactive API](http://127.0.0.1:8000/docs), [insurance setup](backend/README.md),
+[team client](README.team.md) and [OCR results](backend/evaluation/ocr.md).
+`app.team_main:app` is a compatibility import for the same server.
 
-[Health](http://127.0.0.1:8000/api/v1/health) and [interactive API docs](http://127.0.0.1:8000/docs) are available once startup finishes. AI and speech default to mock mode. The server applies numbered migrations on startup. Keep `DATABASE_URL` for rider sessions and `TEAM_DATABASE_URL` for the sample persona on separate SQLite files. Their defaults are `backend/saathi.db` and `backend/saathi_dev.db` when launched as shown.
+- Use `POST /auth/demo` and a bearer token for advanced insurance sessions, extraction and claims. The stateless `/ai/insurance/*` endpoints remain available to existing clients.
+- Use `/ai/loan/*` and `/ai/fraud/*` for team workflows. The team Flutter client in `frontend/` accepts `--dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1`.
+- Insurance uses `backend/.env` and `DATABASE_URL` (default `saathi.db`). Team providers default to mock and take their settings from `backend/.env.team` or process variables. Use `TEAM_DATABASE_URL` for the persona database (default `saathi_dev.db`). Keep both URLs distinct. Older team configurations using `DATABASE_URL` should rename that key.
+- Run `python -m pytest tests team_tests` from the backend. Paid team tests require an explicit `RUN_LIVE_TESTS=1` and the relevant key. Train missing optional local fraud and intent weights with `python -m app.ai.models.train_models` on a fresh checkout. This regenerates the model card and held-out split.
 
-## Run Flutter
+## Insurance client
 
-In a second terminal at the repository root, use a Flutter SDK compatible with [pubspec.yaml](frontend/pubspec.yaml).
+Responsive Flutter client for the simulated accident-insurance claim journey.
+The generated project targets Android and web, including mobile and desktop
+browser layouts.
 
-```sh
-cd frontend
-flutter pub get
-flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1
-```
+## Local setup
 
-The [client configuration](frontend/lib/core/config/env_config.dart) uses the same URL for web by default and 10.0.2.2 for the Android emulator. Start in [frontend/lib/main.dart](frontend/lib/main.dart). The [React preview](saathi-react/README.md) is an independent design study with local sample data.
+1. Start the [insurance backend](backend/README.md).
+2. Use http://localhost:8000/api/v1 for the local API.
+3. Run `flutter pub get`.
+4. Run `flutter run -d chrome` for web or select an Android device.
 
-## Verify the checkout
+The Flutter SDK used to initialize this project is located at:
 
-- From `backend`, run `python -m pytest -q`. Tests use temporary databases. Live-provider tests require explicit opt-in and credentials. Use `python export_frontend_routes.py` after route changes.
-- From `frontend`, run `flutter test` and `flutter build web --no-web-resources-cdn`.
-- For a manual smoke check, open Home, review and save a sample EMI plan, reload it, then open My cases. Keep today's confirmed balance separate from estimates. A missed shift removes estimated pay from the projection without debiting confirmed funds.
+`E:\DOWNLOADS\WEB-DOWNLOADS\Applications\flutter-3.50.0`
 
-## Implementation guides
-
-- [Flutter design](docs/design.md), [component studies](docs/component-reference.md) and [earlier control inventory](docs/ui-audit/controls.md)
-- [Screen workflows](docs/Frontend_API.md), [HTTP route index](docs/Frontend_Routes.md) and [database map](docs/Flutter_Backend_Database_Map.md)
-- [Backend setup and extraction](backend/README.md), [document and push configuration](docs/Documents_and_Push.md) and [AI integration](docs/ai-integration.md)
-- [Training and evaluation](training/README.md) and [GRPO plan](GRPO_Implementation_Plan.md). Training is optional and runs separately from the application.
+The Flutter starter has no API wiring yet. Flutter does not bundle the root
+`.env`. Keep provider credentials exclusively in `backend/.env`.
 
 ## AI/ML Benchmarks & Verification
 ```bash

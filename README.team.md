@@ -1,7 +1,7 @@
 # Saathi — Multilingual AI Financial Companion for Indian Gig Workers
 
 **Team:** Bit Logger  
-This is the original team overview. Follow the [current setup and verification steps](README.md) for the integrated application.
+**Current Phase:** Phase 1 — Runnable Foundation
 
 Saathi is a standalone, mobile-first financial assistance simulation designed for Indian gig workers (delivery partners, ride-hailing drivers, and irregular-income earners). It supports **English**, **Hindi**, **Marathi**, and **Hinglish** across three pillars:
 

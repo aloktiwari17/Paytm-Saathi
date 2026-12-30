@@ -6,7 +6,6 @@ import wave
 from pathlib import Path
 
 from fastapi import FastAPI
-from ai_eval.projection_fixture import api_budget
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw
 
@@ -196,7 +195,7 @@ def test_e2e_all_nine_application_flows_via_http_api(client: TestClient) -> None
     # 8. Deterministic EMI shortfall what-if calculation
     r_wi = client.post(
         "/api/v1/ai/loan/whatif",
-        json={**api_budget(),
+        json={
             "utterance": "Agar iss hafte 1200 kam kamaya toh kya EMI bhar paunga?",
             "language": "hinglish",
         },
@@ -206,17 +205,14 @@ def test_e2e_all_nine_application_flows_via_http_api(client: TestClient) -> None
     assert wi_body["results"][0]["shortfall_paise"] >= 0
 
     # 9. Offline emergency guidance works with ALL external LLM/speech providers failing (no silent mock fallback!)
-    token = client.post("/api/v1/auth/demo").json()["access_token"]
     outage_app = FastAPI()
     outage_app.include_router(
         build_ai_router(
             settings=Settings(
-                ai_provider_mode="gemini", speech_provider_mode="sarvam", environment="production",
-                speech_daily_request_limit=5
+                ai_provider_mode="gemini", speech_provider_mode="sarvam", environment="production"
             ),
             ai_provider=_FailingLiveAIProvider(),
             speech_provider=_FailingLiveSpeechProvider(),
-            app=outage_app,
         ),
         prefix="/api/v1",
     )
@@ -236,7 +232,6 @@ def test_e2e_all_nine_application_flows_via_http_api(client: TestClient) -> None
         assert r_deg.json()["meta"]["is_mock"] is False
 
         # Live speech outage returns retryable error envelope (never silent mock!)
-        outage_client.headers.update({"Authorization": f"Bearer {token}", "X-Allow-Paid": "true"})
         r_sp_err = outage_client.post(
             "/api/v1/ai/speech/transcribe",
             files={"audio": ("clip.wav", _make_dummy_wav(), "audio/wav")},

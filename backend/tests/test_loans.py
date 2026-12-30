@@ -3,7 +3,6 @@ from uuid import uuid4
 
 import pytest
 
-from ai_eval.projection_fixture import session_budget
 from app import loans
 from test_api import client, login
 
@@ -16,13 +15,13 @@ def begin(c, language="en", index=0):
     return "/api/v1/loans/"+doc["id"]
 
 
-@pytest.mark.parametrize("language,text", [
-    ("en","earn ₹1,200 less"),
-    ("hi","₹१२०० कम कमाई"),
-    ("mr","₹१२०० कमी उत्पन्न"),
-    ("hinglish","Agar iss hafte ₹1,200 kam kamaun"),
+@pytest.mark.parametrize("language,text,cash", [
+    ("en","earn ₹1,200 less","3400"),
+    ("hi","₹१२०० कम कमाई","३४००"),
+    ("mr","₹१२०० कमी उत्पन्न","₹३४००"),
+    ("hinglish","Agar iss hafte ₹1,200 kam kamaun","₹3400"),
 ])
-def test_loan_flow(client,language,text,monkeypatch):
+def test_loan_flow(client,language,text,cash,monkeypatch):
     owner,other = login(client),login(client)
     client.headers.update(owner)
     path = begin(client,language)
@@ -34,13 +33,11 @@ def test_loan_flow(client,language,text,monkeypatch):
     act("confirm",1,409,confirmed=True)
     act("explain",1)
     act("scenario",2,422,text=text)
-    draft=act("scenario",2,text=text,source="reviewed_voice",**session_budget())
-    assert draft["result"] is None and draft["scenario"]["plan"]["current_balance_paise"]==340000
+    draft=act("scenario",2,text=text,cash=cash,source="reviewed_voice")
+    assert draft["result"] is None and draft["scenario"]["cash_before_emi_paise"]==340000
     act("confirm",3,409)
     doc=act("confirm",3,confirmed=True)
-    assert doc["result"]["current_balance_paise"]==340000
-    assert doc["result"]["balance_as_of"]==draft["scenario"]["plan"]["balance_as_of"]
-    assert doc["result"]["projected_balance_paise"]==220000
+    assert doc["result"]["projected_cash_paise"]==220000
     assert doc["result"]["shortfall_paise"]==50000
     act("confirm",3,409,confirmed=True)
     act("teach_back",4)
@@ -66,16 +63,13 @@ def test_incomplete_offer_and_zero(client,monkeypatch):
     partial=begin(client,index=1)
     assert client.get(partial).json()["offer"]["first_due_date"] is None
     assert client.post(partial,json=dict(action="explain",revision=1)).status_code==200
-    assert client.post(partial,json=dict(action="scenario",revision=2,text="₹1200 less",**session_budget(0))).status_code==409
+    assert client.post(partial,json=dict(action="scenario",revision=2,text="₹1200 less",cash="0")).status_code==409
     assert client.post(full,json=dict(action="explain",revision=1)).status_code==200
-    client.post(full,json=dict(action="scenario",revision=2,text="₹1200 less",**session_budget(0)))
+    client.post(full,json=dict(action="scenario",revision=2,text="₹1200 less",cash="0"))
     result=client.post(full,json=dict(action="confirm",revision=3,confirmed=True)).json()["result"]
-    assert result["projected_balance_paise"]==-120000 and result["shortfall_paise"]==390000
+    assert result["projected_cash_paise"]==-120000 and result["shortfall_paise"]==390000
     legacy=client.post("/api/v1/ai/loan/whatif",json=dict(utterance="₹1200 less",cash_before_emi_paise=0))
-    assert legacy.status_code == 422
-    missing=client.post("/api/v1/ai/loan/whatif",json=dict(utterance="₹1200 less"))
-    assert missing.json()["clarification_field"] == "current_balance_paise"
-    assert not missing.json()["results"]
+    assert legacy.json()["results"][0]["available_cash_before_paise"]==0
     later=loans.now()+timedelta(days=370)
     monkeypatch.setattr(loans,"now",lambda:later)
     assert client.post(full,json=dict(action="teach_back",revision=4)).status_code==409

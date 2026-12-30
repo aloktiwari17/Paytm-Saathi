@@ -38,12 +38,12 @@ def test_tools(monkeypatch):
         return {"name":name,"arguments":{"field":"impact","style":"context"}}
     monkeypatch.setattr(groq,"interpret",fake)
     s=answer(harness.blank("en-IN"),"My bike slipped in Kanpur at 14:30. Repairs cost ₹650.",True)
-    assert s["next_field"]=="incident_date" and "Kanpur" in s["reply"]
-    assert s["provider_calls"]==1 and "medical_expense" not in s["fields"]
+    assert s["next_field"]=="impact" and "Kanpur" in s["reply"]
+    assert s["provider_calls"]==2 and "medical_expense" not in s["fields"]
     assert s["tools_used"][-1]=="ask_user"
-    answer(s,"2025-01-01",True)
-    assert s["provider_calls"]==0 and s["next_field"]=="impact"
     answer(s,"No injury",True)
+    assert s["provider_calls"]==0 and s["next_field"]=="incident_date"
+    answer(s,"2025-01-01",True)
     assert s["action"]=="review" and s["requires_confirmation"]
 
 

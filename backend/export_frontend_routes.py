@@ -6,16 +6,12 @@ root=Path(__file__).resolve().parent
 dest=root.parent/'docs'
 dest.mkdir(exist_ok=True)
 routes=[]
-for mod in ['main','auth','push','evidence','claim_routes','harness','speech_routes','tickets','loans','workflows','context_tools','decisions','coaching',
+for mod in ['main','auth','claim_routes','harness','speech_routes','tickets','loans','workflows','context_tools','decisions','coaching',
             *['ai/routes/'+n for n in ('intent','speech','insurance','loan','fraud','twin')]]:
     source=root/'app'/(mod+'.py')
     try:doc=ast.parse(source.read_text('utf-8-sig'))
     except UnicodeDecodeError: raise RuntimeError(source)
     prefix='/api/v1'+('/ai' if mod.startswith('ai/') else '/tickets' if mod=='tickets' else '')
-    if mod == 'push':
-        prefix += '/me/push'
-    elif mod == 'evidence':
-        prefix += '/claims/{claim_id}/files'
     for f in ast.walk(doc):
         if not isinstance(f,ast.FunctionDef | ast.AsyncFunctionDef):continue
         for dec in f.decorator_list:
@@ -24,8 +20,6 @@ for mod in ['main','auth','push','evidence','claim_routes','harness','speech_rou
             if method not in ('GET','POST','PATCH','PUT','DELETE'):continue
             path=dec.args[0]
             url=prefix+(path.value if isinstance(path,ast.Constant) else path.values[-1].value)
-            if mod == "main" and isinstance(path, ast.Constant):
-                url = path.value
             kw={k.arg:ast.unparse(k.value) for k in dec.keywords}
             fields={}
             args=f.args.args

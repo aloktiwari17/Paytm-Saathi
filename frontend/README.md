@@ -1,10 +1,17 @@
-# Saathi Flutter client
+# saathi
 
-Follow the [project setup](../README.md) to start the API and run this client. The [design guide](../docs/design.md) covers typography, artwork and controls. The [screen workflows](../docs/Frontend_API.md) map requests to each journey.
+A new Flutter project.
 
-- [App entry](lib/main.dart) starts the client.
-- [Routing](lib/app/router.dart) connects feature screens.
-- [Dashboard shell](lib/app/dashboard_shell.dart) owns the main navigation.
-- [Shared components](lib/shared/widgets/) include Safar controls, buttons, state views and badges.
-- [Service reads](lib/shared/service_read.dart) support the connected screens.
-- [Tests](test/) include compact and wide viewports, language variants, speech chunks and response parsing.
+## Getting Started
+
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

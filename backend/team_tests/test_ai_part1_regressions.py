@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from ai_eval.projection_fixture import api_budget
 import pytest
 from fastapi.testclient import TestClient
 
@@ -160,19 +159,17 @@ def test_part1_2_thirty_hallucination_probes_never_invent_location_or_time(utter
 def test_part1_3_combined_whatif_percent_and_days_off(client: TestClient) -> None:
     r = client.post(
         "/api/v1/ai/loan/whatif",
-        json={**api_budget(), "utterance": "agar 20% kam kamaya aur 2 din kaam nahi kiya", "language": "hinglish"},
+        json={"utterance": "agar 20% kam kamaya aur 2 din kaam nahi kiya", "language": "hinglish"},
     )
     assert r.status_code == 200
     body = r.json()
     assert len(body["scenarios"]) == 2
-    assert body["results"] == []
+    assert len(body["results"]) == 2
     assert body["combined_result"] is not None
-    # Two missed shifts leave five paid days. Reduce only those earnings by 20%.
-    assert body["combined_result"]["current_balance_paise"] == 340000
-    assert body["combined_result"]["foregone_income_paise"] == 170000
-    assert body["combined_result"]["scenario_difference_paise"] == -255000
-    assert body["combined_result"]["projected_balance_paise"] == 85000
-    assert body["combined_result"]["shortfall_paise"] == 185000
+    # 20% of 595000 = 119000; 2 days * 85000 = 170000; combined = -289000; cash 340000 - 289000 = 51000; shortfall 219000
+    assert body["combined_result"]["delta_applied_paise"] == -289000
+    assert body["combined_result"]["projected_cash_paise"] == 51000
+    assert body["combined_result"]["shortfall_paise"] == 219000
     assert body["numbers_verified"] is True
 
 
@@ -189,10 +186,10 @@ def test_part1_3_combined_whatif_percent_and_days_off(client: TestClient) -> Non
 def test_part1_3_seed_example_all_five_languages(
     client: TestClient, lang: str, utterance: str
 ) -> None:
-    r = client.post("/api/v1/ai/loan/whatif", json={**api_budget(), "utterance": utterance, "language": lang})
+    r = client.post("/api/v1/ai/loan/whatif", json={"utterance": utterance, "language": lang})
     assert r.status_code == 200
     res0 = r.json()["results"][0]
-    assert res0["projected_balance_paise"] == 220000
+    assert res0["projected_cash_paise"] == 220000
     assert res0["upcoming_emi_paise"] == 270000
     assert res0["shortfall_paise"] == 50000
 

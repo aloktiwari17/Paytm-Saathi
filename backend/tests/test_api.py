@@ -150,7 +150,7 @@ def test_session_handoff_preserves_source_and_explicit_edits(client):
     a, b = login(client), login(client)
     owner = client.get(f"{API}/users/me", headers=a).json()["id"]
     source = {"source": "rider_reported", "quote": FIELDS["description"], "turn": 1}
-    session = {"id": "demo", "language": "en-IN", "revision": 1, "fields": FIELDS, "provenance": {"description": source}}
+    session = {"id": "demo", "fields": FIELDS, "provenance": {"description": source}}
     store.put(owner, "session", session)
     body = {"policy_id": "rider-incident", "session_id": "demo", "fields": {"location": "Pune"}}
     assert client.post(CLAIMS, headers=b, json=body).status_code == 404
