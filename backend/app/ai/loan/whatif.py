@@ -17,6 +17,7 @@ DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789"
 
 _DECREASE_CUES = (
     "kam",
+    "kami",
     "ghat",
     "gir",
     "drop",
@@ -204,13 +205,13 @@ def simulate_combined_whatif_deterministic(
     return [forecast([p],upcoming_emi_paise,plan) for p in params_list],None
 
 
-ALTERNATIVE = r"(?i)(?<!\w)(?:or(?:\s+if)?|ya(?:\s+phir|\s+agar)?|alternatively|या|किंवा|अथवा)(?!\w)"
+ALTERNATIVE = r"(?i)(?<!^)(?<![\w\u0900-\u097f])(?:or(?:\s+if)?|ya(?:\s+phir|\s+agar)?|alternatively|या|किंवा|अथवा)(?![\w\u0900-\u097f])"
 ADDITIVE = r"(?i)(?:\b(?:and\s+also|and|aur|plus)\b|और|आणि|;|\+)"
 SPLIT = re.compile("(?:"+ALTERNATIVE[4:]+")|(?:"+ADDITIVE[4:]+")",re.I)
 
 
 def relation(text):
-    if not re.search(ALTERNATIVE,text):
+    if not re.search(ALTERNATIVE,text.strip()):
         return "combined"
     return "ambiguous" if re.search(ADDITIVE,text) else "alternatives"
 
@@ -222,7 +223,7 @@ def parse_whatif_w1_rules(utterance: str, language: str = "hinglish") -> list[Wh
         return [WhatIfParams(needs_clarification=True)]
     # Corrections replace a previous assumption. Alternatives are exclusive.
     utterance = re.split(r"(?i)(?:actually|instead|mera matlab|मेरा मतलब|माझा अर्थ|सुधारणा|बल्कि)\s*[:,]?\s*", utterance)[-1]
-    parts = re.split(SPLIT,utterance)
+    parts = re.split(SPLIT,utterance.strip())
     parts = [p.strip() for p in parts if p.strip()]
     if not parts:
         parts = [utterance]

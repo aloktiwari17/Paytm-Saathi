@@ -36,12 +36,13 @@ def test_repairs(monkeypatch, story):
 
 def test_questions_and_skip():
     s = step(harness.blank("hi-IN"), "कलाई में दर्द है।")
+    assert s["next_field"] == "description"
+    step(s,"मैं गिर गई")
     assert s["next_field"] == "incident_date"
     assert "incident_date" not in s["fields"]
     step(s,"पता नहीं")
     assert s["next_field"] == "location"
     step(s,"पुणे")
-    step(s,"मैं गिर गई")
     assert s["action"] == "manual_edit" and not s["ready_for_review"]
     step(s,"2025-06-01")
     assert s["action"] == "review"

@@ -34,7 +34,7 @@ def test_demo_persona_and_reset(client, db_session):
     assert persona["name"] == "Ramesh Kumar"
     assert persona["avg_daily_earnings_paise"] == 85000
     assert persona["upcoming_emi_paise"] == 270000
-    assert persona["cash_before_emi_paise"] == 340000
+    assert "cash_before_emi_paise" not in persona
     assert persona["is_simulated"] is True
     assert len(persona["sample_cases"]) == 3
 

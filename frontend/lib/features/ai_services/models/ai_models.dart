@@ -191,10 +191,12 @@ class LoanWhatIfResult {
       needsClarification:json['needs_clarification']==true,
       clarificationField:json['clarification_field'] as String?,
       currentBalancePaise:comp['current_balance_paise'] as int?,
-      projectedBalancePaise:comp['projected_balance_paise'] as int?,
-      emiPaise:comp['upcoming_emi_paise'] as int?,
+      projectedBalancePaise:(comp['projected_balance_paise'] ?? comp['projected_cash_paise']) as int?,
+      emiPaise:(comp['upcoming_emi_paise'] ?? comp['emi_paise']) as int?,
       shortfallPaise:comp['shortfall_paise'] as int?,
-      emiAtRisk:comp['can_pay_emi']==null?null:comp['can_pay_emi']==false,
+      emiAtRisk:comp['can_pay_emi'] is bool
+          ? comp['can_pay_emi'] == false
+          : comp['emi_at_risk'] as bool?,
       explanation: json['explanation']?.toString() ?? '',
       numericVerified: (json['numbers_verified'] ?? json['numeric_verified']) == true,
       meta: AiMeta.fromJson(_asMap(json['meta'])),

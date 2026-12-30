@@ -32,6 +32,9 @@ def mock_provider(monkeypatch):
         return httpx.Response(state.get("status", 200), json=state["response"])
 
     monkeypatch.setattr(httpx, "AsyncHTTPTransport", lambda **kw: httpx.MockTransport(respond))
+    original_client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: original_client(
+        **dict(kw, transport=httpx.MockTransport(respond))))
     return state
 
 
@@ -116,16 +119,26 @@ def test_missing_key(monkeypatch, mock_provider):
 
 
 @pytest.fixture
-def client():
-    from app import auth, speech_routes
+def client(tmp_path, monkeypatch):
+    from app import auth, speech_routes, store
+    from app.services.ai.sarvam_provider import SarvamSpeechProvider
 
+    monkeypatch.setenv("JWT_SECRET", "offline-speech-roundtrip-test-only" * 2)
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'voice.db'}")
+    monkeypatch.setattr(store, "_engine", None)
+    store.init_db()
     api = FastAPI()
+    api.state.speech_provider = SarvamSpeechProvider(api_key="unit-test-key")
+    api.state.speech_limit = 5
     api.include_router(speech_routes.router)
-    with TestClient(api) as session:
-        assert session.post("/speech/synthesize", json={"text": "hello"}).status_code == 401
-        api.dependency_overrides[auth.current] = lambda: "test-user"
-        session.headers["X-Allow-Paid"] = "true"
-        yield session
+    try:
+        with TestClient(api) as session:
+            assert session.post("/speech/synthesize", json={"text": "hello"}).status_code == 401
+            token = auth.login()["access_token"]
+            session.headers.update({"Authorization": f"Bearer {token}", "X-Allow-Paid": "true"})
+            yield session
+    finally:
+        store._engine.dispose()
 
 
 @pytest.mark.parametrize("locale,phrase", [
@@ -141,12 +154,13 @@ def test_speech_roundtrip(client, mock_provider, locale, phrase):
     )
     assert transcript.json() == {
         "transcript": phrase, "language_code": locale, "requires_review": True,
+        "confidence": None, "uncertain": True,
     }
     assert transcript.headers["cache-control"] == "no-store"
     wav = b"RIFF" + bytes(4) + b"WAVE" + bytes(34)
     mock_provider["response"] = {"audios": [base64.b64encode(wav).decode()]}
     result = client.post("/speech/synthesize", json={"text": phrase, "language": locale})
-    assert json.loads(mock_provider["request"].content)["language_code"] == locale
+    assert json.loads(mock_provider["request"].content)["target_language_code"] == locale
     assert result.headers["content-type"] == "audio/wav"
     assert result.content == wav
 

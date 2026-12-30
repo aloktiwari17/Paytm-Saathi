@@ -6,6 +6,18 @@ from datetime import timedelta
 import pytest
 
 
+def finish_review(client, path, headers, doc):
+    """Explicitly defer outstanding answers before submitting the reviewed revision."""
+    while doc["next_field"]:
+        target = doc["next_field"]
+        response = client.patch(path, headers=headers, json=dict(skip=True, revision=doc["revision"]))
+        assert response.status_code == 200, response.text
+        doc = response.json()
+        assert target in doc["skipped"] and target != doc["next_field"]
+    assert doc["can_confirm"]
+    return doc["revision"]
+
+
 @pytest.mark.parametrize("language,story", [
     ("en", "Unauthorized transaction yesterday"),
     ("hi", "कल मेरे खाते से पैसे कट गए बिना अनुमति के"),
@@ -33,14 +45,15 @@ def test_followup_revision_timeout_and_retry(client, language, story):
     skipped = client.patch(path,headers=headers,json=dict(skip=True,revision=2)).json()
     assert edited["next_field"] in skipped["skipped"]
     assert skipped["next_field"] != edited["next_field"]
-    confirm = dict(action="confirm",confirmed=True,revision=3)
+    revision = finish_review(client, path, headers, skipped)
+    confirm = dict(action="confirm",confirmed=True,revision=revision)
     pending = client.post(path,headers=headers,json=dict(timeout=True, **confirm))
     assert pending.status_code == 202 and pending.json()["state"] == "pending_ack"
     assert "reference" not in client.get(path,headers=headers).json()
-    assert client.patch(path,headers=headers,json=dict(text=story,revision=4)).status_code == 409
+    assert client.patch(path,headers=headers,json=dict(text=story,revision=revision + 1)).status_code == 409
     ack = client.post(path,headers=headers,json=confirm).json()
     assert ack["receipt"]["reference"] == ack["reference"]
-    assert ack["receipt"]["confirmed_revision"] == 3
+    assert ack["receipt"]["confirmed_revision"] == revision
     assert ack == client.post(path,headers=headers,json=confirm).json()
     assert [e["state"] for e in ack["events"]].count("pending_ack") == 1
 
@@ -71,15 +84,19 @@ def test_marathi_permission_is_not_a_relative_date():
 def test_automatic_deadline(client, monkeypatch):
     headers=login(client)
     base="/api/v1/tickets"
+    revisions = {}
     for language,text in [("mr","माझ्या खात्यातून पैसे गेले"),("hi","मेरे खाते से पैसे कट गए"),("en","My payment was charged twice")]:
         doc=client.post(base,json=dict(request_id=str(uuid4()),text=text,language=language),headers=headers).json()
-        assert client.post(base+"/"+doc["id"],headers=headers,json=dict(action="confirm",confirmed=True,revision=1)).status_code==200
+        path = base + "/" + doc["id"]
+        rev = finish_review(client, path, headers, doc)
+        revisions[doc["id"]] = rev
+        assert client.post(path,headers=headers,json=dict(action="confirm",confirmed=True,revision=rev)).status_code==200
     later=tickets.now()+timedelta(minutes=61)
     monkeypatch.setattr(tickets,"now",lambda:later)
     tickets.escalate_due()
     tickets.escalate_due()
     for doc in client.get(base,headers=headers).json()["items"]:
-        assert doc["state"]=="escalated" and doc["revision"]==4
+        assert doc["state"]=="escalated" and doc["revision"]==revisions[doc["id"]] + 3
 
 
 def test_ticket_lifecycle(client):
@@ -94,7 +111,10 @@ def test_ticket_lifecycle(client):
     assert first.json()["masked_transaction_ref"]
     assert create().json()==first.json()
     path=base+"/"+report["request_id"]
-    def act(name="confirm", revision=1, confirmed=True, headers=a):
+    if first.json()["next_field"]:
+        assert client.post(path, headers=a, json=dict(action="confirm", confirmed=True, revision=1)).status_code == 409
+    rev = finish_review(client, path, a, first.json())
+    def act(name="confirm", revision=rev, confirmed=True, headers=a):
         return client.post(path,json=dict(action=name,revision=revision,confirmed=confirmed),headers=headers)
     assert act(headers=b).status_code==404
     assert act(confirmed=False).status_code==409
@@ -103,12 +123,14 @@ def test_ticket_lifecycle(client):
         results=list(pool.map(lambda _:act().json(),range(2)))
     assert results[0]["reference"]==results[1]["reference"]
     assert act("advance",1).status_code==409
-    assert act("advance",3).json()["state"]=="escalated"
-    assert act("advance",4).json()["revision"]==4
-    assert act("resolve",4).json()["state"]=="resolved"
-    assert act("advance",5).status_code==409
+    assert act("advance",rev+2).json()["state"]=="escalated"
+    assert act("advance",rev+3).json()["revision"]==rev+3
+    assert act("resolve",rev+3).json()["state"]=="resolution_proposed"
+    assert act("accept",rev+4,confirmed=False).status_code==409
+    assert act("accept",rev+4).json()["state"]=="resolved"
+    assert act("advance",rev+5).status_code==409
     assert client.get(base,headers=b).json()["items"]==[]
     doc=client.get(base,headers=a).json()["items"][0]
-    assert [e["state"] for e in doc["events"]]==["review","pending_ack","acknowledged","escalated","resolved"]
+    assert [e["state"] for e in doc["events"]][-6:]==["review","pending_ack","acknowledged","escalated","resolution_proposed","resolved"]
     client.post("/api/v1/demo/reset",headers=a)
     assert client.get(base,headers=a).json()["items"]==[]

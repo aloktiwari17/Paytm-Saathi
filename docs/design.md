@@ -1,6 +1,6 @@
 # Saathi Safar · Flutter design guide
 
-The application starts in [frontend/lib/main.dart](../frontend/lib/main.dart). Use the [rendered gallery](../frontend/build/safar/index.html) for a visual review with fictional data. It is local build output and can disappear after a clean. The [control inventory](ui-audit/controls.md) and [screen audit](ui-audit/inventory.html) describe the earlier UI. Use the linked Dart files for current behavior.
+The application starts in [frontend/lib/main.dart](../frontend/lib/main.dart). Generate local screenshot previews with the command under Data and verification. The [control inventory](ui-audit/controls.md) and [screen audit](ui-audit/inventory.html) describe the earlier UI. Use the linked Dart files for current behavior.
 
 ## Visual system
 

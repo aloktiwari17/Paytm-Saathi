@@ -374,6 +374,44 @@
     "source": "backend/app/claim_routes.py#L125"
   },
   {
+    "method": "DELETE",
+    "path": "/api/v1/claims/{claim_id}/files/{slot}",
+    "auth": "demo bearer",
+    "handler": "remove",
+    "parameters": {
+      "claim_id": "str",
+      "slot": "str",
+      "revision": "int"
+    },
+    "response": "JSON",
+    "source": "backend/app/evidence.py#L99"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/claims/{claim_id}/files/{slot}",
+    "auth": "demo bearer",
+    "handler": "download",
+    "parameters": {
+      "claim_id": "str",
+      "slot": "str"
+    },
+    "response": "JSON",
+    "source": "backend/app/evidence.py#L81"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/claims/{claim_id}/files/{slot}",
+    "auth": "demo bearer",
+    "handler": "upload",
+    "parameters": {
+      "claim_id": "str",
+      "slot": "str",
+      "revision": "int"
+    },
+    "response": "JSON",
+    "source": "backend/app/evidence.py#L65"
+  },
+  {
     "method": "GET",
     "path": "/api/v1/claims/{claim_id}/receipt",
     "auth": "demo bearer",
@@ -454,7 +492,7 @@
       "body": "Assist"
     },
     "response": "JSON",
-    "source": "backend/app/coaching.py#L131"
+    "source": "backend/app/coaching.py#L140"
   },
   {
     "method": "POST",
@@ -474,7 +512,7 @@
     "handler": "get_demo_persona",
     "parameters": {},
     "response": "DemoPersonaResponse",
-    "source": "backend/app/main.py#L162"
+    "source": "backend/app/main.py#L167"
   },
   {
     "method": "POST",
@@ -483,7 +521,7 @@
     "handler": "reset_demo",
     "parameters": {},
     "response": "DemoPersonaResponse",
-    "source": "backend/app/main.py#L174"
+    "source": "backend/app/main.py#L179"
   },
   {
     "method": "POST",
@@ -501,16 +539,7 @@
     "handler": "health_check",
     "parameters": {},
     "response": "HealthResponse",
-    "source": "backend/app/main.py#L133"
-  },
-  {
-    "method": "GET",
-    "path": "/api/v1/health",
-    "auth": "public",
-    "handler": "health_check",
-    "parameters": {},
-    "response": "HealthResponse",
-    "source": "backend/app/main.py#L133"
+    "source": "backend/app/main.py#L138"
   },
   {
     "method": "GET",
@@ -607,6 +636,48 @@
     },
     "response": "JSON",
     "source": "backend/app/context_tools.py#L85"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me/dashboard",
+    "auth": "demo bearer",
+    "handler": "dashboard",
+    "parameters": {},
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L201"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/me/dashboard/plan",
+    "auth": "demo bearer",
+    "handler": "save_plan",
+    "parameters": {
+      "data": "EmiPlan"
+    },
+    "response": "JSON",
+    "source": "backend/app/context_tools.py#L207"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/me/push/devices",
+    "auth": "demo bearer",
+    "handler": "register",
+    "parameters": {
+      "data": "Subscription"
+    },
+    "response": "JSON",
+    "source": "backend/app/push.py#L45"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/me/push/unsubscribe",
+    "auth": "demo bearer",
+    "handler": "unsubscribe",
+    "parameters": {
+      "data": "Device"
+    },
+    "response": "JSON",
+    "source": "backend/app/push.py#L63"
   },
   {
     "method": "GET",
@@ -779,5 +850,14 @@
     "parameters": {},
     "response": "Profile",
     "source": "backend/app/auth.py#L71"
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "auth": "public",
+    "handler": "health_check",
+    "parameters": {},
+    "response": "HealthResponse",
+    "source": "backend/app/main.py#L138"
   }
 ]

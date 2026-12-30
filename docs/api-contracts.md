@@ -30,7 +30,7 @@ Idempotently restores the fictional **Ramesh Kumar** demo persona and initial si
 - **Timestamps:** Stored in UTC in SQLite; presented in **IST (`Asia/Kolkata`, `+05:30`)** in API responses and UI.
 
 ### Phase 1 Implemented Tables
-1. `demo_users`: `id` (PK), `name`, `age`, `location`, `occupation`, `preferred_language`, `avg_daily_earnings_paise`, `weekly_earnings_paise`, `upcoming_emi_paise`, `cash_before_emi_paise`, `is_simulated`, `created_at`, `updated_at`.
+1. `demo_users`: `id` (PK), `name`, `age`, `location`, `occupation`, `preferred_language`, `avg_daily_earnings_paise`, `weekly_earnings_paise`, `upcoming_emi_paise`, `is_simulated`, `created_at`, `updated_at`.
 2. `cases`: `id` (PK), `user_id` (FK -> `demo_users.id`), `module_type` (`loan` | `insurance` | `fraud`), `title`, `status`, `ticket_ref` (unique), `amount_paise`, `is_simulated`, `revision`, `idempotency_key` (unique nullable), `created_at`, `updated_at`.
 3. `case_timeline_events`: `id` (PK), `case_id` (FK -> `cases.id`), `event_type`, `description`, `is_simulated`, `created_at`.
 
@@ -57,7 +57,7 @@ All AI endpoints return a `meta` object (`provider`, `model`, `approach`, `degra
 | `POST` | `/api/v1/ai/speech/synthesize` | Localized TTS synthesis (Sarvam Bulbul / Mock) returning base64 audio |
 | `POST` | `/api/v1/ai/loan/kfs/extract` | KFS structured extraction with evidence spans and reducing-balance arithmetic check |
 | `POST` | `/api/v1/ai/loan/explain` | Plain-language localized loan explanation with numeric post-verification + glossary |
-| `POST` | `/api/v1/ai/loan/whatif` | Deterministic income-drop EMI shortfall simulator (reads seeded persona if overrides omitted) |
+| `POST` | `/api/v1/ai/loan/whatif` | Dated EMI projection using rider-confirmed funds and pending earnings, costs and bills. Incomplete plans return a clarification. |
 | `POST` | `/api/v1/ai/loan/teachback/question` | Generates localized comprehension check question from verified KFS facts |
 | `POST` | `/api/v1/ai/loan/teachback/grade` | Grades user teach-back response (`UNDERSTOOD` / `PARTIAL` / `MISCONCEPTION`) |
 | `POST` | `/api/v1/ai/verify/question` | Generic optional comprehension check across pillars (never blocks emergency flows) |
@@ -70,7 +70,7 @@ All AI endpoints return a `meta` object (`provider`, `model`, `approach`, `degra
 | `POST` | `/api/v1/ai/fraud/complaint/extract` | Incident timeline & complaint field extraction (never asks for OTP/PIN/CVV/password) |
 | `POST` | `/api/v1/ai/fraud/complaint/draft` | Localized + English complaint draft with dynamic evidence checklist |
 | `GET`/`POST` | `/api/v1/ai/fraud/quiz` | Localized scam-awareness micro-quiz |
-| `POST` | `/api/v1/ai/twin/impact` | Consented deterministic financial digital-twin impact calculator |
+| `POST` | `/api/v1/ai/twin/impact` | Requires consent, the same dated budget, missed planned workdays and confirmation of whether the balance already reflects a loss. |
 
 ## v2.0 Additive Contract Notes
 - `GET /health` is mounted alongside `GET /api/v1/health` with identical `HealthResponse`.

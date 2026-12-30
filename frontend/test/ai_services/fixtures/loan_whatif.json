@@ -1,4 +1,5 @@
 {
+  "clarification_field": null,
   "scenarios": [
     {
       "delta_amount_paise": 0,
@@ -13,18 +14,35 @@
   ],
   "results": [
     {
-      "available_cash_before_paise": 340000,
-      "delta_applied_paise": -255000,
-      "projected_cash_paise": 85000,
+      "current_balance_paise": 340000,
+      "balance_as_of": "2026-12-28T02:50:22.911492+05:30",
+      "due_date": "2027-01-04",
+      "calendar_days": 7,
+      "planned_workdays": 7,
+      "scenario_workdays": 4,
+      "scenario_nonworkdays": 3,
+      "estimated_work_income_paise": 340000,
+      "estimated_income_paise": 340000,
+      "estimated_expenditure_paise": 0,
+      "workday_spending_paise": 0,
+      "nonworkday_spending_paise": 0,
+      "other_income_paise": 0,
+      "other_obligations_paise": 595000,
+      "foregone_income_paise": 255000,
+      "baseline_projected_balance_paise": 340000,
+      "scenario_difference_paise": -255000,
+      "projected_balance_paise": 85000,
+      "projected_after_emi_paise": -185000,
       "upcoming_emi_paise": 270000,
       "shortfall_paise": 185000,
       "surplus_paise": 0,
       "can_pay_emi": false,
-      "days_of_earnings_equivalent": 3.0
+      "estimate_source": "synthetic_example",
+      "is_estimate": true
     }
   ],
   "combined_result": null,
-  "explanation": "Is hisaab se aapke paas ₹850 bachenge jabki EMI ₹2,700 hai — yani ₹1,850 ka shortfall hoga.",
+  "explanation": "Demo example. Confirmed balance (2026-12-28 02:50 IST) ₹3,400.00. Estimated kamai +₹3,400.00. Estimated kharch −₹0.00. Baaki bills −₹5,950.00. EMI se pehle ka estimate (2027-01-04) ₹850.00. EMI ₹2,700.00. Pehle ki kami samet estimated gap ₹1,850.00",
   "numbers_verified": true,
   "needs_clarification": false,
   "clarification_question": null,
@@ -35,9 +53,9 @@
     "is_mock": false,
     "approach": "W1",
     "degraded": false,
-    "latency_ms": 45.88,
+    "latency_ms": 3.94,
     "language": "hinglish",
     "redactions": [],
-    "request_id": "2e344757416f"
+    "request_id": "29659f8eb2a7"
   }
 }

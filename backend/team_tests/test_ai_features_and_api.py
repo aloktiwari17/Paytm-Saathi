@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+from ai_eval.projection_fixture import api_budget
 import io
 from datetime import datetime
 
@@ -138,11 +139,11 @@ def test_loan_kfs_extract_explain_and_teachback(client) -> None:
 
 
 def test_loan_whatif_exact_ramesh_shortfall_math(client) -> None:
-    # Seeded Ramesh Kumar: cash_before_emi = ₹3,400 (340000), upcoming_emi = ₹2,700 (270000).
+    # Synthetic confirmed funds and an explicit schedule, with no default rider balance.
     # Income drop ₹1,200 (120000) -> projected cash ₹2,200 (220000) -> shortfall ₹500 (50000).
     resp = client.post(
         "/api/v1/ai/loan/whatif",
-        json={
+        json={**api_budget(),
             "utterance": "Agar is hafte meri kamai ₹1,200 kam ho gayi to kya hoga?",
             "language": "hinglish",
         },
@@ -151,7 +152,7 @@ def test_loan_whatif_exact_ramesh_shortfall_math(client) -> None:
     body = resp.json()
     assert len(body["results"]) >= 1
     first = body["results"][0]
-    assert first["projected_cash_paise"] == 220000
+    assert first["projected_balance_paise"] == 220000
     assert first["shortfall_paise"] == 50000
     assert body["numbers_verified"] is True
 
@@ -301,11 +302,25 @@ def test_digital_twin_impact_endpoint(client) -> None:
         json={
             "user_consented": True,
             "fraud_loss_paise": 120000,
-            "accident_downtime_days": 0,
+            **api_budget(),
+            "missed_planned_workdays": 0,
+            "loss_already_in_balance": False,
             "language": "hinglish",
         },
     )
     assert resp.status_code == 200
     body = resp.json()
-    assert body["emi_shortfall_paise"] == 50000
+    assert body["shortfall_paise"] == 50000
     assert body["numbers_verified"] is True
+
+
+def test_twin_keeps_recorded_loss_out_of_future_spending(client):
+    budget = dict(**api_budget(), user_consented=True, fraud_loss_paise=120000,
+                  loss_already_in_balance=True, missed_planned_workdays=2)
+    result = client.post("/api/v1/ai/twin/impact", json=budget).json()
+    assert result["current_balance_paise"] == 340000
+    assert result["projected_balance_paise"] == 170000
+    assert result["foregone_income_paise"] == 170000
+    assert result["estimated_expenditure_paise"] == 0
+    budget["user_consented"] = False
+    assert client.post("/api/v1/ai/twin/impact", json=budget).status_code == 400

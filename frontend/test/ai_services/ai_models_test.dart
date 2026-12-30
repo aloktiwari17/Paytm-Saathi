@@ -57,9 +57,30 @@ void main() {
       };
 
       final parsed = LoanWhatIfResult.fromJson(raw);
+      expect(parsed.currentBalancePaise, isNull);
+      expect(parsed.projectedBalancePaise, 220000);
+      expect(parsed.emiPaise, 270000);
       expect(parsed.shortfallPaise, 50000);
       expect(parsed.emiAtRisk, true);
       expect(parsed.numericVerified, true);
+    });
+
+    test('Confirmed funds stay separate from projections and unknown risk', () {
+      final parsed = LoanWhatIfResult.fromJson({
+        'results': [
+          {
+            'current_balance_paise': 73000,
+            'projected_balance_paise': 260000,
+            'upcoming_emi_paise': 230000,
+            'can_pay_emi': true,
+            'emi_at_risk': true,
+          },
+        ],
+      });
+      expect(parsed.currentBalancePaise, 73000);
+      expect(parsed.projectedBalancePaise, 260000);
+      expect(parsed.emiAtRisk, isFalse);
+      expect(LoanWhatIfResult.fromJson({'needs_clarification': true}).emiAtRisk, isNull);
     });
 
     test('FraudAnalyzeResult preserves tier enum and red flags without probabilities', () {
